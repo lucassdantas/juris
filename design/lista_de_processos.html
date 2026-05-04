@@ -1,0 +1,446 @@
+<!DOCTYPE html><html class="light" lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#dae2fd",
+                    "on-primary-fixed": "#131b2e",
+                    "on-secondary-fixed": "#0b1c30",
+                    "surface-container-low": "#f2f4f6",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "outline-variant": "#c6c6cd",
+                    "on-primary-container": "#7c839b",
+                    "secondary-fixed": "#d3e4fe",
+                    "on-secondary-container": "#54647a",
+                    "error": "#ba1a1a",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed": "#fcdeb5",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "surface": "#f7f9fb",
+                    "secondary": "#505f76",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-secondary": "#ffffff",
+                    "secondary-container": "#d0e1fb",
+                    "surface-variant": "#e0e3e5",
+                    "primary": "#000000",
+                    "background": "#f7f9fb",
+                    "on-tertiary-fixed": "#271901",
+                    "surface-tint": "#565e74",
+                    "surface-dim": "#d8dadc",
+                    "on-tertiary-container": "#98805d",
+                    "tertiary": "#000000",
+                    "primary-container": "#131b2e",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-surface-variant": "#45464d",
+                    "on-error": "#ffffff",
+                    "on-background": "#191c1e",
+                    "on-tertiary-fixed-variant": "#574425",
+                    "tertiary-container": "#271901",
+                    "inverse-primary": "#bec6e0",
+                    "surface-bright": "#f7f9fb",
+                    "tertiary-fixed-dim": "#dec29a",
+                    "outline": "#76777d",
+                    "on-surface": "#191c1e",
+                    "on-primary": "#ffffff",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#e6e8ea",
+                    "inverse-surface": "#2d3133",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#eceef0",
+                    "on-primary-fixed-variant": "#3f465c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "stack-sm": "8px",
+                    "sidebar-width": "260px",
+                    "container-padding": "32px",
+                    "stack-md": "16px",
+                    "stack-lg": "24px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "h2": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "code": ["Inter"],
+                    "h3": ["Inter"],
+                    "h1": ["Inter"]
+            },
+            "fontSize": {
+                    "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "code": ["13px", {"lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "500"}],
+                    "h3": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "h1": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+            font-size: 20px;
+        }
+        body { background-color: #f7f9fb; }
+    </style>
+</head>
+<body class="font-body-md text-on-background">
+<!-- SideNavBar Component -->
+<aside class="fixed left-0 top-0 h-full w-64 border-r border-slate-200 bg-slate-50 flex flex-col p-4 space-y-2 z-50">
+<div class="flex items-center px-2 py-4 mb-4">
+<div class="w-8 h-8 bg-on-primary-fixed rounded flex items-center justify-center mr-3">
+<span class="material-symbols-outlined text-white" data-icon="gavel">gavel</span>
+</div>
+<div>
+<h1 class="text-xl font-black text-slate-900 uppercase tracking-wider font-h1 leading-none">JurisFlow</h1>
+<p class="text-[10px] text-slate-500 font-medium uppercase tracking-widest mt-1">Legal Management</p>
+</div>
+</div>
+<button class="w-full flex items-center justify-center space-x-2 py-2.5 bg-slate-900 text-white rounded-lg text-[13px] font-semibold hover:bg-slate-800 transition-all mb-6">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+<span class="">Novo Caso</span>
+</button>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-3 py-2 text-[13px] rounded-lg transition-all text-slate-600 hover:bg-slate-100" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center px-3 py-2 text-[13px] rounded-lg transition-all bg-slate-200/50 text-slate-900 border-l-2 border-slate-900 font-medium" href="#"><span class="material-symbols-outlined mr-3" data-icon="gavel">gavel</span>Processos</a>
+<a class="flex items-center px-3 py-2 text-[13px] rounded-lg transition-all text-slate-600 hover:bg-slate-100" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="event_note">event_note</span>
+                Calendar
+            </a>
+<a class="flex items-center px-3 py-2 text-[13px] rounded-lg transition-all text-slate-600 hover:bg-slate-100" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="payments">payments</span>
+                Finance
+            </a>
+<a class="flex items-center px-3 py-2 text-[13px] rounded-lg transition-all text-slate-600 hover:bg-slate-100" href="#"><span class="material-symbols-outlined mr-3" data-icon="auto_awesome">auto_awesome</span>Assistente de IA</a>
+<a class="flex items-center px-3 py-2 text-[13px] rounded-lg transition-all text-slate-600 hover:bg-slate-100" href="#"><span class="material-symbols-outlined mr-3" data-icon="settings">settings</span>Configurações</a>
+</nav>
+<div class="mt-auto pt-4 border-t border-slate-200">
+<div class="flex items-center p-2 rounded-lg hover:bg-slate-100 cursor-pointer transition-colors">
+<img alt="User Profile" class="w-8 h-8 rounded-full object-cover mr-3" data-alt="A professional headshot of a senior male lawyer with a confident expression, wearing a tailored navy suit and crisp white shirt. The background is a soft-focus corporate office with warm, natural sunlight filtering through large windows, creating a high-end, authoritative yet approachable atmosphere consistent with a premium legal brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTPfeQH-blAHxyn7xl0VZg6o5n5Nwuu5Zt4lZFWLa3jj1JZMEYqZWGSF0phf9Bd9qcfc1vZ25tA0x2jwwFREkWXkRwTtyuzhzx7KdoTrSehOAfm8bDeWB8kvWtOVJPGITcDS9-I3dKCma5ROrBc3L-PqVeJ8eHvRuYosRMb_HBSUAm3GedQYxhH6hqIFSMpqvD1lSIM8YAGwhvdb5w8Ml880vgygBJBCMxMdTVtR6jgFX17Gj48YJt5GYkopAdxZLbcLHPdap7Sa2S">
+<div class="overflow-hidden">
+<p class="text-[13px] font-semibold text-slate-900 truncate">Dr. Ricardo Silva</p>
+<p class="text-[11px] text-slate-500 truncate">Sócio Principal</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopAppBar Component -->
+<header class="fixed top-0 left-64 right-0 h-14 bg-white border-b border-slate-200 flex items-center justify-between px-6 z-40">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg" data-icon="search">search</span>
+<input class="w-full bg-slate-50 border-none rounded-full py-1.5 pl-10 pr-4 text-body-sm focus:ring-1 focus:ring-slate-300 transition-all outline-none" placeholder="Procurar processos, partes ou documentos..." type="text">
+</div>
+</div>
+<div class="flex items-center space-x-2">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-lg transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 pt-14 min-h-screen">
+<div class="p-8 max-w-[1400px] mx-auto">
+<!-- Page Header -->
+<div class="flex items-end justify-between mb-8">
+<div>
+<nav class="flex items-center space-x-2 text-[12px] text-slate-400 font-medium mb-1">
+<span class="">Dashboard</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-slate-900">Processos</span>
+</nav>
+<h2 class="font-h1 text-h1 text-slate-900">Lista de Processos</h2>
+</div>
+<div class="flex items-center space-x-3">
+<button class="flex items-center px-4 py-2 border border-slate-200 bg-white text-slate-700 rounded-lg text-body-sm font-medium hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined mr-2" data-icon="file_download">file_download</span>
+                        Exportar CSV
+                    </button>
+<button class="flex items-center px-5 py-2 bg-slate-900 text-white rounded-lg text-body-sm font-semibold hover:bg-slate-800 transition-colors shadow-sm">
+<span class="material-symbols-outlined mr-2" data-icon="add">add</span>
+                        Novo Processo
+                    </button>
+</div>
+</div>
+<!-- Advanced Filter Bar -->
+<div class="bg-white border border-slate-200 rounded-xl p-4 mb-6 shadow-sm">
+<div class="flex flex-wrap items-center gap-4">
+<div class="flex-1 min-w-[200px]">
+<label class="font-label-caps text-label-caps text-slate-500 block mb-1.5 uppercase">Status</label>
+<select class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-body-sm focus:ring-1 focus:ring-slate-300 outline-none">
+<option>Todos os Status</option>
+<option>Em Andamento</option>
+<option>Aguardando Juiz</option>
+<option>Arquivado</option>
+<option>Suspenso</option>
+</select>
+</div>
+<div class="flex-1 min-w-[200px]">
+<label class="font-label-caps text-label-caps text-slate-500 block mb-1.5 uppercase">Advogado Responsável</label>
+<select class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-body-sm focus:ring-1 focus:ring-slate-300 outline-none">
+<option>Qualquer Advogado</option>
+<option>Dr. Ricardo Silva</option>
+<option>Dra. Mariana Costa</option>
+<option>Dr. Pedro Lima</option>
+</select>
+</div>
+<div class="flex-1 min-w-[200px]">
+<label class="font-label-caps text-label-caps text-slate-500 block mb-1.5 uppercase">Período</label>
+<div class="relative">
+<input class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-body-sm focus:ring-1 focus:ring-slate-300 outline-none" placeholder="Últimos 30 dias" type="text">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm" data-icon="calendar_today">calendar_today</span>
+</div>
+</div>
+<div class="flex items-end h-full self-end pb-0.5">
+<button class="p-2 text-slate-500 hover:text-slate-900 transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+<button class="text-[13px] font-medium text-slate-500 hover:text-slate-900 px-2 py-1 transition-colors">
+                            Limpar Filtros
+                        </button>
+</div>
+</div>
+</div>
+<!-- Table-Centric View -->
+<div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 border-b border-slate-200">
+<th class="px-6 py-4 w-12">
+<input class="rounded border-slate-300 text-slate-900 focus:ring-slate-500" type="checkbox">
+</th>
+<th class="px-4 py-4 font-label-caps text-label-caps text-slate-500 uppercase">Nº Processo</th>
+<th class="px-4 py-4 font-label-caps text-label-caps text-slate-500 uppercase">Partes (Autor vs Réu)</th>
+<th class="px-4 py-4 font-label-caps text-label-caps text-slate-500 uppercase">Categoria</th>
+<th class="px-4 py-4 font-label-caps text-label-caps text-slate-500 uppercase">Status</th>
+<th class="px-4 py-4 font-label-caps text-label-caps text-slate-500 uppercase text-right">Próximo Prazo</th>
+<th class="px-6 py-4 w-10"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<!-- Row 1: Expired -->
+<tr class="hover:bg-slate-50 transition-colors group">
+<td class="px-6 py-4">
+<input class="rounded border-slate-300 text-slate-900 focus:ring-slate-500" type="checkbox">
+</td>
+<td class="px-4 py-4">
+<a class="text-body-sm font-semibold text-slate-900 hover:underline" href="#">5001234-56.2023.8.19.0001</a>
+</td>
+<td class="px-4 py-4">
+<div class="flex flex-col">
+<span class="text-body-sm font-medium text-slate-900">Indústrias Delta S.A.</span>
+<span class="text-[11px] text-slate-400 font-medium">vs. Carlos Alberto Oliveira</span>
+</div>
+</td>
+<td class="px-4 py-4">
+<span class="text-body-sm text-slate-600">Trabalhista</span>
+</td>
+<td class="px-4 py-4">
+<div class="flex items-center space-x-2">
+<span class="w-2 h-2 rounded-full bg-amber-400"></span>
+<span class="text-body-sm font-medium text-slate-700">Aguardando Juiz</span>
+</div>
+</td>
+<td class="px-4 py-4 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded bg-red-100 text-red-700 text-[11px] font-bold uppercase">Expirado (Ontem)</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 text-slate-300 group-hover:text-slate-500 transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2: Today -->
+<tr class="hover:bg-slate-50 transition-colors group">
+<td class="px-6 py-4">
+<input class="rounded border-slate-300 text-slate-900 focus:ring-slate-500" type="checkbox">
+</td>
+<td class="px-4 py-4">
+<a class="text-body-sm font-semibold text-slate-900 hover:underline" href="#">0024512-88.2023.4.02.5101</a>
+</td>
+<td class="px-4 py-4">
+<div class="flex flex-col">
+<span class="text-body-sm font-medium text-slate-900">Banco Horizonte Ltda</span>
+<span class="text-[11px] text-slate-400 font-medium">vs. Maria das Dores Peixoto</span>
+</div>
+</td>
+<td class="px-4 py-4">
+<span class="text-body-sm text-slate-600">Cível</span>
+</td>
+<td class="px-4 py-4">
+<div class="flex items-center space-x-2">
+<span class="w-2 h-2 rounded-full bg-blue-500"></span>
+<span class="text-body-sm font-medium text-slate-700">Em Andamento</span>
+</div>
+</td>
+<td class="px-4 py-4 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold uppercase">Hoje às 18:00</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 text-slate-300 group-hover:text-slate-500 transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: Future -->
+<tr class="hover:bg-slate-50 transition-colors group">
+<td class="px-6 py-4">
+<input class="rounded border-slate-300 text-slate-900 focus:ring-slate-500" type="checkbox">
+</td>
+<td class="px-4 py-4">
+<a class="text-body-sm font-semibold text-slate-900 hover:underline" href="#">1015690-22.2023.5.01.0002</a>
+</td>
+<td class="px-4 py-4">
+<div class="flex flex-col">
+<span class="text-body-sm font-medium text-slate-900">Município do Rio de Janeiro</span>
+<span class="text-[11px] text-slate-400 font-medium">vs. Construtora Pilar S.A.</span>
+</div>
+</td>
+<td class="px-4 py-4">
+<span class="text-body-sm text-slate-600">Tributário</span>
+</td>
+<td class="px-4 py-4">
+<div class="flex items-center space-x-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-body-sm font-medium text-slate-700">Deferido</span>
+</div>
+</td>
+<td class="px-4 py-4 text-right">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-medium">15 Jan 2024</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 text-slate-300 group-hover:text-slate-500 transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: Archived -->
+<tr class="hover:bg-slate-50 transition-colors group">
+<td class="px-6 py-4">
+<input class="rounded border-slate-300 text-slate-900 focus:ring-slate-500" type="checkbox">
+</td>
+<td class="px-4 py-4">
+<a class="text-body-sm font-semibold text-slate-900 hover:underline" href="#">0800122-11.2022.8.05.0001</a>
+</td>
+<td class="px-4 py-4">
+<div class="flex flex-col opacity-60">
+<span class="text-body-sm font-medium text-slate-900">Joaquim Ferreira Lima</span>
+<span class="text-[11px] text-slate-400 font-medium">vs. Transportes Expressos S.A.</span>
+</div>
+</td>
+<td class="px-4 py-4 opacity-60">
+<span class="text-body-sm text-slate-600">Família</span>
+</td>
+<td class="px-4 py-4">
+<div class="flex items-center space-x-2">
+<span class="w-2 h-2 rounded-full bg-slate-300"></span>
+<span class="text-body-sm font-medium text-slate-400">Arquivado</span>
+</div>
+</td>
+<td class="px-4 py-4 text-right opacity-60">
+<span class="text-[11px] text-slate-400 font-medium">—</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 text-slate-300 group-hover:text-slate-500 transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination -->
+<div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+<span class="text-[12px] text-slate-500 font-medium">Mostrando 1 a 10 de 156 processos</span>
+<div class="flex items-center space-x-1">
+<button class="px-2 py-1 border border-slate-200 rounded hover:bg-white transition-colors disabled:opacity-40" disabled="">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="px-3 py-1 border border-slate-900 bg-slate-900 text-white rounded text-[12px] font-semibold">1</button>
+<button class="px-3 py-1 border border-slate-200 bg-white text-slate-600 rounded text-[12px] font-medium hover:bg-slate-50">2</button>
+<button class="px-3 py-1 border border-slate-200 bg-white text-slate-600 rounded text-[12px] font-medium hover:bg-slate-50">3</button>
+<span class="px-2 text-slate-400">...</span>
+<button class="px-3 py-1 border border-slate-200 bg-white text-slate-600 rounded text-[12px] font-medium hover:bg-slate-50">16</button>
+<button class="px-2 py-1 border border-slate-200 rounded hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Dashboard Stats Summary (Bento Grid Style) -->
+<div class="grid grid-cols-4 gap-6 mt-8">
+<div class="bg-white p-6 border border-slate-200 rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<span class="p-2 bg-blue-50 text-blue-600 rounded-lg">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+</span>
+<span class="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded">+4.2%</span>
+</div>
+<p class="text-label-caps font-label-caps text-slate-500 uppercase">Total Ativos</p>
+<h3 class="text-h2 font-h2 text-slate-900 mt-1">1,248</h3>
+</div>
+<div class="bg-white p-6 border border-slate-200 rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<span class="p-2 bg-red-50 text-red-600 rounded-lg">
+<span class="material-symbols-outlined" data-icon="notification_important">Urgente</span>
+</span>
+<span class="text-[11px] font-bold text-red-600 bg-red-50 px-2 py-1 rounded">Urgente</span>
+</div>
+<p class="text-label-caps font-label-caps text-slate-500 uppercase">Prazos Hoje</p>
+<h3 class="text-h2 font-h2 text-slate-900 mt-1">12</h3>
+</div>
+<div class="bg-white p-6 border border-slate-200 rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<span class="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
+<span class="material-symbols-outlined" data-icon="check_circle">Meta 85%</span>
+</span>
+<span class="text-[11px] font-bold text-slate-400 bg-slate-50 px-2 py-1 rounded">Meta 85%</span>
+</div>
+<p class="text-label-caps font-label-caps text-slate-500 uppercase">Taxa de Sucesso</p>
+<h3 class="text-h2 font-h2 text-slate-900 mt-1">82%</h3>
+</div>
+<div class="bg-white p-6 border border-slate-200 rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<span class="p-2 bg-purple-50 text-purple-600 rounded-lg">
+<span class="material-symbols-outlined" data-icon="hourglass_empty">hourglass_empty</span>
+</span>
+</div>
+<p class="text-label-caps font-label-caps text-slate-500 uppercase">Tempo Médio</p>
+<h3 class="text-h2 font-h2 text-slate-900 mt-1">182 d</h3>
+</div>
+</div>
+</div>
+</main>
+
+
+</body></html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#f7f9fb",
+                        "outline-variant": "#c6c6cd",
+                        "outline": "#76777d",
+                        "inverse-primary": "#bec6e0",
+                        "surface-container-low": "#f2f4f6",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "tertiary": "#000000",
+                        "secondary-fixed": "#d3e4fe",
+                        "primary-container": "#131b2e",
+                        "surface-bright": "#f7f9fb",
+                        "surface": "#f7f9fb",
+                        "on-background": "#191c1e",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#565e74",
+                        "inverse-on-surface": "#eff1f3",
+                        "secondary": "#505f76",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#45464d",
+                        "tertiary-fixed": "#fcdeb5",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#54647a",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "tertiary-container": "#271901",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "inverse-surface": "#2d3133",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-container-high": "#e6e8ea",
+                        "secondary-container": "#d0e1fb",
+                        "primary-fixed": "#dae2fd",
+                        "on-tertiary-fixed": "#271901",
+                        "surface-dim": "#d8dadc",
+                        "on-surface": "#191c1e",
+                        "on-primary-fixed": "#131b2e",
+                        "error": "#ba1a1a",
+                        "surface-container": "#eceef0",
+                        "primary": "#000000",
+                        "on-primary-container": "#7c839b",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-container": "#98805d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "stack-lg": "24px",
+                        "sidebar-width": "260px",
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "container-padding": "32px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "h1": ["Inter"],
+                        "body-md": ["Inter"],
+                        "h3": ["Inter"],
+                        "code": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h2": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "h1": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "h3": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "code": ["13px", {"lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f7f9fb;
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="flex min-h-screen text-on-surface">
+<!-- SideNavBar (Authority: JSON & Style Guidance) -->
+<aside class="fixed left-0 top-0 h-screen w-[260px] border-r border-slate-200 bg-slate-50 flex flex-col h-full py-4 z-50">
+<div class="px-6 mb-8">
+<h1 class="text-xl font-black text-slate-900 tracking-tight">Juris</h1>
+<p class="text-[10px] text-slate-500 font-medium uppercase tracking-widest mt-1">Legal Management</p>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center px-3 py-2 text-slate-600 hover:bg-slate-100 transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">dashboard</span>
+<span class="font-inter text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center px-3 py-2 bg-slate-200/50 text-slate-900 border-l-2 border-slate-900 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">folder_shared</span>
+<span class="font-inter text-sm font-medium">Processos</span>
+</a>
+<a class="flex items-center px-3 py-2 text-slate-600 hover:bg-slate-100 transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">calendar_today</span>
+<span class="font-inter text-sm font-medium">Agenda</span>
+</a>
+<a class="flex items-center px-3 py-2 text-slate-600 hover:bg-slate-100 transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">payments</span>
+<span class="font-inter text-sm font-medium">Financeiro</span>
+</a>
+<a class="flex items-center px-3 py-2 text-slate-600 hover:bg-slate-100 transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">settings</span>
+<span class="font-inter text-sm font-medium">Configurações</span>
+</a>
+</nav>
+<div class="px-3 pt-4 border-t border-slate-200">
+<div class="flex items-center px-3 py-3 rounded-xl bg-white border border-slate-200">
+<img alt="Dr. Ricardo Silva" class="w-10 h-10 rounded-full object-cover border border-slate-100" data-alt="A professional portrait of a Brazilian male lawyer in his 40s, wearing a tailored navy blue suit and white shirt. The background is a blurred high-end law office with mahogany shelves and warm lighting. The image is crisp, modern, and exudes confidence and legal authority." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzBRuNz6BQBCgcRKNUcPji-ZGRPu9Et3kIstRIhK8vJd5aHtjxEH-HslrrBIkhvaTSxAtftyEab_YRJVuGrFKu05qTb_JncNZ2fXGsgonyDWcEzg2TNQS1aKu0oeVd__ed_bsMRc0Fv--v2yy-LpoYKGM-Jo9IG4s1fWkoHRSd93PdtUG1uDsDPUfb8JyQKC0tYbZfcWbkrNJl3-9JNjzXoHcc1SFpn8FC2oq6ve79fPxZBfIwKtUBZOhURQsDVoQ6arP8an5DiFMx"/>
+<div class="ml-3 overflow-hidden">
+<p class="font-inter text-sm font-bold text-slate-900 truncate">Dr. Ricardo Silva</p>
+<p class="font-inter text-[11px] text-slate-500 truncate">OAB/SP 123.456</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-[260px] min-h-screen flex flex-col">
+<!-- TopAppBar (Authority: JSON) -->
+<header class="flex justify-between items-center px-6 sticky top-0 z-40 bg-white/80 backdrop-blur-md h-14 border-b border-slate-200">
+<div class="flex items-center flex-1">
+<div class="relative w-64 group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
+<input class="w-full bg-slate-100 border-none rounded-full py-1.5 pl-10 pr-4 text-sm focus:ring-2 focus:ring-slate-900/10 transition-all" placeholder="Pesquisar documentos..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 transition-colors rounded-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]" data-icon="smart_toy">smart_toy</span>
+<span class="text-xs font-medium">IA Assistant</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 transition-colors rounded-lg">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 transition-colors rounded-lg">
+<span class="material-symbols-outlined text-[20px]">help</span>
+</button>
+</div>
+</header>
+<!-- Case Header (Fluid Container) -->
+<div class="px-container-padding pt-stack-lg bg-white border-b border-slate-200">
+<div class="max-w-[1200px] mx-auto">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-[10px] font-bold rounded uppercase tracking-wider">Processo Cível</span>
+<span class="text-slate-400 text-xs font-medium">0012345-67.2023.8.26.0100</span>
+</div>
+<div class="flex justify-between items-end mb-6">
+<div>
+<h2 class="font-h2 text-h2 text-slate-900">Ação Indenizatória: Souza vs. TechCorp Brasil</h2>
+<p class="text-body-sm text-slate-500 mt-1">Tribunal de Justiça do Estado de São Paulo • 15ª Vara Cível</p>
+</div>
+</div>
+<!-- Tabs -->
+<div class="flex gap-8 border-b border-transparent">
+<a class="pb-3 text-sm font-medium text-slate-500 hover:text-slate-900 border-b-2 border-transparent transition-all" href="#">Visão Geral</a>
+<a class="pb-3 text-sm font-medium text-slate-500 hover:text-slate-900 border-b-2 border-transparent transition-all" href="#">Linha do Tempo</a>
+<a class="pb-3 text-sm font-medium text-slate-900 border-b-2 border-slate-900 transition-all" href="#">Documentos</a>
+<a class="pb-3 text-sm font-medium text-slate-500 hover:text-slate-900 border-b-2 border-transparent transition-all" href="#">Financeiro</a>
+<a class="pb-3 text-sm font-medium text-slate-500 hover:text-slate-900 border-b-2 border-transparent transition-all" href="#">Partes</a>
+</div>
+</div>
+</div>
+<!-- Documents Canvas -->
+<div class="flex-1 p-container-padding overflow-y-auto">
+<div class="max-w-[1200px] mx-auto space-y-stack-lg">
+<!-- Repo Header & Filter -->
+<div class="flex justify-between items-center mb-4"><h3 class="font-h3 text-h3 text-slate-900">Repositório de Documentos</h3><div class="flex items-center gap-6"><div class="text-right"><p class="text-[10px] text-slate-400 font-label-caps uppercase">Armazenamento</p><div class="flex items-center gap-3"><div class="w-32 h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="bg-slate-900 h-full w-[45%]"></div></div><p class="text-[11px] text-slate-600">1.2 GB / 5 GB</p></div></div><div class="flex items-center gap-2 border-l border-slate-200 ml-2 pl-4"><button class="p-2 border border-slate-200 rounded-lg hover:bg-white transition-colors"><span class="material-symbols-outlined text-[20px] text-slate-600">filter_list</span></button><button class="p-2 border border-slate-200 rounded-lg hover:bg-white transition-colors"><span class="material-symbols-outlined text-[20px] text-slate-600">grid_view</span></button></div></div></div>
+<!-- Process Documents Table (Level 1 Surface) -->
+<section class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+<div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50"><h4 class="font-inter text-sm font-bold text-slate-900 uppercase tracking-tight">Arquivos do Processo</h4><div class="flex gap-2"><button class="bg-slate-900 text-white px-3 py-1 rounded text-[11px] font-bold flex items-center gap-1 hover:bg-slate-800 transition-all"><span class="material-symbols-outlined text-[14px]">upload_file</span>Fazer Upload</button><button class="text-[11px] font-bold text-slate-900 bg-white border border-slate-200 px-3 py-1 rounded hover:bg-slate-50 transition-colors">Ver todos (12)</button></div></div>
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-slate-100">
+<th class="px-6 py-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider">Nome do Arquivo</th>
+<th class="px-6 py-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider">Tipo</th>
+<th class="px-6 py-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider">Data de Upload</th>
+<th class="px-6 py-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider">Responsável</th>
+<th class="px-6 py-3 text-right text-[11px] font-bold text-slate-400 uppercase tracking-wider">Ações</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50">
+<tr class="hover:bg-slate-50/50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-red-500 mr-3">description</span>
+<span class="text-sm font-medium text-slate-900">Peticao_Inicial_Revisada.pdf</span>
+</div>
+</td>
+<td class="px-6 py-4"><span class="text-xs text-slate-600 bg-slate-100 px-2 py-1 rounded">PDF</span></td>
+<td class="px-6 py-4 text-xs text-slate-500">12 Mai 2023, 14:20</td>
+<td class="px-6 py-4 text-xs text-slate-700 font-medium">Dr. Ricardo Silva</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 transition-opacity"><button class="p-1.5 text-slate-400 hover:text-slate-900" title="Visualizar"><span class="material-symbols-outlined text-[18px]">visibility</span></button><button class="p-1.5 text-slate-400 hover:text-slate-900" title="Download"><span class="material-symbols-outlined text-[18px]">download</span></button><button class="p-1.5 text-slate-400 hover:text-error" title="Excluir"><span class="material-symbols-outlined text-[18px]">delete</span></button></div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-blue-500 mr-3">article</span>
+<span class="text-sm font-medium text-slate-900">Contrato_Social_TechCorp.docx</span>
+</div>
+</td>
+<td class="px-6 py-4"><span class="text-xs text-slate-600 bg-slate-100 px-2 py-1 rounded">Word</span></td>
+<td class="px-6 py-4 text-xs text-slate-500">14 Mai 2023, 09:15</td>
+<td class="px-6 py-4 text-xs text-slate-700 font-medium">Secretaria Judic.</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 transition-opacity"><button class="p-1.5 text-slate-400 hover:text-slate-900" title="Visualizar"><span class="material-symbols-outlined text-[18px]">visibility</span></button><button class="p-1.5 text-slate-400 hover:text-slate-900" title="Download"><span class="material-symbols-outlined text-[18px]">download</span></button><button class="p-1.5 text-slate-400 hover:text-error" title="Excluir"><span class="material-symbols-outlined text-[18px]">delete</span></button></div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-slate-500 mr-3">image</span>
+<span class="text-sm font-medium text-slate-900">Evidencia_Dano_Material_01.jpg</span>
+</div>
+</td>
+<td class="px-6 py-4"><span class="text-xs text-slate-600 bg-slate-100 px-2 py-1 rounded">Imagem</span></td>
+<td class="px-6 py-4 text-xs text-slate-500">15 Mai 2023, 16:45</td>
+<td class="px-6 py-4 text-xs text-slate-700 font-medium">Cliente (Souza)</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 transition-opacity"><button class="p-1.5 text-slate-400 hover:text-slate-900" title="Visualizar"><span class="material-symbols-outlined text-[18px]">visibility</span></button><button class="p-1.5 text-slate-400 hover:text-slate-900" title="Download"><span class="material-symbols-outlined text-[18px]">download</span></button><button class="p-1.5 text-slate-400 hover:text-error" title="Excluir"><span class="material-symbols-outlined text-[18px]">delete</span></button></div>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<!-- Event Attachments (Asymmetric/Bento style section) -->
+<div class="grid grid-cols-1 gap-stack-lg mt-stack-lg">
+<div class="">
+<div class="mb-4">
+<h4 class="font-inter text-sm font-bold text-slate-900 uppercase tracking-tight">Anexos de Eventos</h4>
+<p class="text-xs text-slate-500">Documentos vinculados a marcos específicos da linha do tempo.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6"><!-- Milestone 1 -->
+<div class="bg-white border border-slate-200 rounded-xl overflow-hidden"><div class="px-6 py-3 border-b border-slate-100 bg-slate-50/30 flex justify-between items-center"><div class="flex items-center gap-3"><div class="w-2 h-2 rounded-full bg-amber-500"></div><span class="text-sm font-bold text-slate-900">Audiência de Conciliação</span><span class="text-[10px] font-medium text-slate-400">22 JUN 2023</span></div><div class="flex gap-3"><button class="text-[10px] font-bold text-slate-600 flex items-center gap-1 hover:text-slate-900"><span class="material-symbols-outlined text-[14px]">upload</span>Upload</button><button class="text-xs font-bold text-slate-900 hover:underline transition-all">Ver todos (3)</button></div></div><div class="divide-y divide-slate-50 flex-1"><div class="px-6 py-3 flex items-center hover:bg-slate-50 transition-colors group"><span class="material-symbols-outlined text-[20px] text-slate-400 mr-3">description</span><span class="text-sm font-medium text-slate-700 flex-1">Ata_Audiencia_Final.pdf</span><div class="flex gap-1"><button class="p-1 text-slate-400 hover:text-slate-900"><span class="material-symbols-outlined text-[16px]">visibility</span></button><button class="p-1 text-slate-400 hover:text-slate-900"><span class="material-symbols-outlined text-[16px]">download</span></button><button class="p-1 text-slate-400 hover:text-error"><span class="material-symbols-outlined text-[16px]">delete</span></button></div></div><div class="px-6 py-3 flex items-center hover:bg-slate-50 transition-colors group"><span class="material-symbols-outlined text-[20px] text-slate-400 mr-3">mic</span><span class="text-sm font-medium text-slate-700 flex-1">Audio_Depoimento_01.mp3</span><div class="flex gap-1"><button class="p-1 text-slate-400 hover:text-slate-900"><span class="material-symbols-outlined text-[16px]">visibility</span></button><button class="p-1 text-slate-400 hover:text-slate-900"><span class="material-symbols-outlined text-[16px]">download</span></button><button class="p-1 text-slate-400 hover:text-error"><span class="material-symbols-outlined text-[16px]">delete</span></button></div></div></div></div>
+<!-- Milestone 2 -->
+<div class="bg-white border border-slate-200 rounded-xl overflow-hidden"><div class="px-6 py-3 border-b border-slate-100 bg-slate-50/30 flex justify-between items-center"><div class="flex items-center gap-3"><div class="w-2 h-2 rounded-full bg-slate-900"></div><span class="text-sm font-bold text-slate-900">Petição Inicial</span><span class="text-[10px] font-medium text-slate-400">10 MAI 2023</span></div><div class="flex gap-3"><button class="text-[10px] font-bold text-slate-600 flex items-center gap-1 hover:text-slate-900"><span class="material-symbols-outlined text-[14px]">upload</span>Upload</button><button class="text-xs font-bold text-slate-900 hover:underline transition-all">Ver todos (5)</button></div></div><div class="divide-y divide-slate-50 flex-1"><div class="px-6 py-3 flex items-center hover:bg-slate-50 transition-colors group"><span class="material-symbols-outlined text-[20px] text-slate-400 mr-3">description</span><span class="text-sm font-medium text-slate-700 flex-1">Procuracao_Assinada.pdf</span><div class="flex gap-1"><button class="p-1 text-slate-400 hover:text-slate-900"><span class="material-symbols-outlined text-[16px]">visibility</span></button><button class="p-1 text-slate-400 hover:text-slate-900"><span class="material-symbols-outlined text-[16px]">download</span></button><button class="p-1 text-slate-400 hover:text-error"><span class="material-symbols-outlined text-[16px]">delete</span></button></div></div><div class="px-6 py-3 flex items-center hover:bg-slate-50 transition-colors group"><span class="material-symbols-outlined text-[20px] text-slate-400 mr-3">receipt</span><span class="text-sm font-medium text-slate-700 flex-1">Guia_Custas_Pagas.pdf</span><div class="flex gap-1"><button class="p-1 text-slate-400 hover:text-slate-900"><span class="material-symbols-outlined text-[16px]">visibility</span></button><button class="p-1 text-slate-400 hover:text-slate-900"><span class="material-symbols-outlined text-[16px]">download</span></button><button class="p-1 text-slate-400 hover:text-error"><span class="material-symbols-outlined text-[16px]">delete</span></button></div></div></div></div></div>
+</div>
+<!-- Sidebar Content / Quick View -->
+</div>
+</div>
+</div>
+</main>
+</body></html>

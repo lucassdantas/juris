@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#f7f9fb",
+                        "outline-variant": "#c6c6cd",
+                        "outline": "#76777d",
+                        "inverse-primary": "#bec6e0",
+                        "surface-container-low": "#f2f4f6",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "tertiary": "#000000",
+                        "secondary-fixed": "#d3e4fe",
+                        "primary-container": "#131b2e",
+                        "surface-bright": "#f7f9fb",
+                        "surface": "#f7f9fb",
+                        "on-background": "#191c1e",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#565e74",
+                        "inverse-on-surface": "#eff1f3",
+                        "secondary": "#505f76",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#45464d",
+                        "tertiary-fixed": "#fcdeb5",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#54647a",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "tertiary-container": "#271901",
+                        "surface-variant": "#e0e3e5",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "inverse-surface": "#2d3133",
+                        "primary-fixed-dim": "#bec6e0",
+                        "surface-container-high": "#e6e8ea",
+                        "secondary-container": "#d0e1fb",
+                        "primary-fixed": "#dae2fd",
+                        "on-tertiary-fixed": "#271901",
+                        "surface-dim": "#d8dadc",
+                        "on-surface": "#191c1e",
+                        "on-primary-fixed": "#131b2e",
+                        "error": "#ba1a1a",
+                        "surface-container": "#eceef0",
+                        "primary": "#000000",
+                        "on-primary-container": "#7c839b",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-tertiary-container": "#98805d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "stack-md": "16px",
+                        "stack-lg": "24px",
+                        "sidebar-width": "260px",
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "container-padding": "32px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "h1": ["Inter"],
+                        "body-md": ["Inter"],
+                        "h3": ["Inter"],
+                        "code": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h2": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "h1": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "h3": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "code": ["13px", {"lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "500"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f7f9fb;
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="flex min-h-screen text-on-surface">
+<!-- SideNavBar (Authority: SCREEN_15) -->
+<aside class="fixed left-0 top-0 h-screen w-[260px] border-r border-slate-200 bg-slate-50 flex flex-col h-full py-4 z-50">
+<div class="px-6 mb-8">
+<h1 class="text-xl font-black text-slate-900 tracking-tight">Juris</h1>
+<p class="text-[10px] text-slate-500 font-medium uppercase tracking-widest mt-1">Legal Management</p>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center px-3 py-2 text-slate-600 hover:bg-slate-100 transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">dashboard</span>
+<span class="font-inter text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center px-3 py-2 bg-slate-200/50 text-slate-900 border-l-2 border-slate-900 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">folder_shared</span>
+<span class="font-inter text-sm font-medium">Processos</span>
+</a>
+<a class="flex items-center px-3 py-2 text-slate-600 hover:bg-slate-100 transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">calendar_today</span>
+<span class="font-inter text-sm font-medium">Agenda</span>
+</a>
+<a class="flex items-center px-3 py-2 text-slate-600 hover:bg-slate-100 transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">payments</span>
+<span class="font-inter text-sm font-medium">Financeiro</span>
+</a>
+<a class="flex items-center px-3 py-2 text-slate-600 hover:bg-slate-100 transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined mr-3 text-[20px]">settings</span>
+<span class="font-inter text-sm font-medium">Configurações</span>
+</a>
+</nav>
+<div class="px-3 pt-4 border-t border-slate-200">
+<div class="flex items-center px-3 py-3 rounded-xl bg-white border border-slate-200">
+<img alt="Dr. Ricardo Silva" class="w-10 h-10 rounded-full object-cover border border-slate-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzBRuNz6BQBCgcRKNUcPji-ZGRPu9Et3kIstRIhK8vJd5aHtjxEH-HslrrBIkhvaTSxAtftyEab_YRJVuGrFKu05qTb_JncNZ2fXGsgonyDWcEzg2TNQS1aKu0oeVd__ed_bsMRc0Fv--v2yy-LpoYKGM-Jo9IG4s1fWkoHRSd93PdtUG1uDsDPUfb8JyQKC0tYbZfcWbkrNJl3-9JNjzXoHcc1SFpn8FC2oq6ve79fPxZBfIwKtUBZOhURQsDVoQ6arP8an5DiFMx"/>
+<div class="ml-3 overflow-hidden">
+<p class="font-inter text-sm font-bold text-slate-900 truncate">Dr. Ricardo Silva</p>
+<p class="font-inter text-[11px] text-slate-500 truncate">OAB/SP 123.456</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-[260px] min-h-screen flex flex-col">
+<!-- TopAppBar (Authority: SCREEN_15) -->
+<header class="flex justify-between items-center px-6 sticky top-0 z-40 bg-white/80 backdrop-blur-md h-14 border-b border-slate-200">
+<div class="flex items-center flex-1">
+<div class="relative w-64 group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
+<input class="w-full bg-slate-100 border-none rounded-full py-1.5 pl-10 pr-4 text-sm focus:ring-2 focus:ring-slate-900/10 transition-all" placeholder="Pesquisar documentos..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 transition-colors rounded-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]" data-icon="smart_toy">smart_toy</span>
+<span class="text-xs font-medium">IA Assistant</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 transition-colors rounded-lg">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 transition-colors rounded-lg">
+<span class="material-symbols-outlined text-[20px]">help</span>
+</button>
+</div>
+</header>
+<!-- Case Header (Authority: SCREEN_15) -->
+<div class="px-container-padding pt-stack-lg bg-white border-b border-slate-200">
+<div class="max-w-[1200px] mx-auto">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-[10px] font-bold rounded uppercase tracking-wider">Processo Cível</span>
+<span class="text-slate-400 text-xs font-medium">0012345-67.2023.8.26.0100</span>
+</div>
+<div class="flex justify-between items-end mb-6">
+<div>
+<h2 class="font-h2 text-h2 text-slate-900">Ação Indenizatória: Souza vs. TechCorp Brasil</h2>
+<p class="text-body-sm text-slate-500 mt-1">Tribunal de Justiça do Estado de São Paulo • 15ª Vara Cível</p>
+</div>
+</div>
+<!-- Tabs -->
+<div class="flex gap-8 border-b border-transparent">
+<a class="pb-3 text-sm font-medium text-slate-500 hover:text-slate-900 border-b-2 border-transparent transition-all" href="#">Visão Geral</a>
+<a class="pb-3 text-sm font-medium text-slate-500 hover:text-slate-900 border-b-2 border-transparent transition-all" href="#">Linha do Tempo</a>
+<a class="pb-3 text-sm font-medium text-slate-500 hover:text-slate-900 border-b-2 border-transparent transition-all" href="#">Documentos</a>
+<a class="pb-3 text-sm font-medium text-slate-900 border-b-2 border-slate-900 transition-all" href="#">Financeiro</a>
+<a class="pb-3 text-sm font-medium text-slate-500 hover:text-slate-900 border-b-2 border-transparent transition-all" href="#">Partes</a>
+</div>
+</div>
+</div>
+<!-- Content Area: Financial (Restored Content) -->
+<div class="flex-1 p-container-padding overflow-y-auto">
+<div class="max-w-[1200px] mx-auto space-y-8">
+<!-- Summary Cards -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+<p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Honorários Totais</p>
+<h3 class="text-2xl font-bold text-slate-900">R$ 45.000,00</h3>
+<div class="mt-2 flex items-center gap-1 text-emerald-600">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span class="text-[11px] font-semibold">+12% vs. previsto</span>
+</div>
+</div>
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+<p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Recebido</p>
+<h3 class="text-2xl font-bold text-emerald-600">R$ 15.000,00</h3>
+<div class="w-full bg-slate-100 h-1.5 rounded-full mt-4 overflow-hidden">
+<div class="bg-emerald-500 h-full w-1/3"></div>
+</div>
+</div>
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+<p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">A Receber</p>
+<h3 class="text-2xl font-bold text-amber-500">R$ 30.000,00</h3>
+<p class="mt-2 text-[11px] text-slate-500 font-medium">3 parcelas restantes</p>
+</div>
+<div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+<p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Despesas do Processo</p>
+<h3 class="text-2xl font-bold text-slate-900">R$ 2.450,80</h3>
+<div class="mt-2 flex items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined text-[14px]">info</span>
+<span class="text-[11px] font-medium">Aguardando reembolso</span>
+</div>
+</div>
+</div>
+<!-- Honorários e Cobranças -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<h3 class="text-lg font-bold text-slate-900">Honorários e Cobranças</h3>
+<button class="p-1.5 text-slate-400 hover:bg-slate-100 rounded-lg">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-lg text-sm font-bold hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                                Novo Lançamento
+                            </button>
+</div>
+</div>
+<div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50/50 border-b border-slate-200">
+<th class="px-6 py-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider">Descrição</th>
+<th class="px-6 py-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider text-right">Valor</th>
+<th class="px-6 py-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider">Vencimento</th>
+<th class="px-6 py-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider">Status</th>
+<th class="px-6 py-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider text-right">Ações</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-slate-900">Honorários Pro Labore - Parcela 01/03</td>
+<td class="px-6 py-4 text-sm text-slate-900 text-right font-bold">R$ 15.000,00</td>
+<td class="px-6 py-4 text-sm text-slate-500">10 Abr 2024</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span class="text-[10px] font-bold">Pago</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 text-slate-400">
+<button class="hover:text-slate-900"><span class="material-symbols-outlined text-[18px]">visibility</span></button>
+<button class="hover:text-slate-900"><span class="material-symbols-outlined text-[18px]">receipt_long</span></button>
+<button class="hover:text-slate-900"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="hover:text-red-600"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-slate-900">Honorários Pro Labore - Parcela 02/03</td>
+<td class="px-6 py-4 text-sm text-slate-900 text-right font-bold">R$ 15.000,00</td>
+<td class="px-6 py-4 text-sm text-slate-500">10 Mai 2024</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+<span class="text-[10px] font-bold">Pendente</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 text-slate-400">
+<button class="hover:text-slate-900"><span class="material-symbols-outlined text-[18px]">visibility</span></button>
+<button class="hover:text-slate-900"><span class="material-symbols-outlined text-[18px]">mail</span></button>
+<button class="hover:text-slate-900"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="hover:text-red-600"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-slate-900">Taxa de Sucesso (Estimado)</td>
+<td class="px-6 py-4 text-sm text-slate-900 text-right font-bold">R$ 15.000,00</td>
+<td class="px-6 py-4 text-sm text-slate-500">--</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-slate-500 bg-slate-50 px-2.5 py-1 rounded-full w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+<span class="text-[10px] font-bold">Aguardando Êxito</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 text-slate-400">
+<button class="hover:text-slate-900"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="hover:text-red-600"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Despesas Reembolsáveis -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<h3 class="text-lg font-bold text-slate-900">Despesas Reembolsáveis</h3>
+<button class="p-1.5 text-slate-400 hover:bg-slate-100 rounded-lg">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+</div>
+<button class="w-9 h-9 flex items-center justify-center border border-slate-200 rounded-lg text-slate-400 hover:bg-slate-900 hover:text-white transition-all">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+<div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50/50 border-b border-slate-200">
+<th class="px-6 py-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider">Descrição</th>
+<th class="px-6 py-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider text-right">Valor</th>
+<th class="px-6 py-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider">Data</th>
+<th class="px-6 py-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider">Responsável</th>
+<th class="px-6 py-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider">Status</th>
+<th class="px-6 py-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider text-right">Ações</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-slate-900">Custas Processuais - Distribuição</td>
+<td class="px-6 py-4 text-sm text-slate-900 text-right font-bold">R$ 1.820,50</td>
+<td class="px-6 py-4 text-sm text-slate-500">12 Mar 2024</td>
+<td class="px-6 py-4 text-sm text-slate-600">Ricardo Almeida</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+<span class="text-[10px] font-bold">Reembolsado</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 text-slate-400">
+<button class="hover:text-slate-900"><span class="material-symbols-outlined text-[18px]">attach_file</span></button>
+<button class="hover:text-slate-900"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-slate-900">Deslocamento e Estacionamento (Fórum)</td>
+<td class="px-6 py-4 text-sm text-slate-900 text-right font-bold">R$ 85,30</td>
+<td class="px-6 py-4 text-sm text-slate-500">18 Abr 2024</td>
+<td class="px-6 py-4 text-sm text-slate-600">Helena Silva</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+<span class="text-[10px] font-bold">Pendente</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 text-slate-400">
+<button class="hover:text-slate-900"><span class="material-symbols-outlined text-[18px]">attach_file</span></button>
+<button class="hover:text-slate-900"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-slate-900">Cópia e Digitalização de Documentos</td>
+<td class="px-6 py-4 text-sm text-slate-900 text-right font-bold">R$ 545,00</td>
+<td class="px-6 py-4 text-sm text-slate-500">02 Mai 2024</td>
+<td class="px-6 py-4 text-sm text-slate-600">Administrativo</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5 text-red-600 bg-red-50 px-2.5 py-1 rounded-full w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+<span class="text-[10px] font-bold">Vencido</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 text-slate-400">
+<button class="hover:text-slate-900" title="Ver aviso"><span class="material-symbols-outlined text-[18px]">warning</span></button>
+<button class="hover:text-slate-900"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</div>
+</main>
+</body></html>

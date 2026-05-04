@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "surface-bright": "#f7f9fb",
+                    "tertiary-fixed": "#fcdeb5",
+                    "surface-container-low": "#f2f4f6",
+                    "on-secondary-fixed": "#0b1c30",
+                    "inverse-primary": "#bec6e0",
+                    "primary": "#000000",
+                    "surface-variant": "#e0e3e5",
+                    "error": "#ba1a1a",
+                    "secondary-container": "#d0e1fb",
+                    "background": "#f7f9fb",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#131b2e",
+                    "inverse-surface": "#2d3133",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#f7f9fb",
+                    "outline-variant": "#c6c6cd",
+                    "surface-dim": "#d8dadc",
+                    "tertiary-container": "#271901",
+                    "secondary": "#505f76",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-tertiary-container": "#98805d",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "outline": "#76777d",
+                    "tertiary-fixed-dim": "#dec29a",
+                    "on-background": "#191c1e",
+                    "on-surface-variant": "#45464d",
+                    "on-primary": "#ffffff",
+                    "primary-container": "#131b2e",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#7c839b",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed": "#dae2fd",
+                    "on-tertiary-fixed-variant": "#574425",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#271901",
+                    "on-surface": "#191c1e",
+                    "surface-tint": "#565e74",
+                    "surface-container": "#eceef0",
+                    "secondary-fixed": "#d3e4fe",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "tertiary": "#000000",
+                    "surface-container-highest": "#e0e3e5",
+                    "surface-container-high": "#e6e8ea",
+                    "on-secondary-container": "#54647a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-md": "16px",
+                    "container-padding": "32px",
+                    "sidebar-width": "260px",
+                    "stack-lg": "24px",
+                    "gutter": "24px",
+                    "unit": "4px",
+                    "stack-sm": "8px"
+            },
+            "fontFamily": {
+                    "code": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "h2": ["Inter"],
+                    "h1": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "h3": ["Inter"]
+            },
+            "fontSize": {
+                    "code": ["13px", {"lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "500"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "h1": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "h3": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            grid-auto-rows: 1fr;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md antialiased text-on-surface">
+<!-- SideNavBar -->
+<aside class="fixed h-screen w-[260px] border-r left-0 top-0 bg-slate-50 dark:bg-slate-950 border-slate-200 dark:border-slate-800 flex flex-col h-full justify-between py-6 font-inter antialiased text-sm tracking-tight z-50">
+<div>
+<div class="px-6 mb-10">
+<h1 class="text-xl font-bold text-slate-900 dark:text-slate-100 uppercase tracking-widest">Juris</h1>
+<p class="text-[10px] text-slate-500 font-medium uppercase tracking-tighter">Escritório Digital</p>
+</div>
+<nav class="space-y-1 px-3">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors rounded-md group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors rounded-md group" href="#">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+<span>Processos</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors rounded-md group" href="#">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+<span>Prazos</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-slate-200/50 dark:bg-slate-800/50 border-l-2 border-slate-900 dark:border-slate-100 text-slate-900 dark:text-white font-medium group" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span>Calendário</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors rounded-md group" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Configurações</span>
+</a>
+</nav>
+</div>
+<div class="px-3">
+<div class="flex items-center gap-3 px-3 py-4 border-t border-slate-200 dark:border-slate-800">
+<img alt="Dra. Helena Silva" class="w-10 h-10 rounded-full object-cover border border-slate-200 shadow-sm" data-alt="A professional headshot of a female lawyer named Dr. Helena Silva, dressed in a sophisticated dark charcoal blazer. She is set against a clean, blurred office background with warm, soft lighting that highlights her authoritative and friendly expression. The visual style is high-end corporate photography, focusing on clarity, professionalism, and a neutral, modern color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByuTD7gJQT2-CaqaYQGTS1VzXjAa7qWmoVW9cG7gF6_tjvySv4rN7DZXzapcT-6-1jCXF5VsgxjlwnRHF-uxUpJzdyiwI8Uist6pT0XLWN6EhHuMfZZyxTPaV21FKKVbxGVs9EAKjYBNElwHdKUGHBCO3IR18dQe7fJmQsU36bszXIS3XQWMKwI9zr96bn-APz2bNaFI1mZj1bgGZbm1v-2aIBCI57E_3mbMcsdrlXWgo5qVQWSYqvsbgsmHSngiVTWojmiFaeTJWf"/>
+<div class="overflow-hidden">
+<p class="font-medium text-slate-900 dark:text-white truncate">Dra. Helena Silva</p>
+<p class="text-xs text-slate-500 truncate">OAB/SP 123.456</p>
+</div>
+<span class="material-symbols-outlined text-slate-400 ml-auto cursor-pointer" data-icon="logout">logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-[260px] min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="sticky top-0 w-full z-40 border-b bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-slate-200 dark:border-slate-800 flex items-center justify-between px-6 py-3 font-inter text-sm">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg group-focus-within:text-slate-900 transition-colors" data-icon="search">search</span>
+<input class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-md pl-10 pr-4 py-2 text-sm focus:ring-1 focus:ring-slate-900 transition-all outline-none" placeholder="Buscar compromissos..." type="text"/>
+</div>
+<button class="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-all text-slate-500">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md transition-all duration-200 ease-in-out">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md transition-all duration-200 ease-in-out relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 text-slate-900 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-md transition-all duration-200 ease-in-out flex items-center gap-2 font-medium">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span>Juris AI</span>
+</button>
+</div>
+</header>
+<!-- Calendar Dashboard Area -->
+<section class="flex-1 p-6 space-y-6">
+<!-- Calendar Header -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<h2 class="font-h1 text-h1 text-slate-900 tracking-tight">Novembro 2024</h2>
+<div class="flex border border-slate-200 rounded-md bg-white">
+<button class="p-1.5 hover:bg-slate-50 border-r border-slate-200 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="px-3 py-1.5 text-xs font-medium hover:bg-slate-50 transition-colors">Hoje</button>
+<button class="p-1.5 hover:bg-slate-50 border-l border-slate-200 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex p-1 bg-slate-100 rounded-lg">
+<button class="px-4 py-1.5 text-xs font-semibold bg-white shadow-sm rounded-md text-slate-900">Mês</button>
+<button class="px-4 py-1.5 text-xs font-medium text-slate-500 hover:text-slate-700 transition-colors">Semana</button>
+<button class="px-4 py-1.5 text-xs font-medium text-slate-500 hover:text-slate-700 transition-colors">Dia</button>
+</div>
+<button class="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-md hover:opacity-90 transition-all font-medium text-sm">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                        Novo Compromisso
+                    </button>
+</div>
+</div>
+<!-- Google Calendar Style Grid -->
+<div class="flex-1 bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col shadow-sm">
+<!-- Days of Week Header -->
+<div class="grid grid-cols-7 border-b border-slate-200 bg-slate-50">
+<div class="py-3 text-center text-xs font-label-caps text-slate-500 border-r border-slate-100 last:border-r-0">DOM</div>
+<div class="py-3 text-center text-xs font-label-caps text-slate-500 border-r border-slate-100 last:border-r-0">SEG</div>
+<div class="py-3 text-center text-xs font-label-caps text-slate-500 border-r border-slate-100 last:border-r-0">TER</div>
+<div class="py-3 text-center text-xs font-label-caps text-slate-500 border-r border-slate-100 last:border-r-0">QUA</div>
+<div class="py-3 text-center text-xs font-label-caps text-slate-500 border-r border-slate-100 last:border-r-0">QUI</div>
+<div class="py-3 text-center text-xs font-label-caps text-slate-500 border-r border-slate-100 last:border-r-0">SEX</div>
+<div class="py-3 text-center text-xs font-label-caps text-slate-500 border-r border-slate-100 last:border-r-0">SÁB</div>
+</div>
+<!-- Days Grid -->
+<div class="grid grid-cols-7 flex-1 min-h-[600px]">
+<!-- Empty/Previous Month -->
+<div class="border-r border-b border-slate-100 p-2 bg-slate-50/50 flex flex-col">
+<span class="text-xs text-slate-400 font-medium ml-auto">27</span>
+</div>
+<div class="border-r border-b border-slate-100 p-2 bg-slate-50/50 flex flex-col">
+<span class="text-xs text-slate-400 font-medium ml-auto">28</span>
+</div>
+<div class="border-r border-b border-slate-100 p-2 bg-slate-50/50 flex flex-col">
+<span class="text-xs text-slate-400 font-medium ml-auto">29</span>
+</div>
+<div class="border-r border-b border-slate-100 p-2 bg-slate-50/50 flex flex-col">
+<span class="text-xs text-slate-400 font-medium ml-auto">30</span>
+</div>
+<div class="border-r border-b border-slate-100 p-2 bg-slate-50/50 flex flex-col">
+<span class="text-xs text-slate-400 font-medium ml-auto">31</span>
+</div>
+<!-- Current Month Days -->
+<!-- Day 1 -->
+<div class="border-r border-b border-slate-100 p-2 hover:bg-slate-50 transition-colors group flex flex-col min-h-[120px]">
+<span class="text-xs text-slate-500 font-medium ml-auto">1</span>
+<div class="mt-1 space-y-1">
+<div class="bg-blue-50 text-blue-700 px-2 py-1 rounded text-[11px] font-medium border-l-2 border-blue-600 truncate cursor-pointer hover:bg-blue-100 group/item flex items-center justify-between">
+<span>Reunião: Dr. Silva</span>
+<span class="material-symbols-outlined opacity-0 group-hover/item:opacity-100 text-[12px]" data-icon="edit">edit</span>
+</div>
+</div>
+</div>
+<!-- Day 2 (Saturday) -->
+<div class="border-b border-slate-100 p-2 hover:bg-slate-50 transition-colors group flex flex-col min-h-[120px]">
+<span class="text-xs text-slate-500 font-medium ml-auto">2</span>
+</div>
+<!-- Day 3-9 Row -->
+<div class="border-r border-b border-slate-100 p-2 hover:bg-slate-50 flex flex-col"><span class="text-xs text-slate-500 ml-auto">3</span></div>
+<div class="border-r border-b border-slate-100 p-2 hover:bg-slate-50 flex flex-col"><span class="text-xs text-slate-500 ml-auto">4</span></div>
+<!-- Urgent Event Day 5 -->
+<div class="border-r border-b border-slate-100 p-2 hover:bg-slate-50 flex flex-col">
+<span class="text-xs text-slate-500 ml-auto">5</span>
+<div class="mt-1 space-y-1">
+<div class="bg-red-50 text-red-700 px-2 py-1 rounded text-[11px] font-bold border-l-2 border-red-600 truncate cursor-pointer hover:bg-red-100 group/item flex items-center justify-between">
+<span>PRAZO FATAL: Contestação</span>
+<span class="material-symbols-outlined opacity-0 group-hover/item:opacity-100 text-[12px]" data-icon="priority_high">priority_high</span>
+</div>
+</div>
+</div>
+<div class="border-r border-b border-slate-100 p-2 hover:bg-slate-50 flex flex-col"><span class="text-xs text-slate-500 ml-auto">6</span></div>
+<div class="border-r border-b border-slate-100 p-2 hover:bg-slate-50 flex flex-col"><span class="text-xs text-slate-500 ml-auto">7</span></div>
+<div class="border-r border-b border-slate-100 p-2 hover:bg-slate-50 flex flex-col"><span class="text-xs text-slate-500 ml-auto">8</span></div>
+<div class="border-b border-slate-100 p-2 hover:bg-slate-50 flex flex-col"><span class="text-xs text-slate-500 ml-auto">9</span></div>
+<!-- Day 10-16 Row -->
+<div class="border-r border-b border-slate-100 p-2 hover:bg-slate-50 flex flex-col"><span class="text-xs text-slate-500 ml-auto">10</span></div>
+<div class="border-r border-b border-slate-100 p-2 hover:bg-slate-50 flex flex-col"><span class="text-xs text-slate-500 ml-auto">11</span></div>
+<!-- Audiencia Day 12 -->
+<div class="border-r border-b border-slate-100 p-2 hover:bg-slate-50 flex flex-col">
+<span class="text-xs text-slate-900 font-bold ml-auto bg-slate-200 rounded-full w-5 h-5 flex items-center justify-center">12</span>
+<div class="mt-1 space-y-1">
+<div class="bg-amber-50 text-amber-800 px-2 py-1 rounded text-[11px] font-medium border-l-2 border-amber-500 truncate cursor-pointer hover:bg-amber-100 group/item flex items-center justify-between">
+<span>Audiência: Proc. 4452</span>
+<span class="material-symbols-outlined opacity-0 group-hover/item:opacity-100 text-[12px]" data-icon="gavel">gavel</span>
+</div>
+<div class="bg-blue-50 text-blue-700 px-2 py-1 rounded text-[11px] font-medium border-l-2 border-blue-600 truncate cursor-pointer hover:bg-blue-100">
+<span>14:00 - Reunião Aluguel</span>
+</div>
+</div>
+</div>
+<div class="border-r border-b border-slate-100 p-2 hover:bg-slate-50 flex flex-col"><span class="text-xs text-slate-500 ml-auto">13</span></div>
+<div class="border-r border-b border-slate-100 p-2 hover:bg-slate-50 flex flex-col"><span class="text-xs text-slate-500 ml-auto">14</span></div>
+<div class="border-r border-b border-slate-100 p-2 hover:bg-slate-50 flex flex-col"><span class="text-xs text-slate-500 ml-auto">15</span></div>
+<div class="border-b border-slate-100 p-2 hover:bg-slate-50 flex flex-col"><span class="text-xs text-slate-500 ml-auto">16</span></div>
+<!-- Day 17-23 Row -->
+<div class="border-r border-b border-slate-100 p-2 hover:bg-slate-50 flex flex-col"><span class="text-xs text-slate-500 ml-auto">17</span></div>
+<div class="border-r border-b border-slate-100 p-2 hover:bg-slate-50 flex flex-col"><span class="text-xs text-slate-500 ml-auto">18</span></div>
+<div class="border-r border-b border-slate-100 p-2 hover:bg-slate-50 flex flex-col"><span class="text-xs text-slate-500 ml-auto">19</span></div>
+<div class="border-r border-b border-slate-100 p-2 hover:bg-slate-50 flex flex-col"><span class="text-xs text-slate-500 ml-auto">20</span></div>
+<div class="border-r border-b border-slate-100 p-2 hover:bg-slate-50 flex flex-col"><span class="text-xs text-slate-500 ml-auto">21</span></div>
+<div class="border-r border-b border-slate-100 p-2 hover:bg-slate-50 flex flex-col">
+<span class="text-xs text-slate-500 ml-auto">22</span>
+<div class="mt-1 space-y-1">
+<div class="bg-red-50 text-red-700 px-2 py-1 rounded text-[11px] font-bold border-l-2 border-red-600 truncate cursor-pointer hover:bg-red-100">
+<span>Recurso Extraordinário</span>
+</div>
+</div>
+</div>
+<div class="border-b border-slate-100 p-2 hover:bg-slate-50 flex flex-col"><span class="text-xs text-slate-500 ml-auto">23</span></div>
+<!-- Day 24-30 Row -->
+<div class="border-r border-slate-100 p-2 hover:bg-slate-50 flex flex-col border-b border-slate-100"><span class="text-xs text-slate-500 ml-auto">24</span></div>
+<div class="border-r border-slate-100 p-2 hover:bg-slate-50 flex flex-col border-b border-slate-100"><span class="text-xs text-slate-500 ml-auto">25</span></div>
+<div class="border-r border-slate-100 p-2 hover:bg-slate-50 flex flex-col border-b border-slate-100"><span class="text-xs text-slate-500 ml-auto">26</span></div>
+<div class="border-r border-slate-100 p-2 hover:bg-slate-50 flex flex-col border-b border-slate-100"><span class="text-xs text-slate-500 ml-auto">27</span></div>
+<div class="border-r border-slate-100 p-2 hover:bg-slate-50 flex flex-col border-b border-slate-100"><span class="text-xs text-slate-500 ml-auto">28</span></div>
+<div class="border-r border-slate-100 p-2 hover:bg-slate-50 flex flex-col border-b border-slate-100"><span class="text-xs text-slate-500 ml-auto">29</span></div>
+<div class="p-2 hover:bg-slate-50 flex flex-col border-b border-slate-100"><span class="text-xs text-slate-500 ml-auto">30</span></div>
+</div>
+</div>
+<!-- Legenda & Resumo -->
+<div class="flex items-center gap-8 py-4 px-6 bg-slate-50 border border-slate-200 rounded-lg">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-blue-600"></div>
+<span class="text-xs font-medium text-slate-600">Reunião Cliente</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-red-600"></div>
+<span class="text-xs font-medium text-slate-600">Prazo Fatal</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-amber-500"></div>
+<span class="text-xs font-medium text-slate-600">Audiência</span>
+</div>
+<div class="ml-auto text-slate-400 text-xs italic">
+                    Exibindo agenda consolidada de 4 tribunais sincronizados.
+                </div>
+</div>
+</section>
+</main>
+<!-- Floating Quick Edit Popover (Mockup State) -->
+<div class="hidden fixed bottom-10 right-10 w-72 bg-white border border-slate-200 shadow-xl rounded-xl p-4 z-50 animate-in fade-in slide-in-from-bottom-4 duration-300">
+<div class="flex items-center justify-between mb-3">
+<h4 class="font-bold text-slate-900 text-sm">Editar Compromisso</h4>
+<button class="text-slate-400 hover:text-slate-600">
+<span class="material-symbols-outlined text-sm" data-icon="close">close</span>
+</button>
+</div>
+<p class="text-xs text-slate-600 mb-4">Audiência de Instrução - Proc. 001234-56</p>
+<div class="grid grid-cols-2 gap-2">
+<button class="flex items-center justify-center gap-2 py-2 border border-slate-200 rounded text-xs font-medium hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-xs" data-icon="edit">edit</span> Editar
+            </button>
+<button class="flex items-center justify-center gap-2 py-2 border border-error-container text-error rounded text-xs font-medium hover:bg-error-container transition-colors">
+<span class="material-symbols-outlined text-xs" data-icon="delete">delete</span> Excluir
+            </button>
+</div>
+</div>
+</body></html>

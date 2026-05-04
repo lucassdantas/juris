@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#fcdeb5",
+                    "on-tertiary-fixed": "#271901",
+                    "primary": "#000000",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-tertiary-container": "#98805d",
+                    "on-surface-variant": "#45464d",
+                    "inverse-primary": "#bec6e0",
+                    "surface-dim": "#d8dadc",
+                    "tertiary": "#000000",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "primary-container": "#131b2e",
+                    "on-surface": "#191c1e",
+                    "on-tertiary": "#ffffff",
+                    "inverse-on-surface": "#eff1f3",
+                    "secondary": "#505f76",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "on-primary-fixed": "#131b2e",
+                    "surface-bright": "#f7f9fb",
+                    "secondary-fixed": "#d3e4fe",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e0e3e5",
+                    "on-secondary-container": "#54647a",
+                    "outline": "#76777d",
+                    "surface-container-low": "#f2f4f6",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-container": "#eceef0",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#0b1c30",
+                    "secondary-container": "#d0e1fb",
+                    "error": "#ba1a1a",
+                    "primary-fixed-dim": "#bec6e0",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#574425",
+                    "on-background": "#191c1e",
+                    "error-container": "#ffdad6",
+                    "tertiary-container": "#271901",
+                    "on-primary": "#ffffff",
+                    "outline-variant": "#c6c6cd",
+                    "background": "#f7f9fb",
+                    "surface-tint": "#565e74",
+                    "tertiary-fixed-dim": "#dec29a",
+                    "primary-fixed": "#dae2fd",
+                    "on-primary-container": "#7c839b",
+                    "surface": "#f7f9fb",
+                    "inverse-surface": "#2d3133"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-sm": "8px",
+                    "gutter": "24px",
+                    "stack-md": "16px",
+                    "stack-lg": "24px",
+                    "sidebar-width": "260px",
+                    "unit": "4px",
+                    "container-padding": "32px"
+            },
+            "fontFamily": {
+                    "h1": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "h3": ["Inter"],
+                    "h2": ["Inter"],
+                    "code": ["Inter"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "h1": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "h3": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "code": ["13px", {"lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "500"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[260px] border-r border-[#E2E8F0] bg-[#F8FAFC] flex flex-col py-4 font-['Inter'] text-sm font-medium">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-lg">gavel</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xl font-black text-[#0F172A]">Juris</span>
+<span class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Legal Hub</span>
+</div>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 hover:text-[#0F172A] transition-colors rounded" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-slate-100 text-[#0F172A] border-l-2 border-[#0F172A] font-semibold rounded-r" href="#">
+<span class="material-symbols-outlined">gavel</span>
+<span>Processos</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 hover:text-[#0F172A] transition-colors rounded" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span>Calendário</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 hover:text-[#0F172A] transition-colors rounded" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span>Financeiro</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 hover:text-[#0F172A] transition-colors rounded" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Configurações</span>
+</a>
+</nav>
+<div class="px-4 mt-auto pt-4 border-t border-[#E2E8F0]">
+<div class="flex items-center justify-between p-2 rounded-lg hover:bg-slate-100 cursor-pointer transition-colors">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="A professional headshot of a mature male lawyer with short hair, wearing a tailored navy blue suit and a crisp white shirt. The background is a blurred high-end law office with warm lighting and wooden accents. The image conveys authority, experience, and trust within a modern legal environment, following a minimalist and sophisticated corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0b6CFd7ipGVCaZ8dErriBypfogjqTc_hgZvCYsyoTVn8YrSCNoXsH5tUEkK8Lnb8D1v0VlHpA0InI7dHCr69mEdN8dbZxumc2n0RlCPqeAEcdpt_x_lD3v5BC0ul0k7sJTKmjyCwxu1h1UK-aA3urETk3eTdZ4_4m0J4NDw042vuBPvIFrhPY2o_w1KkX8p8BRyZv-WqYI8yZe5FkiMORlkm4ZgI3_dbTCp9hfrRIOXlLZLZnBIIHuj_GA0HGSP5MKd0gmVFFhote"/>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-[#0F172A]">Dr. Ricardo Silva</span>
+<span class="text-[10px] text-slate-500 uppercase">Sócio Sênior</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-lg">expand_more</span>
+</div>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="ml-[260px] flex justify-between items-center px-8 h-16 w-[calc(100%-260px)] bg-white border-b border-[#E2E8F0] fixed top-0 z-10">
+<div class="flex items-center">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-primary transition-all" placeholder="Buscar..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-4 text-slate-500">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors text-[22px]">smart_toy</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors text-[22px]">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors text-[22px]">help_outline</span>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[260px] pt-16 min-h-screen">
+<!-- Process Header Section -->
+<section class="bg-white px-8 pt-8 pb-0 border-b border-[#E2E8F0]">
+<div class="max-w-[1200px] mx-auto">
+<div class="flex justify-between items-start mb-6">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded text-[10px] font-bold uppercase tracking-wider">Cível</span>
+<span class="text-slate-400 font-body-sm text-sm">Nº 1023456-89.2023.8.26.0100</span>
+</div>
+<h1 class="font-h1 text-h1 text-[#0F172A]">Ação Indenizatória: Souza vs. TechCorp Brasil</h1>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 border border-[#E2E8F0] rounded-lg text-sm font-semibold hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+                        Editar Detalhes
+                    </button>
+</div>
+<!-- Tabs -->
+<div class="flex gap-8">
+<button class="font-h3 text-sm pb-3 text-[#0F172A] border-b-2 border-[#0F172A] font-semibold">Visão Geral</button>
+<button class="font-h3 text-sm pb-3 text-slate-500 hover:text-primary transition-colors">Linha do Tempo</button>
+<button class="font-h3 text-sm pb-3 text-slate-500 hover:text-primary transition-colors">Documentos</button>
+<button class="font-h3 text-sm pb-3 text-slate-500 hover:text-primary transition-colors">Financeiro</button>
+<button class="font-h3 text-sm pb-3 text-slate-500 hover:text-primary transition-colors">Partes</button>
+</div>
+</div>
+</section>
+<!-- Bento Grid Content -->
+<section class="p-8 max-w-[1200px] mx-auto">
+<div class="grid grid-cols-12 gap-6">
+<!-- Summary Card -->
+<div class="col-span-8 bg-white border border-[#E2E8F0] rounded-xl p-6 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-h2 text-h3 text-[#0F172A]">Resumo do Caso</h2>
+<span class="material-symbols-outlined text-slate-300">info</span>
+</div>
+<div class="grid grid-cols-3 gap-8">
+<div>
+<p class="font-label-caps text-label-caps text-slate-500 mb-1 uppercase tracking-tighter">Tribunal</p>
+<p class="font-body-md text-body-md font-medium">TJSP - 2ª Vara Cível</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-slate-500 mb-1 uppercase tracking-tighter">Classe</p>
+<p class="font-body-md text-body-md font-medium">Procedimento Comum</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-slate-500 mb-1 uppercase tracking-tighter">Valor da Causa</p>
+<p class="font-body-md text-body-md font-semibold text-primary">R$ 150.000,00</p>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-slate-100">
+<p class="font-label-caps text-label-caps text-slate-500 mb-2 uppercase tracking-tighter">Última Movimentação</p>
+<p class="text-body-sm text-slate-600 leading-relaxed">Conclusos para despacho de saneamento e organização do processo em 12/10/2023.</p>
+</div>
+</div>
+<!-- Next Hearing Card -->
+<div class="col-span-4 bg-primary text-white rounded-xl p-6 shadow-lg relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-tertiary-fixed">event_available</span>
+<span class="font-label-caps text-label-caps uppercase text-slate-300">Próxima Audiência</span>
+</div>
+<h3 class="text-h2 font-h2 mb-1">24 Out</h3>
+<p class="font-body-md opacity-80 mb-6">Conciliação Online • 14:30</p>
+<button class="w-full py-2.5 bg-white text-primary rounded-lg font-bold text-sm hover:bg-slate-100 transition-colors">
+                            Acessar Link do Zoom
+                        </button>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined text-[120px]">calendar_today</span>
+</div>
+</div>
+<!-- Team Card -->
+<div class="col-span-4 bg-white border border-[#E2E8F0] rounded-xl p-6 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-h2 text-h3 text-[#0F172A]">Equipe Designada</h2>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A close-up portrait of a professional female lawyer with a confident smile, wearing a modern charcoal blazer. She is set against a clean, minimal white background that emphasizes a high-end, contemporary law firm branding. The lighting is soft and flattering, consistent with a high-performance legal dashboard aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCf2S1Rc_dIvJQcE7ZwQddkd0r24Jr6KwE7_MCSE60i0qQTSZLjH2vB-zsUeJpwB4eGI1IQ9XewlKktGtbGaNOkHK01BGWbNfGomQMpyevWQBYPG_FHWQrZ1FgcoM6UOkixyElOIMAIvCahINqwO_wfTQPwnY_W1Cw6IDaujloV7e4pnjA8kbumDDJdKKQkUqD7H2LtTkULyQmbWqivrtaRwYQYGc-ewWV2Dmzghh3A2-5zYfCZsj9Cmh1QswlpHp7oLvktB69zAKRU"/>
+<div>
+<p class="text-sm font-bold">Dra. Mariana Costa</p>
+<p class="text-[11px] text-slate-500">Líder do Caso</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Portrait of a young male junior attorney in a professional workspace, wearing a light grey shirt and dark tie. The setting is bright and orderly, reflecting a productivity-focused legal environment. The photo is styled as a professional avatar with natural lighting and a minimalist vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMhXGaaBjOuVwYu5BgJE2srEbXGLpfRKakscEPmO6ubxFDPHyUGGx-FPT5rlFceKEZ7F5xu3M-x0MZMCavGttwPCeXwJ1um5YJp74LxsNYxAIansH1LG-ZWv3tOmFbmn3niS0w20W732ZhDOU3WKwwAytMpFBBrpEHkCSoBr7MFq4C3sSXcSsZVradCJqA35hHJvj1n14Z3mtOLjH8k3O62n68MF3_mIWz06v84H07bS2KbG1YrEt0yEjxzsmZCt1l2M16XeppvWaf"/>
+<div>
+<p class="text-sm font-bold">Dr. Lucas Ferreira</p>
+<p class="text-[11px] text-slate-500">Associado</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 border border-slate-200 rounded-lg text-[13px] font-semibold text-slate-600 hover:bg-slate-50 transition-colors">
+                        Gerenciar Equipe
+                    </button>
+</div>
+<!-- Tasks Card -->
+<div class="col-span-8 bg-white border border-[#E2E8F0] rounded-xl p-6 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-h2 text-h3 text-[#0F172A]">Tarefas Pendentes</h2>
+<button class="flex items-center gap-1 text-primary text-sm font-bold hover:underline">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+                            Nova Tarefa
+                        </button>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between p-3 hover:bg-slate-50 rounded-lg transition-colors group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary cursor-pointer">check_circle</span>
+<span class="text-sm font-medium text-slate-700">Protocolar réplica à contestação</span>
+</div>
+<span class="px-2 py-1 bg-red-50 text-red-600 text-[10px] font-extrabold rounded uppercase">Amanhã</span>
+</div>
+<div class="flex items-center justify-between p-3 hover:bg-slate-50 rounded-lg transition-colors group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary cursor-pointer">check_circle</span>
+<span class="text-sm font-medium text-slate-700">Analisar novos documentos anexados (ID 2345)</span>
+</div>
+<span class="px-2 py-1 bg-amber-50 text-amber-700 text-[10px] font-extrabold rounded uppercase">20 Out</span>
+</div>
+<div class="flex items-center justify-between p-3 hover:bg-slate-50 rounded-lg transition-colors group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-300 group-hover:text-primary cursor-pointer">check_circle</span>
+<span class="text-sm font-medium text-slate-700">Reunião de alinhamento com cliente</span>
+</div>
+<span class="px-2 py-1 bg-slate-100 text-slate-500 text-[10px] font-extrabold rounded uppercase">22 Out</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

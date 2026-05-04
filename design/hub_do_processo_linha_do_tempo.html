@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#d8dadc",
+                        "primary": "#000000",
+                        "on-primary-fixed": "#131b2e",
+                        "background": "#f7f9fb",
+                        "error-container": "#ffdad6",
+                        "outline": "#76777d",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-background": "#191c1e",
+                        "tertiary-container": "#271901",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "surface-variant": "#e0e3e5",
+                        "on-secondary-fixed": "#0b1c30",
+                        "surface": "#f7f9fb",
+                        "outline-variant": "#c6c6cd",
+                        "on-primary-container": "#7c839b",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#bec6e0",
+                        "tertiary-fixed": "#fcdeb5",
+                        "tertiary": "#000000",
+                        "on-surface-variant": "#45464d",
+                        "primary-container": "#131b2e",
+                        "surface-container-high": "#e6e8ea",
+                        "primary-fixed": "#dae2fd",
+                        "on-tertiary-container": "#98805d",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-tint": "#565e74",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#dec29a",
+                        "secondary": "#505f76",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#d0e1fb",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "on-tertiary-fixed": "#271901",
+                        "on-tertiary-fixed-variant": "#574425",
+                        "on-secondary-container": "#54647a",
+                        "surface-container": "#eceef0",
+                        "on-surface": "#191c1e",
+                        "inverse-primary": "#bec6e0",
+                        "secondary-fixed": "#d3e4fe",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#3f465c",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#2d3133",
+                        "surface-container-low": "#f2f4f6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "stack-md": "16px",
+                        "sidebar-width": "260px",
+                        "stack-sm": "8px",
+                        "container-padding": "32px",
+                        "unit": "4px",
+                        "stack-lg": "24px"
+                    },
+                    "fontFamily": {
+                        "h1": ["Inter"],
+                        "h3": ["Inter"],
+                        "h2": ["Inter"],
+                        "code": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h1": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "h3": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "code": ["13px", {"lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "500"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 24px;
+            bottom: 0;
+            width: 2px;
+            background-color: #e2e8f0;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-screen w-[260px] bg-slate-50 border-r border-slate-200 flex flex-col justify-between py-6">
+<div class="px-6">
+<div class="flex items-center gap-2 mb-10">
+<div class="w-8 h-8 bg-on-primary-fixed rounded flex items-center justify-center text-white font-bold">J</div>
+<div>
+<h1 class="text-xl font-bold text-slate-900 tracking-tight">Juris</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">Legal Intelligence</p>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-colors font-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span> Painel
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 bg-white text-slate-900 border-l-2 border-slate-900 rounded-r-lg font-semibold font-sans text-sm" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="folder_open">folder_open</span> Processos
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-colors font-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="event_note">event_note</span> Agenda
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-colors font-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="assessment">assessment</span> Financeiro
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-colors font-sans text-sm font-medium" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span> Configurações
+                </a>
+</nav>
+</div>
+<div class="px-6">
+<div class="flex items-center gap-3 p-3 bg-white border border-slate-200 rounded-xl">
+<img alt="Dr. Ricardo Silva" class="w-10 h-10 rounded-lg object-cover" data-alt="A professional headshot of a lawyer named Dr. Ricardo Silva, middle-aged with a confident and approachable expression, wearing a tailored dark navy suit and white shirt. The lighting is soft and studio-quality, emphasizing a professional corporate aesthetic consistent with a high-end legal office. The background is a clean, neutral office setting with subtle architectural lines." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsj35TmyeCg9P2Occ92Iud9zzN7_-Jxw2fVXvAdtVP0OFjNbikx7gCZPfcB7GEkyffdLj4Tc6-QkOjiUaF5qCwFIA61LDgFzqpyAUiVxR_Vq7KRpJDJqOu04_eSPDn3skCLEkSzdrnGQxUnhTXvQ0jyjCJlpoLtCaVsnG84ame7GAAztLao621ac8vDs48qPCuTchl1qEKYCNjlFEfEOLAKBvbCq2TZCyhJo9Ytefc6N3-UBVzMvnJaeFeZGgC7kjmpHcqInrzYFl3"/>
+<div class="overflow-hidden">
+<p class="text-sm font-bold text-slate-900 truncate">Dr. Ricardo Silva</p>
+<p class="text-[11px] text-slate-500 truncate">OAB/SP 123.456</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Top App Bar & Persistent Case Header -->
+<header class="fixed top-0 left-[260px] right-0 z-40 bg-white border-b border-slate-200">
+<div class="h-16 flex items-center justify-between px-8">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400" data-icon="search">search</span>
+<input class="border-none focus:ring-0 text-sm w-64 bg-transparent" placeholder="Pesquisar no processo..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-slate-600" data-icon="psychiatry">psychiatry</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-100 transition-colors relative">
+<span class="material-symbols-outlined text-slate-600" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-slate-600" data-icon="help_outline">help_outline</span>
+</button>
+</div>
+</div>
+<!-- Case Identity & Tabs -->
+<div class="px-8 pt-6 pb-0">
+<div class="flex items-center gap-4 mb-4">
+<div class="p-2 bg-slate-100 rounded-lg">
+<span class="material-symbols-outlined text-slate-900" data-icon="gavel">gavel</span>
+</div>
+<div>
+<h2 class="font-h2 text-h2 text-slate-900">Ação Indenizatória: Souza vs. TechCorp Brasil</h2>
+<p class="text-body-sm text-slate-500">Processo nº 1029384-55.2023.8.26.0100 · 42ª Vara Cível de São Paulo</p>
+</div>
+</div>
+<nav class="flex gap-8">
+<a class="pb-3 text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors" href="#">Visão Geral</a>
+<a class="pb-3 text-sm font-semibold text-slate-900 border-b-2 border-slate-900" href="#">Linha do Tempo</a>
+<a class="pb-3 text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors" href="#">Documentos</a>
+<a class="pb-3 text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors" href="#">Financeiro</a>
+<a class="pb-3 text-sm font-semibold text-slate-500 hover:text-slate-900 transition-colors" href="#">Partes</a>
+</nav>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="ml-[260px] min-h-screen px-8 pb-12 pt-[220px]">
+<div class="max-w-5xl mx-auto">
+<!-- Timeline Header -->
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="font-h3 text-h3 text-slate-900">Linha do Tempo</h3>
+<p class="text-body-sm text-slate-500">Histórico completo de andamentos e marcos processuais.</p>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition-all active:scale-95">
+<span class="material-symbols-outlined text-lg" data-icon="filter_list">filter_list</span>
+</button><button class="bg-on-primary-fixed text-white px-5 py-2.5 rounded-lg font-semibold text-sm flex items-center gap-2 hover:opacity-90 transition-all active:scale-95"><span class="material-symbols-outlined text-lg" data-icon="add">add</span> Novo Andamento</button>
+</div>
+<!-- Filters -->
+<!-- Timeline Content -->
+<div class="relative timeline-line">
+<!-- Event Card 1 -->
+<div class="relative pl-14 mb-12">
+<div class="absolute left-0 top-0 w-10 h-10 bg-green-50 rounded-full flex items-center justify-center border-4 border-white shadow-sm z-10">
+<span class="material-symbols-outlined text-green-600" data-icon="task_alt" data-weight="fill">task_alt</span>
+</div>
+<div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm hover:border-slate-300 transition-all">
+<div class="flex items-start justify-between mb-4">
+<div>
+<div class="flex items-center gap-3 mb-1">
+<h4 class="font-bold text-slate-900 text-lg">Publicação de Sentença</h4>
+<span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded tracking-wide uppercase">FAVORÁVEL</span>
+</div>
+<p class="text-body-sm text-slate-400 font-medium">14 de Nov, 2023 · 14:35</p>
+</div>
+<div class="flex gap-1">
+<button class="p-2 text-slate-400 hover:text-slate-900 hover:bg-slate-50 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error hover:bg-error-container rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<p class="text-body-md text-slate-600 mb-6 leading-relaxed">
+                            O juiz proferiu sentença julgando totalmente procedentes os pedidos da inicial. A empresa ré foi condenada ao pagamento de danos morais no valor de R$ 15.000,00 e danos materiais comprovados. Prazo para recurso iniciado.
+                        </p>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 text-slate-900 bg-slate-50 border border-slate-200 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="description">description</span>
+                                Ver 3 Documentos
+                            </button>
+</div>
+</div>
+</div>
+<!-- Event Card 2 -->
+<div class="relative pl-14 mb-12">
+<div class="absolute left-0 top-0 w-10 h-10 bg-blue-50 rounded-full flex items-center justify-center border-4 border-white shadow-sm z-10">
+<span class="material-symbols-outlined text-blue-600" data-icon="groups" data-weight="fill">groups</span>
+</div>
+<div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm hover:border-slate-300 transition-all">
+<div class="flex items-start justify-between mb-4">
+<div>
+<div class="flex items-center gap-3 mb-1">
+<h4 class="font-bold text-slate-900 text-lg">Audiência de Conciliação</h4>
+<span class="bg-slate-100 text-slate-600 text-[10px] font-bold px-2 py-0.5 rounded tracking-wide uppercase">CONCLUÍDA</span>
+</div>
+<p class="text-body-sm text-slate-400 font-medium">28 de Out, 2023 · 10:00</p>
+</div>
+<div class="flex gap-1">
+<button class="p-2 text-slate-400 hover:text-slate-900 hover:bg-slate-50 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error hover:bg-error-container rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<p class="text-body-md text-slate-600 mb-6 leading-relaxed">
+                            Audiência realizada de forma virtual através da plataforma Microsoft Teams. Não houve proposta de acordo por parte da ré. O processo segue para fase de instrução.
+                        </p>
+<div class="flex items-center gap-4">
+<a class="flex items-center gap-2 text-primary border-b border-primary text-sm font-bold hover:opacity-70 transition-opacity" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="videocam">videocam</span>
+                                Acessar Link do Zoom
+                            </a>
+<span class="text-slate-300">|</span>
+<span class="text-body-sm text-slate-500 font-medium">Local: Sala Virtual 04</span>
+</div>
+</div>
+</div>
+<!-- Event Card 3 -->
+<div class="relative pl-14">
+<div class="absolute left-0 top-0 w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center border-4 border-white shadow-sm z-10">
+<span class="material-symbols-outlined text-slate-600" data-icon="history_edu" data-weight="fill">history_edu</span>
+</div>
+<div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm hover:border-slate-300 transition-all">
+<div class="flex items-start justify-between mb-4">
+<div>
+<div class="flex items-center gap-3 mb-1">
+<h4 class="font-bold text-slate-900 text-lg">Petição Protocolada</h4>
+<span class="bg-amber-100 text-amber-700 text-[10px] font-bold px-2 py-0.5 rounded tracking-wide uppercase">PROTOCOLO</span>
+</div>
+<p class="text-body-sm text-slate-400 font-medium">15 de Out, 2023 · 16:20</p>
+</div>
+<div class="flex gap-1">
+<button class="p-2 text-slate-400 hover:text-slate-900 hover:bg-slate-50 rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error hover:bg-error-container rounded-lg transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<p class="text-body-md text-slate-600 mb-6 leading-relaxed">
+                            Protocolo de réplica à contestação apresentada pela TechCorp Brasil. Argumentos reforçados quanto à falha na prestação de serviço e negligência no atendimento ao consumidor.
+                        </p>
+<div class="inline-flex items-center gap-3 p-3 bg-slate-50 border border-slate-100 rounded-lg group cursor-pointer hover:bg-slate-100 transition-colors">
+<div class="w-10 h-10 bg-error-container flex items-center justify-center rounded text-error">
+<span class="material-symbols-outlined" data-icon="picture_as_pdf">picture_as_pdf</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900">replica_final_assinado.pdf</p>
+<p class="text-[11px] text-slate-500">1.2 MB · PDF</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

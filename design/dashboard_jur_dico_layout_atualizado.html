@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#bec6e0",
+                    "outline-variant": "#c6c6cd",
+                    "primary-container": "#131b2e",
+                    "background": "#f7f9fb",
+                    "surface-container-low": "#f2f4f6",
+                    "outline": "#76777d",
+                    "surface-dim": "#d8dadc",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "inverse-surface": "#2d3133",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed": "#fcdeb5",
+                    "primary-fixed-dim": "#bec6e0",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#dae2fd",
+                    "secondary": "#505f76",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-secondary-fixed": "#0b1c30",
+                    "surface": "#f7f9fb",
+                    "tertiary-container": "#271901",
+                    "on-surface": "#191c1e",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#45464d",
+                    "on-primary": "#ffffff",
+                    "on-background": "#191c1e",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-primary-fixed": "#131b2e",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#271901",
+                    "on-tertiary-container": "#98805d",
+                    "error": "#ba1a1a",
+                    "primary": "#000000",
+                    "on-tertiary-fixed-variant": "#574425",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#7c839b",
+                    "secondary-fixed": "#d3e4fe",
+                    "tertiary": "#000000",
+                    "tertiary-fixed-dim": "#dec29a",
+                    "surface-container-high": "#e6e8ea",
+                    "secondary-container": "#d0e1fb",
+                    "on-secondary-container": "#54647a",
+                    "surface-tint": "#565e74",
+                    "surface-variant": "#e0e3e5",
+                    "surface-container": "#eceef0",
+                    "surface-bright": "#f7f9fb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "unit": "4px",
+                    "sidebar-width": "260px",
+                    "gutter": "24px",
+                    "container-padding": "32px",
+                    "stack-md": "16px",
+                    "stack-sm": "8px",
+                    "stack-lg": "24px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Inter"],
+                    "code": ["Inter"],
+                    "h3": ["Inter"],
+                    "h2": ["Inter"],
+                    "body-md": ["Inter"],
+                    "h1": ["Inter"],
+                    "body-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "code": ["13px", {"lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "500"}],
+                    "h3": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "h1": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #f7f9fb; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 border-r border-slate-200 bg-slate-50 dark:bg-slate-950 dark:border-slate-800 flex flex-col p-4 space-y-2 z-50">
+<div class="flex items-center gap-3 px-2 py-4 mb-6">
+<div class="w-10 h-10 bg-primary-container rounded flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+</div>
+<div>
+<h1 class="text-xl font-black text-slate-900 dark:text-white uppercase tracking-wider">Juris</h1>
+<p class="text-[11px] uppercase tracking-widest text-slate-500 font-bold">Gestão Jurídica</p>
+</div>
+</div>
+<button class="w-full bg-on-primary-fixed text-white font-medium py-3 rounded-lg mb-6 flex items-center justify-center gap-2 hover:opacity-90 transition-all active:scale-95">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+            Novo Processo
+        </button>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded bg-slate-200/50 dark:bg-slate-800/50 text-slate-900 dark:text-white border-l-2 border-slate-900 dark:border-slate-400 font-medium transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[13px]">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+<span class="text-[13px]">Processos</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+<span class="text-[13px]">Calendário</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="text-[13px]">Financeiro</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-[13px]">Assistente IA</span>
+</a>
+</nav>
+<div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[13px]">Configurações</span>
+</a>
+<!-- Moved User Profile to bottom of sidebar -->
+<div class="flex items-center gap-3 px-3 py-4 mt-2">
+<img alt="Perfil do usuário" class="w-9 h-9 rounded-full object-cover border border-slate-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYeJbt7vsg0PTtL0tx4EVLgnzI6RCQPcgl3hP2SaKfzx_NMI4xf9UFj55iPgz-IgNzC0ajPOy_etW7Npinvj5ikm4LTPiVofWI4LocN7ufTfGIevZPoCpX1ScLRHnStZb6QFTkwj7ndGNH3t8_sFg5EdgZspcKAcF-1Ln-UbEoaSVeRkG0XokSj8AQRYcFHRFpC49Ou2ZfFX9S7kIhVB-dHzql-VFJLnxtZ-XpqFNONhOL_uisbF1Ev3vz8gxM77ECj9Fz0H7C6qwf"/>
+<div class="min-w-0">
+<p class="text-sm font-semibold text-slate-900 dark:text-white truncate">Dra. Helena Silva</p>
+<p class="text-[11px] text-slate-500 font-medium truncate">Sócia Sênior</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="ml-64 min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-8 py-3 w-full">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-xs"> <!-- Reduced search bar width -->
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-on-primary-fixed/20 focus:border-on-primary-fixed transition-all" placeholder="Buscar..." type="text"/>
+</div>
+</div>
+<!-- Grouped Icons on the right -->
+<div class="flex items-center gap-1">
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-full transition-colors" title="Assistente IA">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-full transition-colors relative" title="Notificações">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-full transition-colors" title="Ajuda">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+</div>
+</header>
+<main class="flex-1 p-8 overflow-y-auto">
+<div class="max-w-7xl mx-auto space-y-8">
+<!-- Quick Summary Section -->
+<section>
+<div class="flex items-end justify-between mb-4">
+<div>
+<h2 class="font-h2 text-h2 text-slate-900">Visão Geral</h2>
+<p class="text-body-sm text-slate-500">Métricas principais para hoje, 24 de Maio.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Prazos Críticos -->
+<div class="bg-white border border-slate-200 p-6 rounded-xl relative overflow-hidden group hover:border-error transition-colors">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-error-container rounded-lg flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="priority_high">priority_high</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-error bg-error/10 px-2 py-1 rounded">Urgente</span>
+</div>
+<p class="font-label-caps text-slate-500 uppercase">Prazos Críticos</p>
+<h3 class="text-3xl font-bold text-slate-900 mt-1">04</h3>
+<p class="text-xs text-slate-500 mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+                                Vencendo nas próximas 24h
+                            </p>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-error"></div>
+</div>
+<!-- Total de Processos -->
+<div class="bg-white border border-slate-200 p-6 rounded-xl hover:border-on-primary-fixed transition-colors">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-primary-fixed rounded-lg flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined" data-icon="folder_shared">folder_shared</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-primary-fixed bg-primary-fixed px-2 py-1 rounded">+2 esta semana</span>
+</div>
+<p class="font-label-caps text-slate-500 uppercase">Total de Processos</p>
+<h3 class="text-3xl font-bold text-slate-900 mt-1">128</h3>
+<p class="text-xs text-slate-500 mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+                                Crescimento de 8% vs mês anterior
+                            </p>
+</div>
+<!-- Resumo Financeiro -->
+<div class="bg-white border border-slate-200 p-6 rounded-xl hover:border-on-secondary-container transition-colors">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-secondary-container rounded-lg flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-secondary-container bg-secondary-container/50 px-2 py-1 rounded">A Receber</span>
+</div>
+<p class="font-label-caps text-slate-500 uppercase">Resumo Financeiro</p>
+<h3 class="text-3xl font-bold text-slate-900 mt-1">R$ 42.850</h3>
+<p class="text-xs text-slate-500 mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span>
+                                12 faturas pendentes de liquidação
+                            </p>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 gap-8">
+<!-- Prazos e Tarefas (Expanded) -->
+<div class="space-y-6">
+<div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+<div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+<h3 class="font-h3 text-h3 text-slate-900">Prazos &amp; Tarefas</h3>
+<div class="flex gap-2">
+<button class="text-xs font-semibold px-3 py-1.5 border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors">Filtrar</button>
+<button class="text-xs font-semibold px-3 py-1.5 border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors">Exportar</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50/50">
+<th class="px-6 py-3 font-label-caps text-slate-500 border-b border-slate-100">Número do Processo</th>
+<th class="px-6 py-3 font-label-caps text-slate-500 border-b border-slate-100">Partes</th>
+<th class="px-6 py-3 font-label-caps text-slate-500 border-b border-slate-100">Ação</th>
+<th class="px-6 py-3 font-label-caps text-slate-500 border-b border-slate-100">Tempo Restante</th>
+<th class="px-6 py-3 font-label-caps text-slate-500 border-b border-slate-100"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50/80 transition-colors group">
+<td class="px-6 py-4">
+<span class="font-code text-on-primary-fixed font-bold">5001234-56.2023.8.19.0001</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-900">Construtora Delta S.A.</span>
+<span class="text-[11px] text-slate-400">vs. Ricardo Fontes</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-slate-600">Petição Intercorrida</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-error-container text-error">
+                                                    Vence hoje
+                                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="opacity-0 group-hover:opacity-100 p-1 text-slate-400 hover:text-slate-900 transition-all">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50/80 transition-colors group">
+<td class="px-6 py-4">
+<span class="font-code text-on-primary-fixed font-bold">0823910-12.2024.5.02.0045</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-900">Mariana de Souza</span>
+<span class="text-[11px] text-slate-400">vs. Banco Future S.A.</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-slate-600">Réplica à Contestação</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-tertiary-fixed text-on-tertiary-fixed-variant">
+                                                    2 dias
+                                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="opacity-0 group-hover:opacity-100 p-1 text-slate-400 hover:text-slate-900 transition-all">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50/80 transition-colors group">
+<td class="px-6 py-4">
+<span class="font-code text-on-primary-fixed font-bold">1011405-90.2022.4.03.6100</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-900">União Federal</span>
+<span class="text-[11px] text-slate-400">vs. Logística Global Ltda.</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-slate-600">Embargos de Declaração</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-secondary-fixed text-on-secondary-fixed-variant">
+                                                    5 dias
+                                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="opacity-0 group-hover:opacity-100 p-1 text-slate-400 hover:text-slate-900 transition-all">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50/80 transition-colors group">
+<td class="px-6 py-4">
+<span class="font-code text-on-primary-fixed font-bold">0045621-08.2023.8.26.0100</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-900">Arthur Mendes</span>
+<span class="text-[11px] text-slate-400">vs. Seguradora Confiança</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm text-slate-600">Memoriais</span>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-500">
+                                                    12 dias
+                                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="opacity-0 group-hover:opacity-100 p-1 text-slate-400 hover:text-slate-900 transition-all">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 border-t border-slate-100 bg-slate-50/30 flex justify-center">
+<button class="text-sm font-medium text-on-primary-fixed hover:underline">Ver todos os prazos</button>
+</div>
+</div>
+<!-- Secondary Bento Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-white border border-slate-200 p-6 rounded-xl">
+<h4 class="font-h3 text-[16px] mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-on-primary-fixed" data-icon="chat">chat</span>
+                                    Mensagens Recentes
+                                </h4>
+<div class="space-y-4">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-100 flex-shrink-0 flex items-center justify-center text-[10px] font-bold">RF</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-medium text-slate-900 truncate">Ricardo Fontes</p>
+<p class="text-xs text-slate-500 truncate">Pode confirmar o recebimento do documento x?</p>
+</div>
+<span class="text-[10px] text-slate-400">10m</span>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-100 flex-shrink-0 flex items-center justify-center text-[10px] font-bold">AM</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-medium text-slate-900 truncate">Arthur Mendes</p>
+<p class="text-xs text-slate-500 truncate">Aguardo retorno sobre a audiência de terça.</p>
+</div>
+<span class="text-[10px] text-slate-400">2h</span>
+</div>
+</div>
+</div>
+<div class="bg-white border border-slate-200 p-6 rounded-xl flex flex-col justify-center items-center text-center">
+<span class="material-symbols-outlined text-4xl text-slate-200 mb-2" data-icon="auto_awesome">auto_awesome</span>
+<h4 class="font-semibold text-slate-900 text-sm">IA: Resumo de Caso</h4>
+<p class="text-xs text-slate-500 px-8 mt-1">Gere um resumo automático dos últimos movimentos processuais.</p>
+<button class="mt-4 px-4 py-2 bg-on-primary-fixed text-white text-xs font-bold rounded-lg hover:opacity-90 transition-all">Ativar Assistente</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
