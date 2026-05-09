@@ -1,0 +1,7 @@
+PHP Fatal error:  Uncaught Error: Object of class Composer\Autoload\ClassLoader could not be converted to string in /app/vendor/composer/ClassLoader.php:108
+Stack trace:
+#0 /app/vendor/composer/autoload_real.php(28): Composer\Autoload\ClassLoader->__construct()
+#1 /app/vendor/autoload.php(22): ComposerAutoloaderInit626b9e7ddd47fb7eff9aaa53cce0c9ad::getLoader()
+#2 /app/artisan(9): require('...')
+#3 {main}
+  thrown in /app/vendor/composer/ClassLoader.php on line 108

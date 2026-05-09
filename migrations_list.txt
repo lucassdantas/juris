@@ -1,0 +1,6 @@
+0001_01_01_000000_create_users_table.php
+0001_01_01_000001_create_cache_table.php
+0001_01_01_000002_create_jobs_table.php
+2026_05_04_071642_create_user_permissions_table.php
+2026_05_04_071642_create_workspaces_table.php
+2026_05_04_071643_add_workspace_id_to_users_table.php

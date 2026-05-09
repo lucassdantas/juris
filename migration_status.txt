@@ -1,0 +1,22 @@
+
+  Migration name .............................................. Batch / Status
+  0001_01_01_000000_create_users_table ............................... [1] Ran
+  0001_01_01_000000_create_workspaces_table .......................... [1] Ran
+  0001_01_01_000001_create_cache_table ............................... [1] Ran
+  0001_01_01_000002_create_jobs_table ................................ [1] Ran
+  2026_05_04_071642_create_user_permissions_table .................... [1] Ran
+  2026_05_04_071643_add_workspace_id_to_users_table .................. [1] Ran
+  2026_05_04_073440_create_categories_table .......................... [2] Ran
+  2026_05_04_073440_create_people_table .............................. [2] Ran
+  2026_05_04_073441_create_courts_table .............................. [2] Ran
+  2026_05_04_073441_create_documents_table ........................... [2] Ran
+  2026_05_04_073441_create_process_events_table ...................... [2] Ran
+  2026_05_04_073441_create_process_parties_table ..................... [2] Ran
+  2026_05_04_073441_create_processes_table ........................... [2] Ran
+  2026_05_04_073442_create_ai_conversations_table .................... [2] Ran
+  2026_05_04_073442_create_calendar_events_table ..................... [2] Ran
+  2026_05_04_073442_create_financial_entries_table ................... [2] Ran
+  2026_05_04_073442_create_notifications_table ....................... [2] Ran
+  2026_05_04_073442_create_templates_table ........................... [2] Ran
+  2026_05_04_073443_create_ai_messages_table ......................... [2] Ran
+  2026_05_04_073443_create_audit_logs_table .......................... [2] Ran

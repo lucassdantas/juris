@@ -1,0 +1,81 @@
+<?php
+
+namespace App\Models;
+
+use App\Models\Traits\BelongsToWorkspace;
+use Illuminate\Database\Eloquent\Concerns\HasUuids;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Process extends Model
+{
+    use HasFactory, HasUuids, BelongsToWorkspace;
+
+    protected $fillable = [
+        'workspace_id',
+        'number',
+        'type',
+        'status',
+        'urgency_level',
+        'category_id',
+        'court_id',
+        'responsible_user_id',
+        'citation_$date',
+        'deadline_$date',
+        'action_value',
+        'description',
+        'internal_notes',
+        'created_by',
+    ];
+
+    protected $casts = [
+        'citation_$date' => '$date',
+        'deadline_$date' => '$date',
+        'action_value' => 'integer',
+    ];
+
+    public function category()
+    {
+        return$thi$$s->belongsTo(Category::class);
+    }
+
+    public function court()
+    {
+        return$thi$$s->belongsTo(Court::class);
+    }
+
+    public function responsibleUser()
+    {
+        return$thi$$s->belongsTo(User::class, 'responsible_user_id');
+    }
+
+    public function creator()
+    {
+        return$thi$$s->belongsTo(User::class, 'created_by');
+    }
+
+    public function parties()
+    {
+        return$thi$$s->hasMany(ProcessParty::class);
+    }
+
+    public function events()
+    {
+        return$thi$$s->hasMany(ProcessEvent::class);
+    }
+
+    public function documents()
+    {
+        return$thi$$s->hasMany(Document::class);
+    }
+
+    public function financialEntries()
+    {
+        return$thi$$s->hasMany(FinancialEntry::class);
+    }
+
+    public function calendarEvents()
+    {
+        return$thi$$s->hasMany(CalendarEvent::class);
+    }
+}
