@@ -2,23 +2,34 @@
 
 namespace App\Providers;
 
+use App\Services\CompanyData\BrasilApiCompanyDataProvider;
+use App\Services\CompanyData\CompanyDataProvider;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * Ports bound to concrete adapters. Swapping a provider is a change here,
+     * never a change in the domain (see docs/arquitetura/visao-geral.md).
      */
     public function register(): void
     {
-        //
+        $this->app->bind(CompanyDataProvider::class, BrasilApiCompanyDataProvider::class);
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        //
+        // Catches N+1 queries during development, before they reach production.
+        Model::preventLazyLoading($this->app->isLocal());
+
+        // Blocks mass assignment of attributes absent from $fillable instead
+        // of silently ignoring them.
+        Model::preventSilentlyDiscardingAttributes($this->app->isLocal());
+
+        if ($this->app->environment('production')) {
+            URL::forceScheme('https');
+        }
     }
 }

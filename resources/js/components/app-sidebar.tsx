@@ -4,29 +4,25 @@ import { NavUser } from '@/components/nav-user';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/react';
-import { BookOpen, Folder, LayoutGrid } from 'lucide-react';
+import { CircleDot, Users } from 'lucide-react';
 import AppLogo from './app-logo';
 
+// Navegação do redesign. Itens entram conforme cada fase é entregue:
+// Processos, Agenda, Financeiro e Documentos chegam nas fases 2 a 5.
 const mainNavItems: NavItem[] = [
     {
-        title: 'Dashboard',
+        title: 'Meu Dia',
         url: '/dashboard',
-        icon: LayoutGrid,
+        icon: CircleDot,
+    },
+    {
+        title: 'Pessoas',
+        url: '/pessoas',
+        icon: Users,
     },
 ];
 
-const footerNavItems: NavItem[] = [
-    {
-        title: 'Repository',
-        url: 'https://github.com/laravel/react-starter-kit',
-        icon: Folder,
-    },
-    {
-        title: 'Documentation',
-        url: 'https://laravel.com/docs/starter-kits',
-        icon: BookOpen,
-    },
-];
+const footerNavItems: NavItem[] = [];
 
 export function AppSidebar() {
     return (

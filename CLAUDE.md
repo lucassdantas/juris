@@ -66,10 +66,17 @@ Resposta: Inertia::render + DTOs de resposta (nunca Model cru pro front)
 
 ## Documentação
 
-- `docs/plan/00-plano-geral.md` — plano de fases (o "plano de planos")
-- `docs/plan/01-arquitetura.md` — camadas, padrões, decisões
-- `docs/plan/02-banco-de-dados.md` — schema completo
-- `docs/plan/03-seguranca-lgpd.md` — segurança, logs, auditoria
-- `docs/plan/04-testes.md` — estratégia de testes
-- `docs/plan/05-infra-e-custos.md` — VPS, deploy, backups, custos
-- Decisões novas relevantes → adicionar em `docs/decisions/NNN-titulo.md` (ADR curto: contexto, decisão, consequência)
+**`docs/index.md` é o roteador** — sempre começar por ele. Um assunto por pasta:
+
+- `docs/plano/` — o plano de fases ("plano de planos")
+- `docs/arquitetura/` — camadas, padrões, decisões
+- `docs/banco-de-dados/` — schema completo
+- `docs/seguranca/` — segurança, logs, auditoria, LGPD
+- `docs/testes/` — estratégia de testes e **como-validar.md** (roteiro de aceite por fase)
+- `docs/infra/` — VPS, deploy, backups, custos
+- `docs/design/` — design system e inventário de telas
+- `docs/ambiente/` — setup de desenvolvimento
+- `docs/modulos/` — um arquivo por módulo entregue (fundacao, pessoas, …)
+- `docs/decisoes/NNN-titulo.md` — ADR curto: contexto, decisão, consequência
+
+**Toda fase concluída atualiza, no mesmo commit:** o módulo em `docs/modulos/`, o roteiro em `docs/testes/como-validar.md`, o índice `docs/index.md`, e os testes (unitários + integração). Documentação desatualizada é bug.
