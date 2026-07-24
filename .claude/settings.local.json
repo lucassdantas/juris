@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(\\(Get-Item \"Juris Redesign.html\"\\).Length; \\(Get-Content \"Juris Redesign.html\" | Measure-Object -Line\\).Lines)",
+      "PowerShell($c = Get-Content \"Juris Redesign.html\" -Raw; $i = $c.IndexOf\\('__BUNDLE'\\); if \\($i -ge 0\\) { $c.Substring\\($i-200, 600\\) } else { 'no marker'; $c.Substring\\(4000, 3000\\) })",
+      "PowerShell(php -v)",
+      "PowerShell(composer --version)",
+      "PowerShell(node -v)",
+      "PowerShell(npm -v)",
+      "PowerShell(winget install --id PHP.PHP.8.5 -e --accept-source-agreements --accept-package-agreements --disable-interactivity)"
+    ]
+  }
+}
