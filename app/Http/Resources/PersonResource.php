@@ -20,6 +20,9 @@ class PersonResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
+            // Exposed for use in same-workspace pickers (e.g. choosing the
+            // client of a case) — never in URLs, which use uuid instead.
+            'id' => $this->id,
             'uuid' => $this->uuid,
             'type' => $this->type->value,
             'type_label' => $this->type->label(),

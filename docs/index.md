@@ -4,20 +4,20 @@ Ponto de entrada da documentação. Cada assunto tem sua pasta; este arquivo diz
 
 ## 📍 Estado atual do projeto
 
-*Atualizado em 23/07/2026.*
+*Atualizado em 24/07/2026.*
 
 | | |
 |---|---|
-| **Fases concluídas** | Fase 0 (Fundação) e Fase 1 (Pessoas) — ambas testadas e commitadas |
-| **Próxima fase** | **Fase 2 — Processos e Hub do Processo** (ver [plano/plano-geral.md](plano/plano-geral.md)) |
-| **Testes** | 99 passando (29 unitários de Value Objects + integração) |
+| **Fases concluídas** | Fase 0 (Fundação), Fase 1 (Pessoas) e Fase 2 (Processos) — todas testadas e commitadas |
+| **Próxima fase** | **Fase 3 — Agenda, Prazos e "Meu Dia"** (ver [plano/plano-geral.md](plano/plano-geral.md)) |
+| **Testes** | 144 passando (Value Objects unitários + integração) |
 | **Qualidade** | Pint, TypeScript e build limpos; CI configurado no GitHub Actions |
 
-O que já funciona: registro de conta criando escritório, login, multi-tenancy com isolamento provado por teste, auditoria append-only, logs estruturados, e o módulo de Pessoas completo (CRUD, validação de CPF/CNPJ, busca, preenchimento por CNPJ).
+O que já funciona: registro de conta criando escritório, login, multi-tenancy com isolamento provado por teste, auditoria append-only, logs estruturados, o módulo de Pessoas completo, e o módulo de Processos (cadastro manual com validação de CNJ, partes por papel, linha do tempo de andamentos, Hub do processo).
 
-O que **não** existe ainda: processos, agenda, prazos, financeiro, documentos, equipe, cobrança, painel admin e tickets. A navegação lateral só mostra "Meu Dia" e "Pessoas" — os demais itens entram conforme as fases.
+O que **não** existe ainda: agenda, prazos (o semáforo já está pronto na UI, mas sem dado real — ver [modulos/processos.md](modulos/processos.md)), financeiro, documentos, equipe, cobrança, painel admin e tickets. A navegação lateral mostra "Meu Dia", "Processos" e "Pessoas" — os demais itens entram conforme as fases.
 
-**Para retomar o trabalho:** leia este índice, depois [plano/plano-geral.md](plano/plano-geral.md) na seção da Fase 2, e o `git log` para ver o que cada commit entregou.
+**Para retomar o trabalho:** leia este índice, depois [plano/plano-geral.md](plano/plano-geral.md) na seção da Fase 3, e o `git log` para ver o que cada commit entregou.
 
 ## Comece por aqui
 
@@ -32,6 +32,7 @@ O que **não** existe ainda: processos, agenda, prazos, financeiro, documentos, 
 
 ### 📋 Plano
 - [plano/plano-geral.md](plano/plano-geral.md) — o "plano de planos": as 11 fases, o que cada uma entrega e quando está pronta.
+- [plano/fases/fase-02.md](plano/fases/fase-02.md) — plano detalhado da Fase 2 (Processos): decisões tomadas e por quê.
 
 ### 🏛 Arquitetura
 - [arquitetura/visao-geral.md](arquitetura/visao-geral.md) — camadas (Controller → Action → Domínio → Infra), SOLID aplicado, ports & adapters, organização do frontend, performance.
@@ -60,6 +61,7 @@ Documentação de cada parte do sistema já construída — o que existe, como f
 
 - [modulos/fundacao.md](modulos/fundacao.md) — multi-tenancy, auditoria, logs, autenticação. *(Fase 0)*
 - [modulos/pessoas.md](modulos/pessoas.md) — clientes, partes contrárias, advogados e peritos; validação de CPF/CNPJ. *(Fase 1)*
+- [modulos/processos.md](modulos/processos.md) — cadastro de processos, validação de CNJ, partes por papel, andamentos, Hub do processo. *(Fase 2)*
 
 ### 📐 Decisões (ADRs)
 - [decisoes/](decisoes/) — registro curto de decisões arquiteturais relevantes: contexto, decisão, consequência.

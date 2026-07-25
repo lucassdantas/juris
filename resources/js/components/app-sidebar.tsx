@@ -4,16 +4,21 @@ import { NavUser } from '@/components/nav-user';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/react';
-import { CircleDot, Users } from 'lucide-react';
+import { Briefcase, CircleDot, Users } from 'lucide-react';
 import AppLogo from './app-logo';
 
 // Navegação do redesign. Itens entram conforme cada fase é entregue:
-// Processos, Agenda, Financeiro e Documentos chegam nas fases 2 a 5.
+// Agenda, Financeiro e Documentos chegam nas fases 3 a 5.
 const mainNavItems: NavItem[] = [
     {
         title: 'Meu Dia',
         url: '/dashboard',
         icon: CircleDot,
+    },
+    {
+        title: 'Processos',
+        url: '/processos',
+        icon: Briefcase,
     },
     {
         title: 'Pessoas',

@@ -13,6 +13,8 @@ export interface PersonAddress {
 }
 
 export interface Person {
+    /** Same-workspace picker use only (e.g. choosing a case's client) — never in URLs. */
+    id: number;
     uuid: string;
     type: PersonType;
     type_label: string;

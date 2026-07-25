@@ -42,3 +42,23 @@ export function formatPhone(value: string): string {
 export function formatZip(value: string): string {
     return onlyDigits(value).slice(0, 8).replace(/(\d{5})(\d{1,3})$/, '$1-$2');
 }
+
+/** NNNNNNN-DD.AAAA.J.TR.OOOO (Resolução CNJ 65/2008) — 20 digits total. */
+export function formatCnj(value: string): string {
+    return onlyDigits(value)
+        .slice(0, 20)
+        .replace(/(\d{7})(\d)/, '$1-$2')
+        .replace(/(\d{7}-\d{2})(\d)/, '$1.$2')
+        .replace(/(\d{7}-\d{2}\.\d{4})(\d)/, '$1.$2')
+        .replace(/(\d{7}-\d{2}\.\d{4}\.\d)(\d)/, '$1.$2')
+        .replace(/(\d{7}-\d{2}\.\d{4}\.\d\.\d{2})(\d)/, '$1.$2');
+}
+
+/** Cents (VO Money's storage unit) formatted as R$ for display. */
+export function formatCentsAsCurrency(cents: number | null): string {
+    if (cents === null) {
+        return '';
+    }
+
+    return (cents / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}

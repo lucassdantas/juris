@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Services\CompanyData\BrasilApiCompanyDataProvider;
 use App\Services\CompanyData\CompanyDataProvider;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
@@ -21,6 +22,11 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Inertia props are plain objects, not a JSON:API envelope — a single
+        // Resource embedded as a prop must not gain a `data` wrapper (paginated
+        // collections are unaffected; that `data` key comes from the paginator).
+        JsonResource::withoutWrapping();
+
         // Catches N+1 queries during development, before they reach production.
         Model::preventLazyLoading($this->app->isLocal());
 

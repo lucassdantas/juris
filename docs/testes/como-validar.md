@@ -15,7 +15,7 @@ php artisan test         # testes: deve terminar com "Tests: N passed" e nada em
 
 No Windows, prefixe o PATH conforme [ambiente/desenvolvimento.md](../ambiente/desenvolvimento.md).
 
-**Contagem atual esperada: 99 testes passando** (Fases 0 e 1).
+**Contagem atual esperada: 144 testes passando** (Fases 0, 1 e 2).
 
 O número de testes só cresce entre fases. Se ele diminuir, algo foi apagado — pergunte.
 
@@ -69,3 +69,19 @@ Rode antes `php artisan migrate:fresh --seed` e entre com `marina@costalemos.adv
 8. Ainda em Pessoa jurídica, cole um **CPF** no campo de documento e salve: recusa, porque documento tem que casar com o tipo.
 9. Clique **Ver ficha** numa pessoa, altere o nome e salve. Confira a auditoria pelo Nível 3, passo 3 — deve aparecer `person.updated` com o nome antes e depois.
 10. Faça o teste de isolamento (Nível 3, passo 1) com o link de uma pessoa.
+
+## Fase 2 — Processos e Hub do Processo
+
+Rode antes `php artisan migrate:fresh --seed` e entre com `marina@costalemos.adv.br` / `password`.
+
+1. No menu lateral, abra **Processos**. A lista mostra 3 processos do cenário (Delta, M. Ribeiro, Iguaçu), com o número CNJ em fonte monoespaçada e badges de área/fase/status.
+2. O processo da Iguaçu aparece como **pré-processual** — sem número CNJ.
+3. Toda linha mostra "— sem prazo" no lugar do semáforo: é esperado, o dado de prazo só chega na Fase 3.
+4. Abra o painel de **filtros** e filtre por área "Trabalhista": sobra só o caso M. Ribeiro.
+5. Busque por `Delta` — sobra só o caso da Construtora Delta. Busque pelos primeiros dígitos do CNJ dele, **com e sem pontuação**: encontra nos dois casos.
+6. Clique **Novo processo**. Digite um número CNJ com dígito verificador errado e salve: o sistema **recusa** com "Informe um número CNJ válido" e nada é gravado.
+7. Corrija para um CNJ válido (o gerador do `LegalCaseFactory::fakeCnj()` ou qualquer processo real serve), escolha um cliente e salve. O processo aparece na lista com o CNJ formatado.
+8. Abra o **Hub** do caso Delta. A aba **Visão geral** mostra área, fase e valor da causa em mono. A aba **Partes** mostra o cliente (Delta) e a parte contrária cadastrada no cenário; vincule uma nova pessoa com um papel e confirme que ela aparece na lista. A aba **Andamentos** mostra a linha do tempo do cenário; registre um andamento novo e confirme que aparece no topo.
+9. Tente registrar um andamento com data futura: o sistema recusa com "A data do andamento não pode ser futura."
+10. Clique **Arquivar** no Hub: o processo sai da lista ativa. Confira que os dados de partes e andamentos continuam intactos (`LegalCase::withTrashed()`).
+11. Faça o teste de isolamento (Nível 3, passo 1) com o link de um processo, e confirme que tentar vincular parte/andamento a um processo de outro escritório também devolve 404.
