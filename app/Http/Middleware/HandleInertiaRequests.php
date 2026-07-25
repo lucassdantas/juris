@@ -45,6 +45,34 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
+            // Feeds the sino (bell). Only the current user's notifications, so
+            // there is nothing cross-tenant to leak here.
+            'notifications' => $this->notificationsFor($request),
         ]);
+    }
+
+    /**
+     * The bell payload: unread count plus the 10 most recent notifications of
+     * the authenticated user. Null for guests.
+     *
+     * @return array<string, mixed>|null
+     */
+    private function notificationsFor(Request $request): ?array
+    {
+        $user = $request->user();
+
+        if ($user === null) {
+            return null;
+        }
+
+        return [
+            'unread_count' => $user->unreadNotifications()->count(),
+            'items' => $user->notifications()->latest()->limit(10)->get()->map(fn ($notification) => [
+                'id' => $notification->id,
+                'read' => $notification->read_at !== null,
+                'created_at' => $notification->created_at->toIso8601String(),
+                'data' => $notification->data,
+            ])->all(),
+        ];
     }
 }

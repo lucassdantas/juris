@@ -89,13 +89,13 @@ workspace_id, legal_case_id, occurred_on date, title, description text null, sou
 | legal_case_id | FK null | |
 | type | enum: fatal_deadline, hearing, meeting, reminder | |
 | title, location string null, notes text null | | |
-| starts_at | timestamptz | prazo fatal = 23:59 do dia |
-| ends_at | timestamptz null | |
-| completed_at | timestamptz null | prazo cumprido |
+| starts_at | timestamp | prazo fatal = 23:59 do dia (fuso SP) |
+| ends_at | timestamp null | |
+| completed_at | timestamp null | prazo cumprido |
 | assigned_to | FK team_members null | |
-| created_by | FK users | |
+| created_by | FK users null | |
 
-Índices: (workspace_id, starts_at), (legal_case_id). O semáforo é derivado em runtime de `starts_at` + `completed_at` — nunca armazenado (evita estado inconsistente).
+Índices: (workspace_id, starts_at), (legal_case_id). O semáforo é derivado em runtime de `starts_at` + `completed_at` — nunca armazenado (evita estado inconsistente). Colunas de horário são `timestamp` (naïve), não `timestamptz`: round-trip determinístico entre SQLite e Postgres, com o fuso `America/Sao_Paulo` tratado explicitamente na camada de domínio — ver [decisoes/001](../decisoes/001-semaforo-de-prazo-e-timezone.md).
 
 **notifications** — tabela padrão do Laravel (sino + Meu Dia).
 

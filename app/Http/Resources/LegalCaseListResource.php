@@ -7,9 +7,10 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * Light-weight shape for the case list (tela 1b). `next_deadline` is always
- * null until Fase 3 wires calendar_events — the list shows a neutral
- * semáforo rather than a state we can't yet back with real data.
+ * Light-weight shape for the case list (tela 1b). `next_deadline` is the case's
+ * most urgent pending deadline (fatal deadline or hearing), fed by the
+ * `nextDeadline` relation — eager-load it with `with('nextDeadline')` to avoid
+ * N+1. Null when the case has no pending deadline.
  *
  * @mixin LegalCase
  */
@@ -38,7 +39,7 @@ class LegalCaseListResource extends JsonResource
                 'uuid' => $this->responsible->uuid,
                 'name' => $this->responsible->name,
             ]),
-            'next_deadline' => null,
+            'next_deadline' => CalendarEventResource::badge($this->nextDeadline),
         ];
     }
 }

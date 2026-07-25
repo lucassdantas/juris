@@ -1,6 +1,7 @@
 import { Head, router } from '@inertiajs/react';
 import { useState } from 'react';
 
+import { CaseEventsPanel } from '@/components/cases/case-events-panel';
 import { CaseFormDialog } from '@/components/cases/case-form-dialog';
 import { CaseMovementsPanel } from '@/components/cases/case-movements-panel';
 import { CasePartiesPanel } from '@/components/cases/case-parties-panel';
@@ -11,22 +12,25 @@ import { cn } from '@/lib/utils';
 import { formatCentsAsCurrency } from '@/lib/formatters';
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
+import { EventFormOptions } from '@/types/calendar';
 import { LegalCase, LegalCaseFormOptions } from '@/types/legal-case';
 
 interface CaseShowProps {
     legalCase: LegalCase;
     options: LegalCaseFormOptions;
+    eventOptions: EventFormOptions;
 }
 
-type Tab = 'overview' | 'parties' | 'movements';
+type Tab = 'overview' | 'parties' | 'movements' | 'agenda';
 
 const tabs: { value: Tab; label: string }[] = [
     { value: 'overview', label: 'Visão geral' },
     { value: 'parties', label: 'Partes' },
     { value: 'movements', label: 'Andamentos' },
+    { value: 'agenda', label: 'Agenda & prazos' },
 ];
 
-export default function CaseShow({ legalCase, options }: CaseShowProps) {
+export default function CaseShow({ legalCase, options, eventOptions }: CaseShowProps) {
     const [tab, setTab] = useState<Tab>('overview');
     const [editing, setEditing] = useState(false);
 
@@ -66,7 +70,7 @@ export default function CaseShow({ legalCase, options }: CaseShowProps) {
                     </div>
 
                     <div className="flex items-center gap-2">
-                        <DeadlineBadge state={null} />
+                        <DeadlineBadge state={legalCase.next_deadline?.state ?? null} label={legalCase.next_deadline?.label} />
                         <Button variant="secondary" onClick={() => setEditing(true)}>
                             Editar
                         </Button>
@@ -131,6 +135,8 @@ export default function CaseShow({ legalCase, options }: CaseShowProps) {
                 {tab === 'parties' && <CasePartiesPanel legalCaseUuid={legalCase.uuid} parties={legalCase.parties} options={options} />}
 
                 {tab === 'movements' && <CaseMovementsPanel legalCaseUuid={legalCase.uuid} movements={legalCase.movements} />}
+
+                {tab === 'agenda' && <CaseEventsPanel caseUuid={legalCase.uuid} events={legalCase.events} options={eventOptions} />}
             </div>
 
             <CaseFormDialog open={editing} onOpenChange={setEditing} options={options} legalCase={legalCase} />

@@ -39,6 +39,8 @@ class LegalCaseResource extends JsonResource
             'responsible' => new TeamMemberResource($this->whenLoaded('responsible')),
             'parties' => CasePartyResource::collection($this->whenLoaded('parties')),
             'movements' => CaseMovementResource::collection($this->whenLoaded('movements')),
+            'events' => CalendarEventResource::collection($this->whenLoaded('events')),
+            'next_deadline' => CalendarEventResource::badge($this->nextDeadline),
         ];
     }
 }

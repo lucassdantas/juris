@@ -19,6 +19,7 @@ use App\Http\Resources\TeamMemberResource;
 use App\Models\LegalCase;
 use App\Models\Person;
 use App\Models\TeamMember;
+use App\Support\Calendar\EventFormOptions;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -33,7 +34,7 @@ class LegalCaseController extends Controller
         $search = $request->string('busca')->trim()->value();
 
         $legalCases = LegalCase::query()
-            ->with(['client', 'responsible'])
+            ->with(['client', 'responsible', 'nextDeadline'])
             ->search($search)
             ->filter($request->only(['status', 'area', 'phase', 'responsible_id']))
             ->orderByDesc('created_at')
@@ -58,13 +59,16 @@ class LegalCaseController extends Controller
     {
         $this->authorize('view', $legal_case);
 
-        $legal_case->load(['client', 'responsible', 'parties.person', 'movements' => function ($query) {
+        $legal_case->load(['client', 'responsible', 'parties.person', 'nextDeadline', 'movements' => function ($query) {
             $query->orderByDesc('occurred_on');
+        }, 'events' => function ($query) {
+            $query->with('assignedTo')->orderBy('starts_at');
         }]);
 
         return Inertia::render('cases/show', [
             'legalCase' => new LegalCaseResource($legal_case),
             'options' => $this->formOptions(),
+            'eventOptions' => EventFormOptions::build(),
         ]);
     }
 

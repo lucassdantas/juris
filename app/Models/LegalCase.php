@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
@@ -69,6 +70,26 @@ class LegalCase extends Model
     public function movements(): HasMany
     {
         return $this->hasMany(CaseMovement::class);
+    }
+
+    public function events(): HasMany
+    {
+        return $this->hasMany(CalendarEvent::class);
+    }
+
+    /**
+     * The single most urgent PENDING deadline of this case: the earliest
+     * fatal deadline or hearing not yet fulfilled. Eager-load it with
+     * `with('nextDeadline')` so the case list stays free of N+1 queries.
+     * An overdue, uncompleted deadline has the smallest starts_at, so it is
+     * correctly the one surfaced — exactly the item that must scream red.
+     */
+    public function nextDeadline(): HasOne
+    {
+        return $this->hasOne(CalendarEvent::class)->ofMany(
+            ['starts_at' => 'min'],
+            fn (Builder $query) => $query->deadlineType()->pending()
+        );
     }
 
     /**

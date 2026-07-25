@@ -15,7 +15,7 @@ php artisan test         # testes: deve terminar com "Tests: N passed" e nada em
 
 No Windows, prefixe o PATH conforme [ambiente/desenvolvimento.md](../ambiente/desenvolvimento.md).
 
-**Contagem atual esperada: 144 testes passando** (Fases 0, 1 e 2).
+**Contagem atual esperada: 201 testes passando** (Fases 0, 1, 2 e 3).
 
 O número de testes só cresce entre fases. Se ele diminuir, algo foi apagado — pergunte.
 
@@ -85,3 +85,19 @@ Rode antes `php artisan migrate:fresh --seed` e entre com `marina@costalemos.adv
 9. Tente registrar um andamento com data futura: o sistema recusa com "A data do andamento não pode ser futura."
 10. Clique **Arquivar** no Hub: o processo sai da lista ativa. Confira que os dados de partes e andamentos continuam intactos (`LegalCase::withTrashed()`).
 11. Faça o teste de isolamento (Nível 3, passo 1) com o link de um processo, e confirme que tentar vincular parte/andamento a um processo de outro escritório também devolve 404.
+
+## Fase 3 — Agenda, Prazos e "Meu Dia"
+
+Rode antes `php artisan migrate:fresh --seed` (peça ao dev; nunca rode sozinho no banco dele) e entre com `marina@costalemos.adv.br` / `password`.
+
+1. Abra **Processos**. Agora o semáforo mostra os **três estados** com dado real: o caso da **M. Ribeiro** em **vermelho** (tem prazo vencido), a **Iguaçu** em **âmbar** (prazo em ~5 dias) e a **Delta** em **verde** (só uma audiência a mais de uma semana). Nenhum mais diz "— sem prazo".
+2. No menu lateral, abra **Meu Dia**. Os contadores mostram *prazos vencidos*, *vencem hoje* e *audiências na semana*. A coluna **Prazos** lista o vencido (M. Ribeiro), o que vence hoje (Contestação) e os próximos 7 dias. A **Agenda de hoje** mostra os compromissos do dia.
+3. Clique no **sino** (topo direito): há um resumo com os prazos vencidos/de hoje. Clique **Marcar todas como lidas** — o contador zera.
+4. Abra **Agenda** no menu. A semana aparece de segunda a domingo; o dia de hoje vem destacado. Navegue com **‹**, **Hoje** e **›**.
+5. Clique **Novo compromisso**. Escolha **Prazo fatal**, dê um título, uma data futura e **não** informe hora; salve. Reabra o evento: o horário ficou **23:59** (prazo fatal vale até o fim do dia).
+6. Tente salvar um evento com **término antes do início** (hora fim menor que a de início): o sistema **recusa** com "O término não pode ser antes do início."
+7. Num prazo qualquer, clique o **✓** (cumprir): a cor do semáforo some e ele fica "Cumprido". Clique **↺** (reabrir): a cor volta.
+8. Abra o **Hub** de um processo → aba **Agenda & prazos**. Adicione um compromisso ali; ele já vem vinculado ao processo. No topo do Hub, o semáforo reflete o próximo prazo do caso.
+9. **Prova do fuso (opcional, dev):** em `php artisan tinker`, `App\Support\Deadlines\DeadlineCalculator::stateFor(\Carbon\CarbonImmutable::parse('2026-07-25 23:59:59','America/Sao_Paulo'), null, \Carbon\CarbonImmutable::parse('2026-07-25 22:00','America/Sao_Paulo'))->value` deve ser `danger` (vence hoje), mesmo que em UTC já seja o dia seguinte.
+10. **E-mail diário:** `php artisan deadlines:send-digest` envia o resumo. Sem SMTP no dev, ele cai no log (`storage/logs/laravel.log`) — confira que só quem tem prazo vencido/de hoje recebe.
+11. Faça o teste de isolamento (Nível 3, passo 1) com o link... na verdade eventos não têm URL própria: crie um evento numa segunda conta e confirme, pela primeira conta, que ele **não** aparece na agenda nem no Meu Dia, e que o semáforo de um processo do outro escritório nunca vaza.

@@ -1,5 +1,6 @@
 /** Mirrors the LegalCase-related API Resources under app/Http/Resources. */
 
+import { CalendarEvent, DeadlineBadgeData } from '@/types/calendar';
 import { Person } from '@/types/person';
 
 export type CaseStatus = 'active' | 'suspended' | 'archived';
@@ -21,10 +22,7 @@ export interface TeamMember {
     title: string | null;
 }
 
-/**
- * Always null until Fase 3 wires calendar_events — the list shows a neutral
- * semáforo rather than a state we can't yet back with real data.
- */
+/** State passed to DeadlineBadge; null renders the neutral "— sem prazo". */
 export type DeadlineState = 'danger' | 'warning' | 'ok' | null;
 
 export interface LegalCaseListItem {
@@ -39,7 +37,7 @@ export interface LegalCaseListItem {
     area_label: string;
     client: { uuid: string; short_name: string };
     responsible: { uuid: string; name: string } | null;
-    next_deadline: DeadlineState;
+    next_deadline: DeadlineBadgeData | null;
 }
 
 export interface CaseParty {
@@ -81,6 +79,8 @@ export interface LegalCase {
     responsible: TeamMember | null;
     parties: CaseParty[];
     movements: CaseMovement[];
+    events: CalendarEvent[];
+    next_deadline: DeadlineBadgeData | null;
 }
 
 export interface LegalCaseFormOptions {

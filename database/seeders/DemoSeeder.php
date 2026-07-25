@@ -2,12 +2,15 @@
 
 namespace Database\Seeders;
 
+use App\Actions\Deadlines\SendDailyDeadlineDigests;
+use App\Enums\CalendarEventType;
 use App\Enums\CaseArea;
 use App\Enums\CasePartyRole;
 use App\Enums\CasePhase;
 use App\Enums\PersonType;
 use App\Enums\UserRole;
 use App\Enums\WorkspacePlan;
+use App\Models\CalendarEvent;
 use App\Models\CaseMovement;
 use App\Models\CaseParty;
 use App\Models\LegalCase;
@@ -15,6 +18,7 @@ use App\Models\Person;
 use App\Models\TeamMember;
 use App\Models\User;
 use App\Models\Workspace;
+use Carbon\CarbonImmutable;
 use Database\Factories\LegalCaseFactory;
 use Database\Factories\PersonFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -39,7 +43,11 @@ class DemoSeeder extends Seeder
 
         $team = $this->createTeam($workspace);
         $people = $this->createPeople($workspace);
-        $this->createCases($workspace, $team, $people);
+        $cases = $this->createCases($workspace, $team, $people);
+        $this->createEvents($workspace, $team, $cases);
+
+        // Seed the sino + digest so the bell already has content on first login.
+        app(SendDailyDeadlineDigests::class)->execute();
     }
 
     /**
@@ -142,8 +150,9 @@ class DemoSeeder extends Seeder
     /**
      * @param  array<string, TeamMember>  $team
      * @param  array<string, Person>  $people
+     * @return array<string, LegalCase>
      */
-    private function createCases(Workspace $workspace, array $team, array $people): void
+    private function createCases(Workspace $workspace, array $team, array $people): array
     {
         $delta = $this->createCase($workspace, [
             'title' => 'Construtora Delta S.A. — Revisão de contrato de obra',
@@ -184,6 +193,61 @@ class DemoSeeder extends Seeder
             'client_id' => $people['Iguaçu']->id,
         ]);
         $this->attachParty($workspace, $iguacu, $people['Iguaçu'], CasePartyRole::Client, isClient: true);
+
+        return ['Delta' => $delta, 'Ribeiro' => $ribeiro, 'Iguaçu' => $iguacu];
+    }
+
+    /**
+     * Agenda events chosen so the semáforo shows all three states on the case
+     * list — Ribeiro red (overdue), Iguaçu amber (≤7d), Delta green (>7d) —
+     * plus a fulfilled deadline (proves it drops out) and a standalone reminder.
+     *
+     * @param  array<string, TeamMember>  $team
+     * @param  array<string, LegalCase>  $cases
+     */
+    private function createEvents(Workspace $workspace, array $team, array $cases): void
+    {
+        $marina = $team['Marina Costa'];
+
+        // Ribeiro → RED: an overdue réplica plus a contestação due today.
+        $this->addEvent($workspace, $cases['Ribeiro'], CalendarEventType::FatalDeadline, 'Réplica — prazo fatal', $this->at(-2), $marina);
+        $this->addEvent($workspace, $cases['Ribeiro'], CalendarEventType::FatalDeadline, 'Contestação — prazo fatal', $this->at(0), $marina);
+
+        // Iguaçu → AMBER: a parecer due in five days.
+        $this->addEvent($workspace, $cases['Iguaçu'], CalendarEventType::FatalDeadline, 'Entregar parecer contratual', $this->at(5), $marina);
+
+        // Delta → GREEN: only a hearing more than a week away, plus a fulfilled
+        // deadline in the past (must NOT color the case).
+        $this->addEvent($workspace, $cases['Delta'], CalendarEventType::Hearing, 'Audiência de instrução', $this->at(10, '14:30:00'), $marina);
+        $this->addEvent($workspace, $cases['Delta'], CalendarEventType::FatalDeadline, 'Juntada de documentos', $this->at(-1), $marina, completedWhen: $this->at(-1, '10:00:00'));
+
+        // Standalone reminder — lives in the agenda, never colors a case.
+        $this->addEvent($workspace, null, CalendarEventType::Reminder, 'Ligar para a cliente Delta', $this->at(2, '09:00:00'), $marina);
+    }
+
+    private function addEvent(Workspace $workspace, ?LegalCase $case, CalendarEventType $type, string $title, string $startsAt, TeamMember $assigned, ?string $completedWhen = null): void
+    {
+        $event = $this->withWorkspace(new CalendarEvent([
+            'legal_case_id' => $case?->id,
+            'type' => $type,
+            'title' => $title,
+            'starts_at' => $startsAt,
+            'completed_at' => $completedWhen,
+            'assigned_to' => $assigned->id,
+            'created_by' => $assigned->user_id,
+        ]), $workspace);
+        $event->save();
+    }
+
+    /**
+     * A São Paulo wall-clock string N days from today at a given time.
+     */
+    private function at(int $daysFromToday, string $time = '23:59:59'): string
+    {
+        return CarbonImmutable::now('America/Sao_Paulo')
+            ->addDays($daysFromToday)
+            ->setTimeFromTimeString($time)
+            ->toDateTimeString();
     }
 
     /**

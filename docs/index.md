@@ -4,20 +4,20 @@ Ponto de entrada da documentação. Cada assunto tem sua pasta; este arquivo diz
 
 ## 📍 Estado atual do projeto
 
-*Atualizado em 24/07/2026.*
+*Atualizado em 25/07/2026.*
 
 | | |
 |---|---|
-| **Fases concluídas** | Fase 0 (Fundação), Fase 1 (Pessoas) e Fase 2 (Processos) — todas testadas e commitadas |
-| **Próxima fase** | **Fase 3 — Agenda, Prazos e "Meu Dia"** (ver [plano/plano-geral.md](plano/plano-geral.md)) |
-| **Testes** | 144 passando (Value Objects unitários + integração) |
+| **Fases concluídas** | Fase 0 (Fundação), Fase 1 (Pessoas), Fase 2 (Processos) e Fase 3 (Agenda, Prazos e Meu Dia) — todas testadas e commitadas |
+| **Próxima fase** | **Fase 4 — Documentos** (ver [plano/plano-geral.md](plano/plano-geral.md)) |
+| **Testes** | 201 passando (Value Objects e cálculo de prazo unitários + integração) |
 | **Qualidade** | Pint, TypeScript e build limpos; CI configurado no GitHub Actions |
 
-O que já funciona: registro de conta criando escritório, login, multi-tenancy com isolamento provado por teste, auditoria append-only, logs estruturados, o módulo de Pessoas completo, e o módulo de Processos (cadastro manual com validação de CNJ, partes por papel, linha do tempo de andamentos, Hub do processo).
+O que já funciona: registro de conta criando escritório, login, multi-tenancy com isolamento provado por teste, auditoria append-only, logs estruturados, o módulo de Pessoas, o de Processos (cadastro com validação de CNJ, partes, andamentos, Hub) e o de **Agenda/Prazos**: semáforo de prazo real na lista, home Meu Dia, agenda semanal, sino de notificações e e-mail diário de prazos.
 
-O que **não** existe ainda: agenda, prazos (o semáforo já está pronto na UI, mas sem dado real — ver [modulos/processos.md](modulos/processos.md)), financeiro, documentos, equipe, cobrança, painel admin e tickets. A navegação lateral mostra "Meu Dia", "Processos" e "Pessoas" — os demais itens entram conforme as fases.
+O que **não** existe ainda: financeiro, documentos, equipe, cobrança, painel admin e tickets. **Pendência conhecida:** a contagem de prazo em **dias úteis** (CPC 219, feriados, recesso forense) ficou para uma fase própria — a data do prazo é informada manualmente por enquanto (ver [decisoes/002](decisoes/002-contagem-de-prazo-em-dias-uteis-pendente.md)). A navegação lateral mostra "Meu Dia", "Processos", "Agenda" e "Pessoas" — os demais itens entram conforme as fases.
 
-**Para retomar o trabalho:** leia este índice, depois [plano/plano-geral.md](plano/plano-geral.md) na seção da Fase 3, e o `git log` para ver o que cada commit entregou.
+**Para retomar o trabalho:** leia este índice, depois [plano/plano-geral.md](plano/plano-geral.md) na seção da Fase 4, e o `git log` para ver o que cada commit entregou.
 
 ## Comece por aqui
 
@@ -33,6 +33,7 @@ O que **não** existe ainda: agenda, prazos (o semáforo já está pronto na UI,
 ### 📋 Plano
 - [plano/plano-geral.md](plano/plano-geral.md) — o "plano de planos": as 11 fases, o que cada uma entrega e quando está pronta.
 - [plano/fases/fase-02.md](plano/fases/fase-02.md) — plano detalhado da Fase 2 (Processos): decisões tomadas e por quê.
+- [plano/fases/fase-03.md](plano/fases/fase-03.md) — plano detalhado da Fase 3 (Agenda, Prazos e Meu Dia).
 
 ### 🏛 Arquitetura
 - [arquitetura/visao-geral.md](arquitetura/visao-geral.md) — camadas (Controller → Action → Domínio → Infra), SOLID aplicado, ports & adapters, organização do frontend, performance.
@@ -62,9 +63,11 @@ Documentação de cada parte do sistema já construída — o que existe, como f
 - [modulos/fundacao.md](modulos/fundacao.md) — multi-tenancy, auditoria, logs, autenticação. *(Fase 0)*
 - [modulos/pessoas.md](modulos/pessoas.md) — clientes, partes contrárias, advogados e peritos; validação de CPF/CNPJ. *(Fase 1)*
 - [modulos/processos.md](modulos/processos.md) — cadastro de processos, validação de CNJ, partes por papel, andamentos, Hub do processo. *(Fase 2)*
+- [modulos/agenda-prazos.md](modulos/agenda-prazos.md) — calendar_events, semáforo real, Meu Dia, agenda semanal, sino e e-mail diário de prazos. *(Fase 3)*
 
 ### 📐 Decisões (ADRs)
-- [decisoes/](decisoes/) — registro curto de decisões arquiteturais relevantes: contexto, decisão, consequência.
+- [decisoes/001-semaforo-de-prazo-e-timezone.md](decisoes/001-semaforo-de-prazo-e-timezone.md) — semáforo derivado em runtime, fuso São Paulo explícito, `timestamp` vs `timestamptz`. *(Fase 3)*
+- [decisoes/002-contagem-de-prazo-em-dias-uteis-pendente.md](decisoes/002-contagem-de-prazo-em-dias-uteis-pendente.md) — **pendência**: motor de dias úteis adiado para fase própria. *(Fase 3)*
 
 ---
 

@@ -32,7 +32,7 @@ export function CaseCard({ legalCase }: CaseCardProps) {
                 <Badge variant="secondary">{legalCase.area_label}</Badge>
                 <Badge variant="outline">{legalCase.phase_label}</Badge>
                 <Badge variant={legalCase.status === 'active' ? 'default' : 'secondary'}>{legalCase.status_label}</Badge>
-                <DeadlineBadge state={legalCase.next_deadline} />
+                <DeadlineBadge state={legalCase.next_deadline?.state ?? null} label={legalCase.next_deadline?.label} />
             </div>
         </Link>
     );

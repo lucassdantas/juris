@@ -1,8 +1,12 @@
 <?php
 
+use App\Http\Controllers\AgendaController;
+use App\Http\Controllers\CalendarEvents\CalendarEventController;
 use App\Http\Controllers\CaseMovements\CaseMovementController;
 use App\Http\Controllers\CaseParties\CasePartyController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LegalCases\LegalCaseController;
+use App\Http\Controllers\Notifications\NotificationController;
 use App\Http\Controllers\People\CompanyLookupController;
 use App\Http\Controllers\People\PersonController;
 use Illuminate\Support\Facades\Route;
@@ -13,9 +17,20 @@ Route::get('/', function () {
 })->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::get('dashboard', function () {
-        return Inertia::render('dashboard');
-    })->name('dashboard');
+    // Meu Dia — o cockpit de prazos e agenda do dia.
+    Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Agenda semanal e eventos (prazos, audiências, reuniões, lembretes).
+    Route::get('agenda', [AgendaController::class, 'index'])->name('agenda.index');
+    Route::post('agenda/eventos', [CalendarEventController::class, 'store'])->name('events.store');
+    Route::put('agenda/eventos/{calendarEvent}', [CalendarEventController::class, 'update'])->name('events.update');
+    Route::delete('agenda/eventos/{calendarEvent}', [CalendarEventController::class, 'destroy'])->name('events.destroy');
+    Route::post('agenda/eventos/{calendarEvent}/concluir', [CalendarEventController::class, 'complete'])->name('events.complete');
+    Route::post('agenda/eventos/{calendarEvent}/reabrir', [CalendarEventController::class, 'reopen'])->name('events.reopen');
+
+    // Sino de notificações.
+    Route::post('notificacoes/{notification}/lida', [NotificationController::class, 'markRead'])->name('notifications.read');
+    Route::post('notificacoes/ler-todas', [NotificationController::class, 'markAllRead'])->name('notifications.read-all');
 
     // Pessoas — clientes, partes contrárias, advogados externos, peritos.
     Route::get('pessoas', [PersonController::class, 'index'])->name('people.index');

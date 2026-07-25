@@ -4,7 +4,7 @@ import { NavUser } from '@/components/nav-user';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/react';
-import { Briefcase, CircleDot, Users } from 'lucide-react';
+import { Briefcase, CalendarDays, CircleDot, Users } from 'lucide-react';
 import AppLogo from './app-logo';
 
 // Navegação do redesign. Itens entram conforme cada fase é entregue:
@@ -19,6 +19,11 @@ const mainNavItems: NavItem[] = [
         title: 'Processos',
         url: '/processos',
         icon: Briefcase,
+    },
+    {
+        title: 'Agenda',
+        url: '/agenda',
+        icon: CalendarDays,
     },
     {
         title: 'Pessoas',
