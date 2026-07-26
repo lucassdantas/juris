@@ -46,7 +46,7 @@ Critérios: Pix + boleto + cartão recorrente (advogado brasileiro paga por Pix/
 
 - **Recomendado: Asaas** — assinaturas nativas com Pix/boleto/cartão, sem mensalidade, webhooks bons, feito para SaaS BR.
 - Alternativas documentadas: Mercado Pago (marca conhecida, API pior para assinatura), Stripe (melhor API do mundo, mas Pix limitado e liquidação em BRL com atrito), Pagar.me.
-- A escolha fica atrás da interface `PaymentGateway` (ver 01-arquitetura.md) — trocar depois é escrever um adapter, não reescrever o billing.
+- A escolha fica atrás da interface `PaymentGateway` (ver docs/arquitetura/visao-geral.md) — trocar depois é escrever um adapter, não reescrever o billing.
 
 ## Serviços externos e custos-resumo
 

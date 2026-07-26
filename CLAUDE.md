@@ -9,7 +9,7 @@ Sistema para advogados e escritórios: processos, prazos, agenda, financeiro, do
 - **Banco:** PostgreSQL 16 (portável — ver regras de portabilidade abaixo)
 - **Fila/Cache:** driver `database` no início; Redis quando escalar
 - **Testes:** Pest (unit + feature/integration)
-- **Design:** ver `Juris Redesign.html` e `docs/plan/06-design-system.md` — serifada editorial, verde-tinta (#22382F) sobre papel quente (#EBE8E1), dourado (#B07C24)
+- **Design:** ver `Juris Redesign.html` e `docs/design/design-system.md` — serifada editorial, verde-tinta (#22382F) sobre papel quente (#EBE8E1), dourado (#B07C24)
 
 ## Comandos
 
@@ -22,7 +22,7 @@ npm run build         # build de produção
 npm run types         # checagem TypeScript
 ```
 
-## Arquitetura (resumo — detalhes em docs/plan/01-arquitetura.md)
+## Arquitetura (resumo — detalhes em docs/arquitetura/visao-geral.md)
 
 Camadas, do HTTP para dentro:
 
@@ -45,7 +45,7 @@ Resposta: Inertia::render + DTOs de resposta (nunca Model cru pro front)
 3. **Datas de prazo:** `date`/`datetime` com timezone `America/Sao_Paulo` explícito na camada de domínio. Cálculo de prazo processual tem teste unitário.
 4. **Validação:** toda entrada externa passa por FormRequest. Nunca `$request->all()` em `create()`/`update()` — sempre `$request->validated()`.
 5. **Autorização:** toda rota autenticada tem Policy ou middleware de papel. `authorize()` no FormRequest não substitui Policy.
-6. **Auditoria:** ações de escrita em dados jurídicos/financeiros registram em `audit_logs` (quem, o quê, antes/depois). Ver `03-seguranca-lgpd.md`.
+6. **Auditoria:** ações de escrita em dados jurídicos/financeiros registram em `audit_logs` (quem, o quê, antes/depois). Ver `docs/seguranca/seguranca-e-lgpd.md`.
 7. **Migrations:** nunca editar migration já commitada — sempre criar nova. Sem SQL vendor-specific (portabilidade de banco).
 8. **Uploads:** validar MIME real (não extensão), armazenar fora do webroot com nome aleatório, servir via rota autenticada com Policy.
 
@@ -57,7 +57,7 @@ Resposta: Inertia::render + DTOs de resposta (nunca Model cru pro front)
 - Tipos TS compartilhados em `resources/js/types/`; espelham os DTOs do backend.
 - Commits pequenos e descritivos; migrations acompanham o commit da feature que as usa.
 
-## Testes (detalhes em docs/plan/04-testes.md)
+## Testes (detalhes em docs/testes/estrategia.md)
 
 - **Unit:** VOs, Enums, cálculo de prazos, regras puras — sem banco.
 - **Feature (integration):** rota → banco real (Postgres de teste), com autenticação e workspace. Todo endpoint novo tem: caso feliz, validação rejeitando entrada inválida, e **teste de isolamento de tenant** (usuário A não vê dado do workspace B).

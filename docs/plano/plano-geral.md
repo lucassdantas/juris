@@ -2,7 +2,7 @@
 
 **Objetivo:** SaaS de gestão jurídica distribuído gratuitamente a advogados-piloto, evoluindo com feedback, com custo mínimo e caminho claro de crescimento.
 
-**Método:** cada fase é um mini-projeto: planejar → implementar → testar → validar com usuários → só então a próxima. Cada fase termina com o sistema **funcionando e deployável** (nunca meio-quebrado). Antes de iniciar uma fase, escrever o plano detalhado dela em `docs/plan/fases/fase-NN.md`.
+**Método:** cada fase é um mini-projeto: planejar → implementar → testar → validar com usuários → só então a próxima. Cada fase termina com o sistema **funcionando e deployável** (nunca meio-quebrado). Antes de iniciar uma fase, escrever o plano detalhado dela em `docs/plano/fases/fase-NN.md`.
 
 ## Fases
 
@@ -53,7 +53,7 @@
 - **Pronto quando:** escritório com N usuários e correspondentes gratuitos funciona.
 
 ### Fase 7 — Billing do SaaS (assinaturas)
-- Interface `PaymentGateway` + primeira implementação (Asaas: Pix, boleto, cartão — ver 05-infra-e-custos.md).
+- Interface `PaymentGateway` + primeira implementação (Asaas: Pix, boleto, cartão — ver docs/infra/hospedagem-e-custos.md).
 - Planos Individual / Escritório por assento (4c), trial, webhooks idempotentes, tela "Plano e cobrança".
 - Período gratuito para os advogados-piloto: flag `is_founding_partner` / cupom 100%.
 - **Pronto quando:** cobrança recorrente real funciona em sandbox e produção.
@@ -81,4 +81,4 @@
 1. Uma fase por vez. Não começar a próxima com a anterior sem testes verdes.
 2. Cada fase: plano detalhado → migrations → testes de domínio → implementação → testes feature → UI → revisão.
 3. Feedback dos advogados-piloto pode reordenar as fases 4–6 — o plano é vivo.
-4. Mudança arquitetural → ADR em `docs/decisions/`.
+4. Mudança arquitetural → ADR em `docs/decisoes/`.
