@@ -44,6 +44,39 @@ export interface EventFormOptions {
     team_members: { id: number; uuid: string; name: string }[];
 }
 
+/** What the date typed into the deadline wizard means (CPC art. 224). */
+export type DeadlineStartRule = 'intimation' | 'dje_availability';
+
+/** A day the count skipped, and why — shown so the lawyer can audit the result. */
+export interface SkippedDay {
+    date: string;
+    reason: string;
+}
+
+/** Response of POST agenda/prazos/calcular — the answer plus its reasoning. */
+export interface DeadlineComputation {
+    reference: string;
+    rule: DeadlineStartRule;
+    rule_label: string;
+    publication_date: string;
+    counting_starts_on: string;
+    due_on: string;
+    requested_days: number;
+    effective_days: number;
+    doubled: boolean;
+    skipped: SkippedDay[];
+}
+
+/** A workspace holiday row in Configurações → Feriados. */
+export interface Holiday {
+    uuid: string;
+    date: string;
+    name: string;
+    scope: string;
+    scope_label: string;
+    recurs_annually: boolean;
+}
+
 export interface AgendaDay {
     date: string;
     events: CalendarEvent[];
@@ -54,6 +87,8 @@ export interface DeadlineDigestItem {
     label: string;
     date: string;
     case: string | null;
+    /** Assigned to this user, or from a case they are responsible for. */
+    mine: boolean;
 }
 
 export interface NotificationItem {
@@ -65,6 +100,7 @@ export interface NotificationItem {
         title: string;
         overdue_count?: number;
         due_today_count?: number;
+        mine_count?: number;
         items?: DeadlineDigestItem[];
     };
 }

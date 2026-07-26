@@ -12,14 +12,17 @@ use App\Enums\CaseStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LegalCases\StoreLegalCaseRequest;
 use App\Http\Requests\LegalCases\UpdateLegalCaseRequest;
+use App\Http\Resources\DocumentResource;
 use App\Http\Resources\LegalCaseListResource;
 use App\Http\Resources\LegalCaseResource;
 use App\Http\Resources\PersonResource;
 use App\Http\Resources\TeamMemberResource;
+use App\Models\Document;
 use App\Models\LegalCase;
 use App\Models\Person;
 use App\Models\TeamMember;
 use App\Support\Calendar\EventFormOptions;
+use App\Support\Documents\AllowedUploads;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -65,10 +68,21 @@ class LegalCaseController extends Controller
             $query->with('assignedTo')->orderBy('starts_at');
         }]);
 
+        $documents = Document::query()
+            ->with(['currentVersion', 'versions'])
+            ->where('legal_case_id', $legal_case->id)
+            ->latest()
+            ->get();
+
         return Inertia::render('cases/show', [
             'legalCase' => new LegalCaseResource($legal_case),
             'options' => $this->formOptions(),
             'eventOptions' => EventFormOptions::build(),
+            'documents' => DocumentResource::collection($documents),
+            'upload' => [
+                'extensions' => AllowedUploads::extensions(),
+                'max_kilobytes' => AllowedUploads::MAX_KILOBYTES,
+            ],
         ]);
     }
 

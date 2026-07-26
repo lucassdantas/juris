@@ -8,7 +8,8 @@ Pirâmide pragmática: muitos testes de feature (é onde mora o risco num CRUD S
 
 Obrigatórios para tudo que é regra pura:
 - **ValueObjects:** `Money` (soma, parcela com resto — 100/3 não pode perder centavo), `Cnj` (dígito módulo 97, formatação), `Cpf`/`Cnpj` (dígitos, rejeição de sequências).
-- **`DeadlineCalculator`:** contagem em dias úteis, feriados nacionais, prazo que cai no fim de semana empurra para dia útil. **Módulo mais crítico do sistema** — tabela de casos extensiva; erro aqui = advogado perde prazo fatal.
+- **`DeadlineStatusCalculator`:** o semáforo — vencido/hoje/≤7d/em dia, com a fronteira do dia em `America/Sao_Paulo` (o caso 23:59 SP visto de um servidor em UTC).
+- **`BusinessDayCalculator`:** a contagem em dias úteis — feriados nacionais e do escritório, recesso forense, prorrogação quando início/vencimento caem em dia não útil, prazo em dobro, regra do DJe. **Módulo mais crítico do sistema** — tabela de casos extensiva; erro aqui = advogado perde prazo fatal.
 - Enums (labels, transições de status permitidas), helpers de formatação.
 
 ## 2. Testes de feature/integração (`tests/Feature`) — rota → banco

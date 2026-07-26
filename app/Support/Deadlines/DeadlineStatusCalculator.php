@@ -7,18 +7,20 @@ use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 
 /**
- * The heart of the product: turns a due instant into a semáforo state.
+ * The heart of the product: turns a due instant into a semáforo state — it
+ * answers "what COLOR is this deadline today?".
  *
- * Day boundaries are computed in an EXPLICIT domain timezone, never trusting
- * the ambient `config('app.timezone')` — a legal deadline must not flip color
- * because a server was configured in UTC. In a legal system a missed deadline
- * is the worst possible error, so this class is unit-tested exhaustively,
- * including around the midnight/UTC-offset boundary.
+ * Not to be confused with BusinessDayCalculator, which answers the other
+ * question, "on what DATE does the deadline fall?" (CPC art. 219 counting).
+ *
+ * Day boundaries are computed in an EXPLICIT domain timezone (LegalTime),
+ * never trusting the ambient `config('app.timezone')` — a legal deadline must
+ * not flip color because a server was configured in UTC. In a legal system a
+ * missed deadline is the worst possible error, so this class is unit-tested
+ * exhaustively, including around the midnight/UTC-offset boundary.
  */
-class DeadlineCalculator
+class DeadlineStatusCalculator
 {
-    public const TIMEZONE = 'America/Sao_Paulo';
-
     /** Amber window: due within this many days (inclusive). */
     public const WARNING_DAYS = 7;
 
@@ -53,8 +55,8 @@ class DeadlineCalculator
      */
     public static function daysUntil(CarbonInterface $startsAt, CarbonInterface $now): int
     {
-        $today = CarbonImmutable::instance($now)->setTimezone(self::TIMEZONE)->startOfDay();
-        $due = CarbonImmutable::instance($startsAt)->setTimezone(self::TIMEZONE)->startOfDay();
+        $today = CarbonImmutable::instance($now)->setTimezone(LegalTime::TIMEZONE)->startOfDay();
+        $due = CarbonImmutable::instance($startsAt)->setTimezone(LegalTime::TIMEZONE)->startOfDay();
 
         // Both are startOfDay in the same timezone, so the difference is a whole
         // number of calendar days; the sign tells us past vs. future.

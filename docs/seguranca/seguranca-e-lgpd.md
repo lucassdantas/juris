@@ -9,7 +9,17 @@ Dados de processos judiciais são dados pessoais sensíveis (podem revelar situa
 - IDs vindos do usuário nunca vão direto para query: rota → route model binding **já escopado pelo workspace** (`Route::model` resolve dentro do global scope do tenant) → Policy.
 - Saída: Inertia/React escapa por padrão; `dangerouslySetInnerHTML` proibido salvo sanitização explícita (única exceção prevista: corpo de modelo de documento, sanitizado no backend).
 - SQL: apenas Eloquent/Query Builder com bindings. `whereRaw` com interpolação de variável = bug.
-- Uploads: whitelist de MIME real (finfo, não extensão), limite de tamanho, nome de arquivo aleatório (`Str::uuid`), storage privado fora do webroot, download só via rota autenticada + Policy. Nada de servir upload direto pelo nginx.
+- Uploads: whitelist de MIME real (finfo, não extensão), limite de tamanho, nome de arquivo aleatório, storage privado fora do webroot, download só via rota autenticada + Policy. Nada de servir upload direto pelo nginx. **Implementado na Fase 4 — ver detalhe abaixo.**
+
+### Uploads, como ficou de fato (Fase 4)
+
+A regra acima virou código em [modulos/documentos.md](../modulos/documentos.md); o que importa reter:
+
+- **Três camadas na validação, e a terceira não é redundante.** `mimetypes:` lê o conteúdo (finfo); `extensions:` mantém o nome honesto; a regra `SafeUpload` exige que os dois **concordem entre si** — sem ela, um executável renomeado para `.pdf` passaria se o tipo real dele estivesse em qualquer ponto da whitelist. Há teste para o executável disfarçado e para o webshell PHP disfarçado.
+- **ZIP e RAR estão fora da whitelist**, porque não há como inspecionar o conteúdo de um compactado: aceitá-los seria um buraco exatamente na verificação acima.
+- **Nada que o usuário digita vira caminho:** o arquivo é gravado como `{workspace_uuid}/{document_uuid}/{40 aleatórios}.{ext}`, e o nome original passa por `basename()` e só reaparece no `Content-Disposition`.
+- **Uma porta só:** disco `documents` fora do webroot, sem URL pública, sem `serve`. Download por rota autenticada com `auth` + `verified` + global scope (documento de outro escritório é 404) + `DocumentPolicy`, sempre `attachment` e `X-Content-Type-Options: nosniff` — o navegador nunca renderiza um upload.
+- **Antivírus (ClamAV) ficou fora**, conscientemente: enquanto quem envia é o próprio escritório, a whitelist + verificação de conteúdo cobrem o vetor realista. Reavaliar quando terceiros passarem a enviar arquivos (portal do cliente, Fase 10).
 - Rate limiting: login (5/min), busca CNJ, abertura de tickets, endpoints de webhook.
 
 ## 2. Autenticação e autorização

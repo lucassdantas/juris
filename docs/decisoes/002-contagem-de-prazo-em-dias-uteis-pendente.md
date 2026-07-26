@@ -1,6 +1,6 @@
-# ADR 002 — Contagem de prazo em dias úteis: adiada (PENDENTE)
+# ADR 002 — Contagem de prazo em dias úteis: adiada
 
-*Fase 3. Status: **pendente** — a implementar em fase própria.*
+*Fase 3. Status: **RESOLVIDO** pelo [ADR 003](003-motor-de-dias-uteis.md) — o motor foi implementado no fechamento da Fase 3. Este registro fica como histórico da decisão de adiar.*
 
 ## Contexto
 
@@ -21,3 +21,7 @@ A contagem em dias úteis vira uma **fase própria**, com:
 - O produto já é útil sem o motor: o advogado lança a data que calculou e o Juris cuida do semáforo, dos avisos e da agenda.
 - Esta pendência está sinalizada no índice ([docs/index.md](../index.md)) e no módulo ([modulos/agenda-prazos.md](../modulos/agenda-prazos.md)) para não se perder.
 - Quando implementada, o cálculo alimenta o mesmo `starts_at` — nada no semáforo ou na agenda muda.
+
+## Desfecho
+
+Implementado no fechamento da Fase 3, exatamente com o escopo previsto acima (feriados nacionais + estaduais/municipais por workspace, recesso, prazo em dobro, helper no formulário, testes unitários exaustivos) e mais o termo inicial do DJe. Ver [ADR 003](003-motor-de-dias-uteis.md). A previsão de que "nada no semáforo ou na agenda muda" se confirmou.

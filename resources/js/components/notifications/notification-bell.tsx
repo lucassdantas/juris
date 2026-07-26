@@ -27,9 +27,12 @@ function DigestBody({ item }: { item: NotificationItem }) {
                 {item.data.title}
             </p>
             {item.data.items && item.data.items.length > 0 && (
+                // The backend already puts the recipient's own deadlines first;
+                // the marker says which ones are theirs without hiding the rest.
                 <ul className="text-muted-foreground mt-1 space-y-0.5 text-xs">
                     {item.data.items.slice(0, 4).map((deadline, index) => (
-                        <li key={index} className="truncate">
+                        <li key={index} className={cn('truncate', deadline.mine && 'text-foreground font-medium')}>
+                            {deadline.mine && <span className="text-accent mr-1">•</span>}
                             {deadline.label}: {deadline.title}
                             {deadline.case && ` · ${deadline.case}`}
                         </li>

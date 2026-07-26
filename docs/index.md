@@ -8,16 +8,16 @@ Ponto de entrada da documentação. Cada assunto tem sua pasta; este arquivo diz
 
 | | |
 |---|---|
-| **Fases concluídas** | Fase 0 (Fundação), Fase 1 (Pessoas), Fase 2 (Processos) e Fase 3 (Agenda, Prazos e Meu Dia) — todas testadas e commitadas |
-| **Próxima fase** | **Fase 4 — Documentos** (ver [plano/plano-geral.md](plano/plano-geral.md)) |
-| **Testes** | 201 passando (Value Objects e cálculo de prazo unitários + integração) |
+| **Fases concluídas** | Fase 0 (Fundação), Fase 1 (Pessoas), Fase 2 (Processos), Fase 3 (Agenda, Prazos e Meu Dia — **incluindo o motor de contagem em dias úteis**) e Fase 4 (Documentos) |
+| **Próxima fase** | **Fase 5 — Financeiro** (ver [plano/plano-geral.md](plano/plano-geral.md)) |
+| **Testes** | 322 passando (Value Objects, semáforo e contagem de prazo unitários + integração) |
 | **Qualidade** | Pint, TypeScript e build limpos; CI configurado no GitHub Actions |
 
-O que já funciona: registro de conta criando escritório, login, multi-tenancy com isolamento provado por teste, auditoria append-only, logs estruturados, o módulo de Pessoas, o de Processos (cadastro com validação de CNJ, partes, andamentos, Hub) e o de **Agenda/Prazos**: semáforo de prazo real na lista, home Meu Dia, agenda semanal, sino de notificações e e-mail diário de prazos.
+O que já funciona: registro de conta criando escritório, login, multi-tenancy com isolamento provado por teste, auditoria append-only, logs estruturados, o módulo de Pessoas, o de Processos (cadastro com validação de CNJ, partes, andamentos, Hub), o de **Agenda/Prazos** (semáforo real na lista, home Meu Dia, agenda semanal, sino, e-mail diário em duas seções e a **contagem em dias úteis** do CPC 219 — feriados nacionais calculados, feriados do escritório configuráveis, recesso forense, prazo em dobro e o termo inicial do DJe) e o de **Documentos** (upload com verificação de conteúdo real, armazenamento privado fora do webroot, download por rota autenticada, versões e modelos).
 
-O que **não** existe ainda: financeiro, documentos, equipe, cobrança, painel admin e tickets. **Pendência conhecida:** a contagem de prazo em **dias úteis** (CPC 219, feriados, recesso forense) ficou para uma fase própria — a data do prazo é informada manualmente por enquanto (ver [decisoes/002](decisoes/002-contagem-de-prazo-em-dias-uteis-pendente.md)). A navegação lateral mostra "Meu Dia", "Processos", "Agenda" e "Pessoas" — os demais itens entram conforme as fases.
+O que **não** existe ainda: financeiro, equipe, cobrança, painel admin e tickets. A navegação lateral mostra "Meu Dia", "Processos", "Agenda", "Pessoas" e "Documentos" — os demais itens entram conforme as fases.
 
-**Para retomar o trabalho:** leia este índice, depois [plano/plano-geral.md](plano/plano-geral.md) na seção da Fase 4, e o `git log` para ver o que cada commit entregou.
+**Para retomar o trabalho:** leia este índice, depois [plano/plano-geral.md](plano/plano-geral.md) na seção da Fase 5, e o `git log` para ver o que cada commit entregou.
 
 ## Comece por aqui
 
@@ -34,6 +34,7 @@ O que **não** existe ainda: financeiro, documentos, equipe, cobrança, painel a
 - [plano/plano-geral.md](plano/plano-geral.md) — o "plano de planos": as 11 fases, o que cada uma entrega e quando está pronta.
 - [plano/fases/fase-02.md](plano/fases/fase-02.md) — plano detalhado da Fase 2 (Processos): decisões tomadas e por quê.
 - [plano/fases/fase-03.md](plano/fases/fase-03.md) — plano detalhado da Fase 3 (Agenda, Prazos e Meu Dia).
+- [plano/fases/fase-04.md](plano/fases/fase-04.md) — plano detalhado da Fase 4 (Documentos).
 
 ### 🏛 Arquitetura
 - [arquitetura/visao-geral.md](arquitetura/visao-geral.md) — camadas (Controller → Action → Domínio → Infra), SOLID aplicado, ports & adapters, organização do frontend, performance.
@@ -63,11 +64,15 @@ Documentação de cada parte do sistema já construída — o que existe, como f
 - [modulos/fundacao.md](modulos/fundacao.md) — multi-tenancy, auditoria, logs, autenticação. *(Fase 0)*
 - [modulos/pessoas.md](modulos/pessoas.md) — clientes, partes contrárias, advogados e peritos; validação de CPF/CNPJ. *(Fase 1)*
 - [modulos/processos.md](modulos/processos.md) — cadastro de processos, validação de CNJ, partes por papel, andamentos, Hub do processo. *(Fase 2)*
-- [modulos/agenda-prazos.md](modulos/agenda-prazos.md) — calendar_events, semáforo real, Meu Dia, agenda semanal, sino e e-mail diário de prazos. *(Fase 3)*
+- [modulos/agenda-prazos.md](modulos/agenda-prazos.md) — calendar_events, semáforo real, Meu Dia, agenda semanal, sino, e-mail diário e contagem em dias úteis. *(Fase 3)*
+- [modulos/documentos.md](modulos/documentos.md) — upload com MIME real, storage privado, download com Policy, versões e modelos. *(Fase 4)*
 
 ### 📐 Decisões (ADRs)
 - [decisoes/001-semaforo-de-prazo-e-timezone.md](decisoes/001-semaforo-de-prazo-e-timezone.md) — semáforo derivado em runtime, fuso São Paulo explícito, `timestamp` vs `timestamptz`. *(Fase 3)*
-- [decisoes/002-contagem-de-prazo-em-dias-uteis-pendente.md](decisoes/002-contagem-de-prazo-em-dias-uteis-pendente.md) — **pendência**: motor de dias úteis adiado para fase própria. *(Fase 3)*
+- [decisoes/002-contagem-de-prazo-em-dias-uteis-pendente.md](decisoes/002-contagem-de-prazo-em-dias-uteis-pendente.md) — motor de dias úteis adiado; **resolvido pelo 003**. *(Fase 3)*
+- [decisoes/003-motor-de-dias-uteis.md](decisoes/003-motor-de-dias-uteis.md) — feriados calculados vs. tabela vs. API, a direção assimétrica do erro, domínio puro, `date` como string. *(Fase 3, fechamento)*
+- [decisoes/004-digest-em-duas-secoes.md](decisoes/004-digest-em-duas-secoes.md) — "Seus prazos" e "Do escritório" no mesmo e-mail; por que **não** filtrar por responsável. *(Fase 3, fechamento)*
+- [decisoes/005-armazenamento-de-documentos.md](decisoes/005-armazenamento-de-documentos.md) — disco fora do webroot, nome aleatório, três camadas de validação de arquivo, versões em vez de sobrescrita. *(Fase 4)*
 
 ---
 

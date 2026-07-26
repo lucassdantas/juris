@@ -39,7 +39,10 @@ Regra: controller não contém `if` de negócio. Se contém, a lógica desce par
   - `Cnj` — número unificado do CNJ com validação do dígito verificador (módulo 97).
   - `Cpf` / `Cnpj` — validação de dígitos.
 - **Enums** (`app/Enums/`): `CasePhase`, `CaseStatus`, `EventType`, `EntryStatus`, `MemberRole`, `TicketStatus`... com métodos `label()` para a UI.
-- **Serviço de domínio** só quando a regra não pertence a um model: `DeadlineCalculator` (dias úteis, feriados, contagem processual).
+- **Serviço de domínio** só quando a regra não pertence a um model. Em `app/Support/Deadlines/` moram **dois** serviços com nomes deliberadamente distintos, porque respondem perguntas diferentes:
+  - `DeadlineStatusCalculator` — *"que **cor** tem esse prazo hoje?"* (semáforo vermelho/âmbar/verde a partir de `starts_at`).
+  - `BusinessDayCalculator` — *"em que **data** cai o prazo?"* (contagem em dias úteis do CPC: feriados, recesso forense, prazo em dobro, termo inicial do DJe). Puro; a tabela de feriados chega por `WorkspaceHolidayProvider`.
+  - `LegalTime::TIMEZONE` — o fuso do domínio (`America/Sao_Paulo`), lido daqui por todos e nunca de `config('app.timezone')`.
 
 ### Infraestrutura — ports & adapters (só onde a troca é real)
 ```php

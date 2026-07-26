@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Settings\HolidayController;
 use App\Http\Controllers\Settings\PasswordController;
 use App\Http\Controllers\Settings\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -14,6 +15,12 @@ Route::middleware('auth')->group(function () {
 
     Route::get('settings/password', [PasswordController::class, 'edit'])->name('password.edit');
     Route::put('settings/password', [PasswordController::class, 'update'])->name('password.update');
+
+    // Feriados do escritório (estaduais, municipais e portarias do tribunal).
+    // Alterar esta lista muda as datas que o motor de prazos calcula.
+    Route::get('settings/feriados', [HolidayController::class, 'index'])->name('holidays.index');
+    Route::post('settings/feriados', [HolidayController::class, 'store'])->name('holidays.store');
+    Route::delete('settings/feriados/{holiday}', [HolidayController::class, 'destroy'])->name('holidays.destroy');
 
     Route::get('settings/appearance', function () {
         return Inertia::render('settings/appearance');

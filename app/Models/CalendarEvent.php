@@ -7,7 +7,7 @@ use App\Enums\DeadlineState;
 use App\Models\Concerns\Auditable;
 use App\Models\Concerns\BelongsToWorkspace;
 use App\Models\Concerns\HasPublicUuid;
-use App\Support\Deadlines\DeadlineCalculator;
+use App\Support\Deadlines\DeadlineStatusCalculator;
 use Carbon\CarbonInterface;
 use Database\Factories\CalendarEventFactory;
 use Illuminate\Database\Eloquent\Builder;
@@ -18,7 +18,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /**
  * An entry in the agenda: a fatal deadline, a hearing, a meeting or a reminder,
  * optionally tied to a case. The semáforo state (danger/warning/ok) is derived
- * at runtime from starts_at + completed_at — never stored (see DeadlineCalculator).
+ * at runtime from starts_at + completed_at — never stored (see DeadlineStatusCalculator).
  */
 class CalendarEvent extends Model
 {
@@ -83,7 +83,7 @@ class CalendarEvent extends Model
             return null;
         }
 
-        return DeadlineCalculator::stateFor($this->starts_at, $this->completed_at, $now ?? now());
+        return DeadlineStatusCalculator::stateFor($this->starts_at, $this->completed_at, $now ?? now());
     }
 
     /** Only the two unmissable types color a case (fatal deadline, hearing). */

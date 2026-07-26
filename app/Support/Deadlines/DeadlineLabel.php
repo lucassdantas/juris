@@ -7,8 +7,8 @@ use Carbon\CarbonInterface;
 
 /**
  * Human, pt-BR wording for a deadline's timing ("vence hoje", "vencido há 3
- * dias", "audiência em 5 dias"). Same day math as DeadlineCalculator, so the
- * text and the color can never disagree.
+ * dias", "audiência em 5 dias"). Same day math as DeadlineStatusCalculator, so
+ * the text and the color can never disagree.
  */
 class DeadlineLabel
 {
@@ -18,7 +18,7 @@ class DeadlineLabel
             return 'Cumprido';
         }
 
-        $days = DeadlineCalculator::daysUntil($startsAt, $now);
+        $days = DeadlineStatusCalculator::daysUntil($startsAt, $now);
         $isHearing = $type === CalendarEventType::Hearing;
 
         if ($days === 0) {

@@ -5,6 +5,11 @@ use App\Http\Controllers\CalendarEvents\CalendarEventController;
 use App\Http\Controllers\CaseMovements\CaseMovementController;
 use App\Http\Controllers\CaseParties\CasePartyController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Deadlines\CalculateDeadlineController;
+use App\Http\Controllers\Documents\DocumentController;
+use App\Http\Controllers\Documents\DocumentDownloadController;
+use App\Http\Controllers\Documents\DocumentVersionController;
+use App\Http\Controllers\Documents\UseTemplateController;
 use App\Http\Controllers\LegalCases\LegalCaseController;
 use App\Http\Controllers\Notifications\NotificationController;
 use App\Http\Controllers\People\CompanyLookupController;
@@ -27,6 +32,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::delete('agenda/eventos/{calendarEvent}', [CalendarEventController::class, 'destroy'])->name('events.destroy');
     Route::post('agenda/eventos/{calendarEvent}/concluir', [CalendarEventController::class, 'complete'])->name('events.complete');
     Route::post('agenda/eventos/{calendarEvent}/reabrir', [CalendarEventController::class, 'reopen'])->name('events.reopen');
+
+    // Contagem de prazo em dias úteis (CPC art. 219) — só calcula, nada grava.
+    Route::post('agenda/prazos/calcular', CalculateDeadlineController::class)
+        ->middleware('throttle:60,1')
+        ->name('deadlines.calculate');
 
     // Sino de notificações.
     Route::post('notificacoes/{notification}/lida', [NotificationController::class, 'markRead'])->name('notifications.read');
@@ -54,6 +64,22 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::post('processos/{legal_case}/andamentos', [CaseMovementController::class, 'store'])->name('cases.movements.store');
     Route::delete('processos/{legal_case}/andamentos/{caseMovement}', [CaseMovementController::class, 'destroy'])->name('cases.movements.destroy');
+
+    // Documentos — arquivos ficam fora do webroot; a única porta é o download
+    // autenticado abaixo, que passa por Policy.
+    Route::get('documentos', [DocumentController::class, 'index'])->name('documents.index');
+    Route::post('documentos', [DocumentController::class, 'store'])->name('documents.store');
+    Route::put('documentos/{document}', [DocumentController::class, 'update'])->name('documents.update');
+    Route::delete('documentos/{document}', [DocumentController::class, 'destroy'])->name('documents.destroy');
+
+    Route::get('documentos/{document}/download', [DocumentDownloadController::class, 'current'])->name('documents.download');
+    Route::get('documentos/{document}/versoes/{version}/download', [DocumentDownloadController::class, 'version'])
+        ->scopeBindings()
+        ->name('documents.versions.download');
+
+    // Enviar de novo cria v2 e preserva a v1 — nunca sobrescreve.
+    Route::post('documentos/{document}/versoes', [DocumentVersionController::class, 'store'])->name('documents.versions.store');
+    Route::post('documentos/{document}/usar-modelo', UseTemplateController::class)->name('documents.use-template');
 });
 
 require __DIR__.'/settings.php';

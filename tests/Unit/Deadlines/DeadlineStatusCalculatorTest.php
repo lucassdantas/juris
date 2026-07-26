@@ -1,11 +1,11 @@
 <?php
 
 use App\Enums\DeadlineState;
-use App\Support\Deadlines\DeadlineCalculator;
+use App\Support\Deadlines\DeadlineStatusCalculator;
 use Carbon\CarbonImmutable;
 
 /**
- * "Now" is fixed at midday São Paulo for every case so the expectations read
+ * "Now" is fixed at midday SÃ£o Paulo for every case so the expectations read
  * as calendar-day distances, independent of the machine clock.
  */
 function fixedNow(): CarbonImmutable
@@ -13,10 +13,10 @@ function fixedNow(): CarbonImmutable
     return CarbonImmutable::parse('2026-07-25 12:00:00', 'America/Sao_Paulo');
 }
 
-test('derives the semáforo state from the São Paulo calendar day', function (string $dueLocal, ?DeadlineState $expected) {
+test('derives the semÃ¡foro state from the SÃ£o Paulo calendar day', function (string $dueLocal, ?DeadlineState $expected) {
     $due = CarbonImmutable::parse($dueLocal, 'America/Sao_Paulo');
 
-    expect(DeadlineCalculator::stateFor($due, null, fixedNow()))->toBe($expected);
+    expect(DeadlineStatusCalculator::stateFor($due, null, fixedNow()))->toBe($expected);
 })->with([
     'overdue by days' => ['2026-07-20 23:59:59', DeadlineState::Danger],
     'overdue by one day' => ['2026-07-24 23:59:59', DeadlineState::Danger],
@@ -32,24 +32,24 @@ test('a fulfilled deadline is no longer a pending deadline', function () {
     $due = CarbonImmutable::parse('2026-07-10 23:59:59', 'America/Sao_Paulo'); // long overdue
     $completedAt = CarbonImmutable::parse('2026-07-09 15:00:00', 'America/Sao_Paulo');
 
-    expect(DeadlineCalculator::stateFor($due, $completedAt, fixedNow()))->toBeNull();
+    expect(DeadlineStatusCalculator::stateFor($due, $completedAt, fixedNow()))->toBeNull();
 });
 
-test('a deadline at 23:59 São Paulo still counts as due today when UTC has already rolled over', function () {
+test('a deadline at 23:59 SÃ£o Paulo still counts as due today when UTC has already rolled over', function () {
     // 22:00 in SP is already 01:00 UTC of the next calendar day. A naive
     // UTC-based comparison would call this deadline "overdue" or "tomorrow";
-    // the São Paulo boundary keeps it correctly "due today" (Danger).
+    // the SÃ£o Paulo boundary keeps it correctly "due today" (Danger).
     $now = CarbonImmutable::parse('2026-07-25 22:00:00', 'America/Sao_Paulo');
     $due = CarbonImmutable::parse('2026-07-25 23:59:59', 'America/Sao_Paulo');
 
-    expect(DeadlineCalculator::stateFor($due, null, $now))->toBe(DeadlineState::Danger);
+    expect(DeadlineStatusCalculator::stateFor($due, null, $now))->toBe(DeadlineState::Danger);
 });
 
-test('tomorrow in São Paulo is warning even when evaluated late in the day', function () {
+test('tomorrow in SÃ£o Paulo is warning even when evaluated late in the day', function () {
     $now = CarbonImmutable::parse('2026-07-25 22:00:00', 'America/Sao_Paulo');
     $due = CarbonImmutable::parse('2026-07-26 23:59:59', 'America/Sao_Paulo');
 
-    expect(DeadlineCalculator::stateFor($due, null, $now))->toBe(DeadlineState::Warning);
+    expect(DeadlineStatusCalculator::stateFor($due, null, $now))->toBe(DeadlineState::Warning);
 });
 
 test('the result is independent of the timezone the instants carry', function () {
@@ -58,13 +58,13 @@ test('the result is independent of the timezone the instants carry', function ()
     $nowUtc = CarbonImmutable::parse('2026-07-25 15:00:00', 'UTC');       // 12:00 SP
     $dueUtc = CarbonImmutable::parse('2026-07-26 02:59:59', 'UTC');       // 23:59:59 SP, 25/07
 
-    expect(DeadlineCalculator::stateFor($dueUtc, null, $nowUtc))->toBe(DeadlineState::Danger);
+    expect(DeadlineStatusCalculator::stateFor($dueUtc, null, $nowUtc))->toBe(DeadlineState::Danger);
 });
 
-test('daysUntil is signed whole calendar days in São Paulo', function (string $dueLocal, int $expected) {
+test('daysUntil is signed whole calendar days in SÃ£o Paulo', function (string $dueLocal, int $expected) {
     $due = CarbonImmutable::parse($dueLocal, 'America/Sao_Paulo');
 
-    expect(DeadlineCalculator::daysUntil($due, fixedNow()))->toBe($expected);
+    expect(DeadlineStatusCalculator::daysUntil($due, fixedNow()))->toBe($expected);
 })->with([
     'three days overdue' => ['2026-07-22 23:59:59', -3],
     'due today' => ['2026-07-25 00:00:01', 0],

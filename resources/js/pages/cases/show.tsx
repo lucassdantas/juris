@@ -1,6 +1,7 @@
 import { Head, router } from '@inertiajs/react';
 import { useState } from 'react';
 
+import { CaseDocumentsPanel } from '@/components/cases/case-documents-panel';
 import { CaseEventsPanel } from '@/components/cases/case-events-panel';
 import { CaseFormDialog } from '@/components/cases/case-form-dialog';
 import { CaseMovementsPanel } from '@/components/cases/case-movements-panel';
@@ -13,24 +14,28 @@ import { formatCentsAsCurrency } from '@/lib/formatters';
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import { EventFormOptions } from '@/types/calendar';
+import { Document, DocumentUploadRules } from '@/types/document';
 import { LegalCase, LegalCaseFormOptions } from '@/types/legal-case';
 
 interface CaseShowProps {
     legalCase: LegalCase;
     options: LegalCaseFormOptions;
     eventOptions: EventFormOptions;
+    documents: { data: Document[] };
+    upload: DocumentUploadRules;
 }
 
-type Tab = 'overview' | 'parties' | 'movements' | 'agenda';
+type Tab = 'overview' | 'parties' | 'movements' | 'agenda' | 'documents';
 
 const tabs: { value: Tab; label: string }[] = [
     { value: 'overview', label: 'Visão geral' },
     { value: 'parties', label: 'Partes' },
     { value: 'movements', label: 'Andamentos' },
     { value: 'agenda', label: 'Agenda & prazos' },
+    { value: 'documents', label: 'Documentos' },
 ];
 
-export default function CaseShow({ legalCase, options, eventOptions }: CaseShowProps) {
+export default function CaseShow({ legalCase, options, eventOptions, documents, upload }: CaseShowProps) {
     const [tab, setTab] = useState<Tab>('overview');
     const [editing, setEditing] = useState(false);
 
@@ -137,6 +142,15 @@ export default function CaseShow({ legalCase, options, eventOptions }: CaseShowP
                 {tab === 'movements' && <CaseMovementsPanel legalCaseUuid={legalCase.uuid} movements={legalCase.movements} />}
 
                 {tab === 'agenda' && <CaseEventsPanel caseUuid={legalCase.uuid} events={legalCase.events} options={eventOptions} />}
+
+                {tab === 'documents' && (
+                    <CaseDocumentsPanel
+                        caseUuid={legalCase.uuid}
+                        cases={eventOptions.cases}
+                        documents={documents.data}
+                        upload={upload}
+                    />
+                )}
             </div>
 
             <CaseFormDialog open={editing} onOpenChange={setEditing} options={options} legalCase={legalCase} />

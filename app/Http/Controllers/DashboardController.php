@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Resources\CalendarEventResource;
 use App\Queries\AgendaQuery;
 use App\Support\Calendar\EventFormOptions;
-use App\Support\Deadlines\DeadlineCalculator;
+use App\Support\Deadlines\LegalTime;
 use Carbon\CarbonImmutable;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -20,7 +20,7 @@ class DashboardController extends Controller
     {
         $overdue = $agenda->overdue();
         $dueToday = $agenda->dueToday();
-        $today = CarbonImmutable::now(DeadlineCalculator::TIMEZONE);
+        $today = CarbonImmutable::now(LegalTime::TIMEZONE);
 
         return Inertia::render('dashboard', [
             'today' => $today->toDateString(),

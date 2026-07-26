@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Resources\CalendarEventResource;
 use App\Queries\AgendaQuery;
 use App\Support\Calendar\EventFormOptions;
-use App\Support\Deadlines\DeadlineCalculator;
+use App\Support\Deadlines\LegalTime;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -44,7 +44,7 @@ class AgendaController extends Controller
             'nav' => [
                 'previous' => $range['start']->subWeek()->toDateString(),
                 'next' => $range['start']->addWeek()->toDateString(),
-                'today' => CarbonImmutable::now(DeadlineCalculator::TIMEZONE)->toDateString(),
+                'today' => CarbonImmutable::now(LegalTime::TIMEZONE)->toDateString(),
             ],
             'options' => EventFormOptions::build(),
         ]);
@@ -52,7 +52,7 @@ class AgendaController extends Controller
 
     private function resolveAnchor(?string $week): CarbonImmutable
     {
-        $tz = DeadlineCalculator::TIMEZONE;
+        $tz = LegalTime::TIMEZONE;
 
         if (blank($week)) {
             return CarbonImmutable::now($tz);

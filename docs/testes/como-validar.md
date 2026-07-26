@@ -15,7 +15,7 @@ php artisan test         # testes: deve terminar com "Tests: N passed" e nada em
 
 No Windows, prefixe o PATH conforme [ambiente/desenvolvimento.md](../ambiente/desenvolvimento.md).
 
-**Contagem atual esperada: 201 testes passando** (Fases 0, 1, 2 e 3).
+**Contagem atual esperada: 322 testes passando** (Fases 0 a 4).
 
 O número de testes só cresce entre fases. Se ele diminuir, algo foi apagado — pergunte.
 
@@ -98,6 +98,48 @@ Rode antes `php artisan migrate:fresh --seed` (peça ao dev; nunca rode sozinho 
 6. Tente salvar um evento com **término antes do início** (hora fim menor que a de início): o sistema **recusa** com "O término não pode ser antes do início."
 7. Num prazo qualquer, clique o **✓** (cumprir): a cor do semáforo some e ele fica "Cumprido". Clique **↺** (reabrir): a cor volta.
 8. Abra o **Hub** de um processo → aba **Agenda & prazos**. Adicione um compromisso ali; ele já vem vinculado ao processo. No topo do Hub, o semáforo reflete o próximo prazo do caso.
-9. **Prova do fuso (opcional, dev):** em `php artisan tinker`, `App\Support\Deadlines\DeadlineCalculator::stateFor(\Carbon\CarbonImmutable::parse('2026-07-25 23:59:59','America/Sao_Paulo'), null, \Carbon\CarbonImmutable::parse('2026-07-25 22:00','America/Sao_Paulo'))->value` deve ser `danger` (vence hoje), mesmo que em UTC já seja o dia seguinte.
+9. **Prova do fuso (opcional, dev):** em `php artisan tinker`, `App\Support\Deadlines\DeadlineStatusCalculator::stateFor(\Carbon\CarbonImmutable::parse('2026-07-25 23:59:59','America/Sao_Paulo'), null, \Carbon\CarbonImmutable::parse('2026-07-25 22:00','America/Sao_Paulo'))->value` deve ser `danger` (vence hoje), mesmo que em UTC já seja o dia seguinte.
 10. **E-mail diário:** `php artisan deadlines:send-digest` envia o resumo. Sem SMTP no dev, ele cai no log (`storage/logs/laravel.log`) — confira que só quem tem prazo vencido/de hoje recebe.
 11. Faça o teste de isolamento (Nível 3, passo 1) com o link... na verdade eventos não têm URL própria: crie um evento numa segunda conta e confirme, pela primeira conta, que ele **não** aparece na agenda nem no Meu Dia, e que o semáforo de um processo do outro escritório nunca vaza.
+
+## Fase 3 (fechamento) — Contagem de prazo em dias úteis
+
+O advogado deixa de calcular a data na mão. Use as datas abaixo: elas foram conferidas no calendário real e os números **têm** que bater.
+
+1. Abra **Configurações → Feriados** (menu do usuário → Configurações). A lista de **feriados nacionais** do ano aparece pronta, com os móveis — em 2026: Carnaval 16 e 17/02, Cinzas 18/02, Sexta-feira Santa 03/04, Corpus Christi 04/06. Você não cadastrou nenhum deles.
+2. Troque o **ano** para 2027: as datas móveis mudam sozinhas (Carnaval cai em 08 e 09/02). É cálculo, não tabela.
+3. Clique **Novo compromisso** → tipo **Prazo fatal** → *"Não sei a data — calcular em dias úteis"*.
+4. Escolha **Intimação / publicação**, data **06/03/2026**, prazo **15** dias úteis, **sem** dobro → **Calcular**. Deve dar **sexta, 27 de março de 2026**, com início da contagem em 09/03. Abra "dias pulados": só sábados e domingos.
+5. Troque para **Disponibilização no DJe**, mesma data e prazo → agora dá **segunda, 30 de março de 2026**, mostrando publicação em 09/03 e início em 10/03. É o dia útil a mais do art. 224 §2º — o detalhe que mais faz perder prazo na conta manual.
+6. Marque **prazo em dobro** no modo intimação → **20 de abril de 2026** (30 dias úteis, pulando a Sexta-feira Santa).
+7. Clique **Usar esta data**: o campo Data do formulário é preenchido. Confirme que você ainda consegue **trocar a data na mão** — o cálculo é sugestão, nunca imposição. Salve e veja o prazo na agenda com o semáforo normal.
+8. **Recesso forense:** calcule 15 dias úteis a partir de **15/12/2026** → tem que cair em **05/02/2027**. Nos dias pulados aparece o recesso (CPC art. 220), que engole de 20/12 a 20/01.
+9. **Feriado do escritório:** em Configurações → Feriados, cadastre **16/03/2026**, "Aniversário da cidade", abrangência Municipal. Volte ao cálculo e peça **6** dias úteis a partir de 06/03/2026: dá **17/03** (sem o feriado daria 16/03), e o feriado aparece na lista de dias pulados com o nome que você deu.
+10. Tente cadastrar um feriado em **21/04/2026**: recusa, porque já é Tiradentes e o sistema já considera. Tente cadastrar dois feriados na mesma data: recusa também.
+11. **Isolamento:** na segunda conta, repita o passo 9 sem cadastrar nada — o resultado tem que ser **16/03**, ignorando o feriado do outro escritório. Cadastre um feriado lá e confirme que ele não aparece na lista da primeira conta.
+12. **Papel:** entre com um usuário **assistente** (`role = assistant`). Ele **vê** a tela de Feriados, mas sem o formulário de cadastro e sem o botão de remover — mudar o que é dia útil move todos os prazos do escritório.
+13. **Auditoria:** depois de cadastrar e remover um feriado, confira pelo Nível 3, passo 3 — devem existir `holiday.created` e `holiday.deleted`.
+
+## Fase 3 (fechamento) — Digest diário em duas seções
+
+14. Crie dois prazos vencidos no mesmo escritório: um **atribuído a você** (campo Responsável do compromisso) e outro sem responsável.
+15. Rode `php artisan deadlines:send-digest` e abra `storage/logs/laravel.log` (em dev o e-mail cai no log). O corpo tem **"Seus prazos"** com o primeiro e **"Também no escritório"** com o segundo — e os dois estão lá: a separação organiza, não filtra.
+16. Clique no **sino**: os prazos seus aparecem no topo, em destaque; os do escritório continuam listados abaixo.
+17. Com um segundo usuário no mesmo escritório, rode o comando de novo: ele recebe **os mesmos dois prazos**, com o seu na seção do escritório. Nenhum prazo pode sumir do radar de ninguém — é o ponto inteiro da decisão ([ADR 004](../decisoes/004-digest-em-duas-secoes.md)).
+
+## Fase 4 — Documentos
+
+1. No menu lateral aparece **Documentos**. Abra: a lista está vazia, com as abas **Recentes** e **Modelos**.
+2. Clique **Enviar documento**, escolha um PDF, vincule a um processo e salve. Ele aparece na lista com o nome do arquivo, o tamanho e o processo.
+3. Clique o ícone de **download**. O arquivo baixa **com o nome original** que você escolheu — mesmo que na tela ele tenha outro título.
+4. **Prova do armazenamento:** abra `storage/app/private/documents` no explorador de arquivos. O arquivo está numa pasta de UUIDs, com **nome aleatório** — o nome que você enviou não aparece em lugar nenhum do disco. Essa pasta está fora do webroot: não existe URL pública para ele.
+5. **O teste que mais importa.** Pegue um `.exe` qualquer (ou qualquer programa), **renomeie para `contrato.pdf`** e tente enviar. O sistema **recusa**: "O conteúdo do arquivo não corresponde à extensão informada." Nada é gravado. Repita com um arquivo de texto contendo `<?php system($_GET['cmd']); ?>` renomeado para `.pdf` — mesma recusa.
+6. Tente enviar um `.zip`: recusado, não está na lista de tipos aceitos (não dá para inspecionar o que vem dentro de um compactado).
+7. Tente enviar algo com mais de 20 MB: recusado por tamanho.
+8. **Versões:** no documento enviado, clique **Versões** e envie um arquivo diferente. Ele vira **v2**. Baixe a **v1** pela mesma janela: o conteúdo antigo continua lá, intacto. Baixar o documento pelo botão principal traz a **v2** — "o documento" é sempre a versão mais recente.
+9. **Modelos:** envie um documento marcando **"Guardar como modelo"**. Ele some da aba Recentes e aparece em **Modelos**. Clique **Usar modelo**, escolha um processo: você é levado ao Hub do processo e a cópia está lá, como v1. Volte em Modelos — o original continua intacto (o arquivo foi copiado, não movido nem compartilhado).
+10. **Hub do processo → aba Documentos:** os arquivos daquele processo aparecem ali, e o envio já vem vinculado ao processo.
+11. **Papel:** entre como **assistente**. Ele envia e renomeia documentos, mas ao tentar remover recebe **403** — apagar o registro de uma prova é decisão de advogado.
+12. **Exclusão é arquivamento:** como advogado, remova um documento. Ele sai da lista, mas em `php artisan tinker` → `App\Models\Document::withTrashed()->count()` ele ainda está lá, e o arquivo continua no disco.
+13. **Isolamento (Nível 3, passo 1):** copie o link de download de um documento (`/documentos/uuid/download`). Faça logout, entre na segunda conta e cole. Você tem que ver **404** — nunca o arquivo. Confirme também que o documento do outro escritório não aparece na listagem nem no filtro por processo.
+14. **Auditoria:** pelo Nível 3, passo 3, confira `document.created`, `document_version.created` e `document.deleted`.

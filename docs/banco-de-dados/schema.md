@@ -39,6 +39,18 @@ Convenção de dinheiro: `*_cents bigint` — sempre centavos. Datas de prazo: `
 
 **invitations** — convites de equipe: workspace_id, email, role, token (hash), expires_at, accepted_at.
 
+**holidays** — dias não úteis **próprios do escritório** (fase 3, fechamento)
+| coluna | tipo | notas |
+|---|---|---|
+| id, uuid, workspace_id | | |
+| date | date | gravada como string `'Y-m-d'` por accessor — o cast `date` do Eloquent grava `00:00:00`, que o Postgres trunca e o SQLite não, divergindo `unique`/`BETWEEN` entre os bancos |
+| name | string | "Aniversário da cidade" |
+| scope | enum: state, municipal, court | nacional **não** entra aqui |
+| recurs_annually | bool default false | datas fixas repetem em cada ano |
+| created_by | FK users null | |
+
+> Índice único `(workspace_id, date)`. Os feriados **nacionais** (fixos e móveis) são calculados em código por `NationalHolidays`, sem linha no banco: seed anual seria dívida que vence sozinha. Alterar esta tabela muda as datas que o motor de prazos calcula — escrita só de admin/advogado, e auditada. Ver [decisões/003](../decisoes/003-motor-de-dias-uteis.md).
+
 ## Pessoas e Processos
 
 **people** — clientes, partes contrárias, advogados externos, peritos (papel é definido POR processo)
@@ -124,6 +136,32 @@ workspace_id, uuid, legal_case_id FK null, folder (enum: general, template), nam
 
 **financial_installments** — parcela é o que vence e é pago
 financial_entry_id, workspace_id, number int (3 de 6), due_date date, amount_cents, paid_at date null, paid_amount_cents bigint null, payment_method string null. Índices (workspace_id, due_date), (workspace_id, paid_at). Status (aberto/pago/atrasado) derivado de `due_date` + `paid_at`.
+
+## Documentos (fase 4)
+
+**documents** — o documento como identidade (os bytes ficam nas versões)
+| coluna | tipo | notas |
+|---|---|---|
+| id, uuid, workspace_id | | |
+| legal_case_id | FK null | null = documento solto ou modelo |
+| title, description | | |
+| is_template | bool default false | modelo, para copiar em processos |
+| created_by | FK users null | |
+| deleted_at | | soft delete — documento pode ser prova |
+
+**document_versions** — os bytes, um registro por upload
+| coluna | tipo | notas |
+|---|---|---|
+| id, uuid, document_id, workspace_id | | workspace_id desnormalizado: escopo no download sem join |
+| version | int | único por documento; a atual é a maior |
+| disk, path | string | `disk` gravado para que migrar a S3 não órfãe o que já existe |
+| original_name | string | o nome do usuário — **nunca** vira caminho, só cabeçalho de download |
+| mime_type | string | detectado do **conteúdo** (finfo), não da extensão |
+| size_bytes | bigint | |
+| checksum | string(64) | sha256 — prova que os bytes não foram trocados |
+| uploaded_by | FK users null | |
+
+> Único `(document_id, version)`. O arquivo vai para o disco `documents` (`storage/app/private/documents`, **fora do webroot**) com nome aleatório sob `{workspace_uuid}/{document_uuid}/`. Enviar de novo cria a próxima versão — nunca sobrescreve. Ver [decisões/005](../decisoes/005-armazenamento-de-documentos.md).
 
 ## Billing do SaaS (fase 7)
 

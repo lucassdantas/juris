@@ -1,7 +1,8 @@
 import { useForm } from '@inertiajs/react';
 import { LoaderCircle } from 'lucide-react';
-import { FormEventHandler, useEffect } from 'react';
+import { FormEventHandler, useEffect, useState } from 'react';
 
+import { DeadlineWizard } from '@/components/calendar/deadline-wizard';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -57,6 +58,7 @@ function initialValues(options: EventFormOptions, event?: CalendarEvent | null, 
  * case Hub. A fatal deadline with no time is stored as 23:59:59 (São Paulo). */
 export function EventFormDialog({ open, onOpenChange, options, event, defaultCaseId }: EventFormDialogProps) {
     const isEditing = Boolean(event);
+    const [showWizard, setShowWizard] = useState(false);
     const { data, setData, post, put, processing, errors, reset, clearErrors, transform } = useForm<EventForm>(
         initialValues(options, event, defaultCaseId),
     );
@@ -65,6 +67,7 @@ export function EventFormDialog({ open, onOpenChange, options, event, defaultCas
         if (open) {
             setData(initialValues(options, event, defaultCaseId));
             clearErrors();
+            setShowWizard(false);
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [open, event?.uuid]);
@@ -160,6 +163,29 @@ export function EventFormDialog({ open, onOpenChange, options, event, defaultCas
                         />
                         <InputError message={errors.title} />
                     </div>
+
+                    {isFatal && (
+                        <div className="grid gap-3">
+                            {!showWizard && (
+                                <button
+                                    type="button"
+                                    onClick={() => setShowWizard(true)}
+                                    className="text-muted-foreground hover:text-foreground justify-self-start text-sm underline underline-offset-4"
+                                >
+                                    Não sei a data — calcular em dias úteis
+                                </button>
+                            )}
+
+                            {showWizard && (
+                                <DeadlineWizard
+                                    onApply={(date) => {
+                                        setData('date', date);
+                                        setShowWizard(false);
+                                    }}
+                                />
+                            )}
+                        </div>
+                    )}
 
                     <div className="grid gap-4 sm:grid-cols-3">
                         <div className="grid gap-2">

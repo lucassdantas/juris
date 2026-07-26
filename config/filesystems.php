@@ -45,6 +45,19 @@ return [
             'throw' => false,
         ],
 
+        /*
+         * Client documents. Deliberately its own disk, rooted OUTSIDE the
+         * webroot and with no `url` and no `serve`: there is no way to reach a
+         * file except through the authenticated download route, which checks
+         * the Policy. Isolating it also means moving to S3 later is a config
+         * change — every version row already records the disk it was written to.
+         */
+        'documents' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/documents'),
+            'throw' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),
