@@ -3,16 +3,20 @@
 namespace Database\Seeders;
 
 use App\Actions\Deadlines\SendDailyDeadlineDigests;
+use App\Actions\Documents\CreateDocument;
+use App\Actions\Documents\StoreDocumentVersion;
 use App\Enums\CalendarEventType;
 use App\Enums\CaseArea;
 use App\Enums\CasePartyRole;
 use App\Enums\CasePhase;
+use App\Enums\HolidayScope;
 use App\Enums\PersonType;
 use App\Enums\UserRole;
 use App\Enums\WorkspacePlan;
 use App\Models\CalendarEvent;
 use App\Models\CaseMovement;
 use App\Models\CaseParty;
+use App\Models\Holiday;
 use App\Models\LegalCase;
 use App\Models\Person;
 use App\Models\TeamMember;
@@ -23,7 +27,11 @@ use Database\Factories\LegalCaseFactory;
 use Database\Factories\PersonFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
+use RuntimeException;
 
 /**
  * Development scenario mirroring the redesign mockups (Costa & Lemos, the
@@ -35,6 +43,15 @@ class DemoSeeder extends Seeder
 {
     public function run(): void
     {
+        // Defence in depth: DatabaseSeeder already refuses to call this class in
+        // production, but resetDocumentsDisk() deletes real files, so this class
+        // guards itself too against `db:seed --class=DemoSeeder` run directly.
+        if (app()->isProduction()) {
+            throw new RuntimeException('DemoSeeder nunca roda em produção.');
+        }
+
+        $this->resetDocumentsDisk();
+
         $workspace = Workspace::query()->create([
             'name' => 'Costa & Lemos Advogados',
             'plan' => WorkspacePlan::Office,
@@ -42,12 +59,27 @@ class DemoSeeder extends Seeder
         ]);
 
         $team = $this->createTeam($workspace);
+        $marina = User::query()->where('workspace_id', $workspace->id)->where('name', 'Marina Costa')->sole();
         $people = $this->createPeople($workspace);
         $cases = $this->createCases($workspace, $team, $people);
         $this->createEvents($workspace, $team, $cases);
+        $this->createHolidays($workspace, $marina);
+        $this->createDocuments($cases, $marina);
 
         // Seed the sino + digest so the bell already has content on first login.
         app(SendDailyDeadlineDigests::class)->execute();
+    }
+
+    /**
+     * Each `migrate:fresh --seed` mints a fresh workspace UUID, so the previous
+     * run's document folders would otherwise pile up as orphans forever. The
+     * database was just recreated, so nothing points at what gets deleted here.
+     */
+    private function resetDocumentsDisk(): void
+    {
+        foreach (Storage::disk('documents')->directories() as $directory) {
+            Storage::disk('documents')->deleteDirectory($directory);
+        }
     }
 
     /**
@@ -281,6 +313,117 @@ class DemoSeeder extends Seeder
             'description' => $description,
         ]), $workspace);
         $movement->save();
+    }
+
+    /**
+     * Two office holidays, so Configurações → Feriados shows real effect on the
+     * business-day count instead of "só os nacionais e o recesso". Dates chosen
+     * away from any national holiday and from the forensic recess (20/12–20/01),
+     * so they don't collide with the manual acceptance script in como-validar.md.
+     */
+    private function createHolidays(Workspace $workspace, User $createdBy): void
+    {
+        $holidays = [
+            ['2020-03-01', 'Aniversário da cidade do Rio de Janeiro', HolidayScope::Municipal, true],
+            ['2026-09-18', 'Suspensão de expediente — mutirão de conciliação do TJRJ', HolidayScope::Court, false],
+        ];
+
+        foreach ($holidays as [$date, $name, $scope, $recursAnnually]) {
+            $holiday = $this->withWorkspace(new Holiday([
+                'date' => $date,
+                'name' => $name,
+                'scope' => $scope,
+                'recurs_annually' => $recursAnnually,
+                'created_by' => $createdBy->id,
+            ]), $workspace);
+            $holiday->save();
+        }
+    }
+
+    /**
+     * Real bytes on disk, not orphan rows: goes through the same
+     * CreateDocument/StoreDocumentVersion Actions the upload form uses, so the
+     * scenario exercises the real path (private disk, random on-disk name,
+     * checksum) instead of faking database rows. Needs an authenticated user
+     * because BelongsToWorkspace's and Auditable's hooks read Auth::user().
+     *
+     * @param  array<string, LegalCase>  $cases
+     */
+    private function createDocuments(array $cases, User $actingUser): void
+    {
+        Auth::login($actingUser);
+
+        try {
+            $createDocument = app(CreateDocument::class);
+            $storeVersion = app(StoreDocumentVersion::class);
+
+            $contract = $createDocument->execute([
+                'legal_case_id' => $cases['Delta']->id,
+                'title' => 'Contrato de honorários advocatícios',
+                'description' => 'Contrato inicial firmado com a Construtora Delta S.A.',
+                'is_template' => false,
+            ], $this->fakeUpload('contrato-honorarios-delta.pdf', 'Contrato de honorários — Construtora Delta S.A.'), $actingUser);
+
+            // Second version of the same document, so the version history has
+            // something real to show — the v1 stays downloadable underneath.
+            $storeVersion->execute(
+                $contract,
+                $this->fakeUpload('contrato-honorarios-delta-v2.pdf', 'Contrato de honorários — Construtora Delta S.A. (aditivo de valor)'),
+                $actingUser,
+            );
+
+            $createDocument->execute([
+                'legal_case_id' => $cases['Delta']->id,
+                'title' => 'Procuração ad judicia',
+                'description' => null,
+                'is_template' => false,
+            ], $this->fakeUpload('procuracao-delta.pdf', 'Procuração ad judicia — Construtora Delta S.A.'), $actingUser);
+
+            $createDocument->execute([
+                'legal_case_id' => $cases['Ribeiro']->id,
+                'title' => 'Petição inicial',
+                'description' => null,
+                'is_template' => false,
+            ], $this->fakeUpload('peticao-inicial-ribeiro.pdf', 'Petição inicial — M. Ribeiro Alimentos ME'), $actingUser);
+
+            $createDocument->execute([
+                'legal_case_id' => null,
+                'title' => 'Modelo — Procuração ad judicia',
+                'description' => 'Modelo padrão do escritório para novos clientes.',
+                'is_template' => true,
+            ], $this->fakeUpload('modelo-procuracao.pdf', 'Modelo de procuração ad judicia'), $actingUser);
+
+            $createDocument->execute([
+                'legal_case_id' => null,
+                'title' => 'Modelo — Contrato de honorários',
+                'description' => 'Modelo padrão de contrato de honorários contratuais.',
+                'is_template' => true,
+            ], $this->fakeUpload('modelo-contrato-honorarios.pdf', 'Modelo de contrato de honorários'), $actingUser);
+        } finally {
+            Auth::logout();
+        }
+    }
+
+    /**
+     * A syntactically minimal but real PDF (finfo detects it as application/pdf
+     * from its actual bytes, same as a real upload would) — not a text file
+     * renamed, and not junk bytes with a fake MIME override.
+     */
+    private function fakeUpload(string $filename, string $title): UploadedFile
+    {
+        return UploadedFile::fake()->createWithContent($filename, $this->fakePdfContent($title));
+    }
+
+    private function fakePdfContent(string $title): string
+    {
+        $stream = "{$title}\nGerado pelo cenario de demonstracao do Juris.";
+
+        return "%PDF-1.4\n%".bin2hex(random_bytes(4))."\n"
+            .'1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj'."\n"
+            .'2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj'."\n"
+            .'3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Contents 4 0 R>>endobj'."\n"
+            .'4 0 obj<</Length '.strlen($stream).">>\nstream\n{$stream}\nendstream\nendobj\n"
+            .'trailer<</Root 1 0 R>>'."\n%%EOF";
     }
 
     /**
