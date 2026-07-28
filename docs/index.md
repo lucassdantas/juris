@@ -73,6 +73,7 @@ Documentação de cada parte do sistema já construída — o que existe, como f
 - [decisoes/003-motor-de-dias-uteis.md](decisoes/003-motor-de-dias-uteis.md) — feriados calculados vs. tabela vs. API, a direção assimétrica do erro, domínio puro, `date` como string. *(Fase 3, fechamento)*
 - [decisoes/004-digest-em-duas-secoes.md](decisoes/004-digest-em-duas-secoes.md) — "Seus prazos" e "Do escritório" no mesmo e-mail; por que **não** filtrar por responsável. *(Fase 3, fechamento)*
 - [decisoes/005-armazenamento-de-documentos.md](decisoes/005-armazenamento-de-documentos.md) — disco fora do webroot, nome aleatório, três camadas de validação de arquivo, versões em vez de sobrescrita. *(Fase 4)*
+- [decisoes/006-backup-de-arquivos.md](decisoes/006-backup-de-arquivos.md) — restic sobre R2, banco e arquivos no mesmo repositório, retenção em camadas. *(Fechamento pós-Fase 4)*
 
 ---
 

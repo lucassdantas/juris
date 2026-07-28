@@ -19,7 +19,7 @@ Uma VPS de entrada custa o mesmo ou menos que hospedagem compartilhada "boa".
 - Tudo na mesma máquina: nginx + PHP-FPM 8.3 + PostgreSQL 16 + worker de fila (systemd) + cron do scheduler. Para dezenas de escritórios, sobra recurso.
 - **Cloudflare (free):** DNS, proxy, TLS, WAF básico, cache de assets — de graça e esconde o IP da VPS.
 - **E-mail transacional:** Resend ou Brevo (free tier ~3k e-mails/mês). Nunca enviar SMTP da própria VPS.
-- **Backups (inegociável):** dump diário do Postgres + tar do storage de documentos, criptografado (age/gpg), enviado a object storage — Cloudflare R2 (10 GB free) ou Backblaze B2 (centavos/GB). Retenção 30 dias. **Testar restore uma vez por mês.** Snapshot semanal da VPS no provedor como segunda camada.
+- **Backups (inegociável):** `deploy/backup.sh` roda diário via cron, com `restic` (incremental, deduplicado, criptografado ponta a ponta) sobre **Cloudflare R2** (10 GB free, sem custo de saída) — banco (`pg_dump`) e `storage/app/private/documents` no mesmo repositório, na mesma execução, para que um restore nunca traga o banco de um dia e os arquivos de outro. Retenção em camadas (30 diários / 8 semanais / 6 mensais) com poda automática e verificação de amostra a cada execução (`restic check --read-data-subset=5%`). Motivo da escolha, e o que foi descartado (tar completo diário, `rclone sync`), em [ADR 006](../decisoes/006-backup-de-arquivos.md). **Testar o restore uma vez por mês** — vira passo do roteiro de aceite, não só recomendação aqui. Snapshot semanal da VPS no provedor como segunda camada.
 - **Sentry free** para erros; logs locais rotacionados.
 - Custo total: **VPS + domínio (~R$ 40/ano) ≈ R$ 40–70/mês.**
 

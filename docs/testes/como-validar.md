@@ -43,6 +43,16 @@ Em todo recurso novo, o mesmo roteiro vale:
 2. **Validação de entrada.** Tente salvar um formulário com dados inválidos (CPF `111.111.111-11`, campos vazios, valor negativo). O sistema tem que recusar com mensagem clara em português, e **nada** pode ser gravado.
 3. **Auditoria.** Depois de editar algo, rode `php artisan tinker` e execute `App\Models\AuditLog::latest()->first()->toArray()`. Você deve ver quem alterou, o quê, e os valores antes/depois — sem nenhuma senha.
 
+## Nível 4 — Simulado de restore (mensal, só em produção)
+
+O ponto do backup não é ele rodar — é ele **voltar**. Faça isso uma vez por mês, sempre num ambiente separado (nunca restaure por cima da produção):
+
+1. `restic snapshots` no repositório de produção: confirme que existe um snapshot de banco (`tag:db`) e um de documentos (`tag:documents`) recentes — no máximo de ontem.
+2. `restic restore latest --target /tmp/restore-teste` numa VPS de teste ou máquina separada.
+3. Restaure o dump do Postgres restaurado (`postgres-*.sql`) num banco vazio e confirme que abre e que `SELECT count(*) FROM documents;` bate com o esperado.
+4. Abra um dos arquivos restaurados em `storage/app/private/documents` e confirme que o conteúdo é o documento de verdade, não um arquivo vazio ou truncado.
+5. Apague o ambiente de teste. Se qualquer passo falhar, **é uma pendência crítica** — um backup que não restaura não é um backup, ver [ADR 006](../decisoes/006-backup-de-arquivos.md).
+
 ---
 
 # Roteiros de aceite por fase
