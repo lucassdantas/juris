@@ -51,6 +51,9 @@ jobs:
       - name: TypeScript check
         run: npm run types
 
+      - name: Frontend unit tests (Vitest)
+        run: npm run test:js
+
       - name: Build assets
         run: npm run build
 

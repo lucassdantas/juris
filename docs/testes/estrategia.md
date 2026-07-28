@@ -35,7 +35,8 @@ Além disso, por área:
 ## 4. Frontend
 
 - `npm run types` (tsc --noEmit) no CI — o grosso do erro de front em Inertia é contrato de props, e TS pega.
-- Componentes com lógica real (cálculo de semáforo visual, máscara de CNJ/CPF) → Vitest. Componentes puramente visuais não têm teste próprio (custo > benefício agora).
+- Componentes com lógica real → **Vitest** + Testing Library (`npm run test:js`, `vitest.config.ts`, setup em `resources/js/testing/setup.ts`). Hoje cobrem: `formatCpf`/`formatCnpj`/`formatCnj`/`formatCentsAsCurrency` (`resources/js/lib/formatters.test.ts`), o semáforo `DeadlineBadge` e o `EventCard` (`resources/js/components/ui/deadline-badge.test.tsx`, `.../calendar/event-card.test.tsx`) e o `DeadlineWizard` (`.../calendar/deadline-wizard.test.tsx`, com `postJson` e `route` mockados). Componentes puramente visuais não têm teste próprio (custo > benefício agora).
+- Componente novo com lógica de verdade (cálculo, máscara, formatação, condicional de exibição) nasce com o teste Vitest junto — não depois.
 
 ## 5. Factories e cenário
 
