@@ -10,6 +10,8 @@ use App\Http\Controllers\Documents\DocumentController;
 use App\Http\Controllers\Documents\DocumentDownloadController;
 use App\Http\Controllers\Documents\DocumentVersionController;
 use App\Http\Controllers\Documents\UseTemplateController;
+use App\Http\Controllers\Financials\FinancialEntryController;
+use App\Http\Controllers\Financials\FinancialInstallmentController;
 use App\Http\Controllers\LegalCases\LegalCaseController;
 use App\Http\Controllers\Notifications\NotificationController;
 use App\Http\Controllers\People\CompanyLookupController;
@@ -80,6 +82,16 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Enviar de novo cria v2 e preserva a v1 — nunca sobrescreve.
     Route::post('documentos/{document}/versoes', [DocumentVersionController::class, 'store'])->name('documents.versions.store');
     Route::post('documentos/{document}/usar-modelo', UseTemplateController::class)->name('documents.use-template');
+
+    // Financeiro — lançamentos (honorários, custas, despesas) e suas parcelas.
+    Route::post('financeiro', [FinancialEntryController::class, 'store'])->name('financials.store');
+    Route::put('financeiro/{financial_entry}', [FinancialEntryController::class, 'update'])->name('financials.update');
+    Route::delete('financeiro/{financial_entry}', [FinancialEntryController::class, 'destroy'])->name('financials.destroy');
+
+    Route::post('financeiro/parcelas/{financial_installment}/baixa', [FinancialInstallmentController::class, 'registerPayment'])
+        ->name('financials.installments.pay');
+    Route::post('financeiro/parcelas/{financial_installment}/estornar', [FinancialInstallmentController::class, 'undoPayment'])
+        ->name('financials.installments.undo');
 });
 
 require __DIR__.'/settings.php';
