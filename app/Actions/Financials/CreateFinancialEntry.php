@@ -38,8 +38,13 @@ class CreateFinancialEntry
             $firstDueDate = CarbonImmutable::parse($data['first_due_date']);
 
             foreach ($installments as $index => $amount) {
+                // workspace_id is intentionally absent from FinancialInstallment's
+                // $fillable (same as every other tenant-scoped model) — the
+                // BelongsToWorkspace trait fills it from the authenticated user.
+                // Passing it explicitly here would throw, since Eloquent is
+                // configured to reject silently-discarded mass-assigned
+                // attributes (AppServiceProvider::boot()).
                 $entry->installments()->create([
-                    'workspace_id' => $entry->workspace_id,
                     'number' => $index + 1,
                     'due_date' => $firstDueDate->addMonthsNoOverflow($index)->toDateString(),
                     'amount_cents' => $amount->cents(),

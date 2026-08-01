@@ -42,8 +42,8 @@ class DuplicateTemplate
 
             Storage::disk($source->disk)->copy($source->path, $path);
 
+            // workspace_id intentionally absent — see StoreDocumentVersion.
             DocumentVersion::query()->create([
-                'workspace_id' => $document->workspace_id,
                 'document_id' => $document->id,
                 'version' => 1,
                 'disk' => $source->disk,

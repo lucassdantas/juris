@@ -30,8 +30,12 @@ class StoreDocumentVersion
 
         $path = $file->storeAs($directory, $filename, ['disk' => self::DISK]);
 
+        // workspace_id is intentionally absent from $fillable (same as every
+        // other tenant-scoped model) — the BelongsToWorkspace trait fills it
+        // from the authenticated user. Passing it explicitly here would throw,
+        // since Eloquent rejects silently-discarded mass-assigned attributes
+        // (AppServiceProvider::boot()).
         return DocumentVersion::query()->create([
-            'workspace_id' => $document->workspace_id,
             'document_id' => $document->id,
             'version' => $this->nextVersionFor($document),
             'disk' => self::DISK,

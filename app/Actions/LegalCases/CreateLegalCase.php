@@ -23,8 +23,8 @@ class CreateLegalCase
             // The client is always a party of its own case, so the two
             // vocabularies (Pessoas' "cliente" and the processo's parties)
             // stay in sync from the moment the case is created.
+            // workspace_id intentionally absent — see StoreDocumentVersion.
             CaseParty::query()->create([
-                'workspace_id' => $legalCase->workspace_id,
                 'legal_case_id' => $legalCase->id,
                 'person_id' => $legalCase->client_id,
                 'role' => CasePartyRole::Client,
