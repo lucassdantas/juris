@@ -3,6 +3,7 @@ import { useState } from 'react';
 
 import { CaseDocumentsPanel } from '@/components/cases/case-documents-panel';
 import { CaseEventsPanel } from '@/components/cases/case-events-panel';
+import { CaseFinancialsPanel } from '@/components/cases/case-financials-panel';
 import { CaseFormDialog } from '@/components/cases/case-form-dialog';
 import { CaseMovementsPanel } from '@/components/cases/case-movements-panel';
 import { CasePartiesPanel } from '@/components/cases/case-parties-panel';
@@ -15,17 +16,23 @@ import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import { EventFormOptions } from '@/types/calendar';
 import { Document, DocumentUploadRules } from '@/types/document';
+import { FinancialEntry, FinancialFormOptions } from '@/types/financial';
 import { LegalCase, LegalCaseFormOptions } from '@/types/legal-case';
 
 interface CaseShowProps {
     legalCase: LegalCase;
     options: LegalCaseFormOptions;
     eventOptions: EventFormOptions;
-    documents: { data: Document[] };
+    // A plain (non-paginated) Eloquent collection through a Resource has no
+    // "data" wrapper over Inertia — only a paginator's does.
+    documents: Document[];
     upload: DocumentUploadRules;
+    financialEntries: FinancialEntry[];
+    financialOptions: FinancialFormOptions;
+    can_manage_financials: boolean;
 }
 
-type Tab = 'overview' | 'parties' | 'movements' | 'agenda' | 'documents';
+type Tab = 'overview' | 'parties' | 'movements' | 'agenda' | 'documents' | 'financials';
 
 const tabs: { value: Tab; label: string }[] = [
     { value: 'overview', label: 'Visão geral' },
@@ -33,9 +40,19 @@ const tabs: { value: Tab; label: string }[] = [
     { value: 'movements', label: 'Andamentos' },
     { value: 'agenda', label: 'Agenda & prazos' },
     { value: 'documents', label: 'Documentos' },
+    { value: 'financials', label: 'Financeiro' },
 ];
 
-export default function CaseShow({ legalCase, options, eventOptions, documents, upload }: CaseShowProps) {
+export default function CaseShow({
+    legalCase,
+    options,
+    eventOptions,
+    documents,
+    upload,
+    financialEntries,
+    financialOptions,
+    can_manage_financials,
+}: CaseShowProps) {
     const [tab, setTab] = useState<Tab>('overview');
     const [editing, setEditing] = useState(false);
 
@@ -147,8 +164,18 @@ export default function CaseShow({ legalCase, options, eventOptions, documents, 
                     <CaseDocumentsPanel
                         caseUuid={legalCase.uuid}
                         cases={eventOptions.cases}
-                        documents={documents.data}
+                        documents={documents}
                         upload={upload}
+                    />
+                )}
+
+                {tab === 'financials' && (
+                    <CaseFinancialsPanel
+                        caseUuid={legalCase.uuid}
+                        cases={eventOptions.cases}
+                        entries={financialEntries}
+                        options={financialOptions}
+                        canManage={can_manage_financials}
                     />
                 )}
             </div>

@@ -9,15 +9,19 @@ use App\Enums\CaseArea;
 use App\Enums\CasePartyRole;
 use App\Enums\CasePhase;
 use App\Enums\CaseStatus;
+use App\Enums\FinancialEntryType;
+use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LegalCases\StoreLegalCaseRequest;
 use App\Http\Requests\LegalCases\UpdateLegalCaseRequest;
 use App\Http\Resources\DocumentResource;
+use App\Http\Resources\FinancialEntryResource;
 use App\Http\Resources\LegalCaseListResource;
 use App\Http\Resources\LegalCaseResource;
 use App\Http\Resources\PersonResource;
 use App\Http\Resources\TeamMemberResource;
 use App\Models\Document;
+use App\Models\FinancialEntry;
 use App\Models\LegalCase;
 use App\Models\Person;
 use App\Models\TeamMember;
@@ -58,7 +62,7 @@ class LegalCaseController extends Controller
         return back()->with('success', 'Processo cadastrado.');
     }
 
-    public function show(LegalCase $legal_case): Response
+    public function show(Request $request, LegalCase $legal_case): Response
     {
         $this->authorize('view', $legal_case);
 
@@ -74,6 +78,12 @@ class LegalCaseController extends Controller
             ->latest()
             ->get();
 
+        $financialEntries = FinancialEntry::query()
+            ->with('installments')
+            ->where('legal_case_id', $legal_case->id)
+            ->latest()
+            ->get();
+
         return Inertia::render('cases/show', [
             'legalCase' => new LegalCaseResource($legal_case),
             'options' => $this->formOptions(),
@@ -83,6 +93,16 @@ class LegalCaseController extends Controller
                 'extensions' => AllowedUploads::extensions(),
                 'max_kilobytes' => AllowedUploads::MAX_KILOBYTES,
             ],
+            'financialEntries' => FinancialEntryResource::collection($financialEntries),
+            'financialOptions' => [
+                'types' => FinancialEntryType::options(),
+                'cases' => [],
+                'people' => Person::query()
+                    ->orderBy('name')
+                    ->get(['id', 'uuid', 'name', 'display_name'])
+                    ->map(fn (Person $person) => ['id' => $person->id, 'uuid' => $person->uuid, 'name' => $person->shortName()]),
+            ],
+            'can_manage_financials' => in_array($request->user()->role, [UserRole::Admin, UserRole::Lawyer], true),
         ]);
     }
 
