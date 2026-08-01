@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatCentsAsCurrency, formatCnj, formatCnpj, formatCpf } from './formatters';
+import { formatCentsAsCurrency, formatCnj, formatCnpj, formatCpf, parseCurrencyToCents } from './formatters';
 
 describe('formatCpf', () => {
     it('formats digit by digit while typing', () => {
@@ -47,7 +47,7 @@ describe('formatCnj', () => {
 
 describe('formatCentsAsCurrency', () => {
     it('formats cents as BRL', () => {
-        expect(formatCentsAsCurrency(123456)).toBe('R$ 1.234,56');
+        expect(formatCentsAsCurrency(123456)).toBe('R$ 1.234,56');
     });
 
     it('returns an empty string for null (no amount yet)', () => {
@@ -55,6 +55,45 @@ describe('formatCentsAsCurrency', () => {
     });
 
     it('formats zero as R$ 0,00, not an empty string', () => {
-        expect(formatCentsAsCurrency(0)).toBe('R$ 0,00');
+        expect(formatCentsAsCurrency(0)).toBe('R$ 0,00');
+    });
+});
+
+describe('parseCurrencyToCents', () => {
+    it.each([
+        ['1.234,56', 123456],
+        ['1234,56', 123456],
+        ['R$ 1.234,56', 123456],
+        ['R$1.234,56', 123456],
+        ['  1.234,56  ', 123456],
+        ['1.234.567,89', 123456789],
+        ['0,01', 1],
+        ['0,00', 0],
+        ['1234', 123400],
+        ['1234.56', 123456],
+        ['1234,5', 123450],
+    ])('parses %s as %i cents', (input, expected) => {
+        expect(parseCurrencyToCents(input)).toBe(expected);
+    });
+
+    it.each(['', '   ', 'R$'])('rejects an empty amount (%s)', (input) => {
+        expect(() => parseCurrencyToCents(input)).toThrow();
+    });
+
+    it('rejects a negative amount', () => {
+        expect(() => parseCurrencyToCents('-100,00')).toThrow();
+    });
+
+    it('rejects an amount with more than two decimal digits', () => {
+        expect(() => parseCurrencyToCents('12,345')).toThrow();
+    });
+
+    it('rejects non-numeric input', () => {
+        expect(() => parseCurrencyToCents('não é dinheiro')).toThrow();
+    });
+
+    it('round-trips through formatCentsAsCurrency for whole reais and centavos', () => {
+        expect(parseCurrencyToCents(formatCentsAsCurrency(123456))).toBe(123456);
+        expect(parseCurrencyToCents(formatCentsAsCurrency(100000000))).toBe(100000000);
     });
 });

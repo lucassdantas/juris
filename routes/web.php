@@ -84,6 +84,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('documentos/{document}/usar-modelo', UseTemplateController::class)->name('documents.use-template');
 
     // Financeiro — lançamentos (honorários, custas, despesas) e suas parcelas.
+    Route::get('financeiro', [FinancialEntryController::class, 'index'])->name('financials.index');
     Route::post('financeiro', [FinancialEntryController::class, 'store'])->name('financials.store');
     Route::put('financeiro/{financial_entry}', [FinancialEntryController::class, 'update'])->name('financials.update');
     Route::delete('financeiro/{financial_entry}', [FinancialEntryController::class, 'destroy'])->name('financials.destroy');
