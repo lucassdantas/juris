@@ -53,7 +53,7 @@ Quatro canais distintos, todos JSON estruturado (Monolog), com `request_id` (mid
 - Em repouso: disco da VPS criptografado (opção do provedor) + campos ultra-sensíveis se surgirem via `encrypted` cast do Laravel.
 - Backups criptografados antes de subir para object storage (ver docs/infra/hospedagem-e-custos.md).
 - Minimização: só coletar o que o produto usa. `document` (CPF/CNPJ) é o único dado sensível estrutural no MVP.
-- Direitos do titular: exclusão de workspace = soft delete + rotina de purge definitivo após 30 dias (job agendado); exportação de dados do workspace (JSON/CSV) — entra na fase 8.
+- Direitos do titular: exclusão de workspace = soft delete + rotina de purge definitivo após 30 dias (job agendado); **portabilidade (art. 18, V) implementada** — Configurações → Meus dados exporta pessoas, processos, andamentos, agenda, financeiro e os documentos de verdade em CSV + JSON + ZIP, sob fila, restrito a admin, com 72h de validade (ver [decisoes/008-exportacao-de-dados-do-usuario.md](../decisoes/008-exportacao-de-dados-do-usuario.md)).
 - Termos de uso + política de privacidade antes de abrir para os pilotos (mesmo gratuito).
 
 ## 5. Cabeçalhos e hardening HTTP

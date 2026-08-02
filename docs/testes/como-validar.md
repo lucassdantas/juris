@@ -16,7 +16,7 @@ php artisan test         # testes: deve terminar com "Tests: N passed" e nada em
 
 No Windows, prefixe o PATH conforme [ambiente/desenvolvimento.md](../ambiente/desenvolvimento.md).
 
-**Contagem atual esperada: 429 testes PHP passando** (Fases 0 a 5) **+ 50 testes de front (Vitest)**.
+**Contagem atual esperada: 444 testes PHP passando** (Fases 0 a 5 + exportação de dados do usuário) **+ 50 testes de front (Vitest)**.
 
 O número de testes só cresce entre fases. Se ele diminuir, algo foi apagado — pergunte.
 
@@ -170,3 +170,17 @@ O advogado deixa de calcular a data na mão. Use as datas abaixo: elas foram con
 11. **Papel:** entre como **assistente**. Ele lança uma despesa normalmente, mas os botões **Dar baixa**, **Desfazer baixa**, **Remover lançamento** e **Exportar CSV** não aparecem; tentando pela URL direta, recebe **403**.
 12. **Isolamento (Nível 3, passo 1):** copie o link de um lançamento (o `uuid` aparece nas ações de baixa), entre na segunda conta e tente. Confirme também que o dashboard, a lista e o CSV da segunda conta nunca somam um centavo do primeiro escritório.
 13. **Auditoria:** pelo Nível 3, passo 3, confira `financial_entry.created` e `financial_installment.updated` (a baixa).
+
+## Exportação de dados (LGPD, portabilidade)
+
+Distinto do backup de infraestrutura (ADR 006) — aqui é você baixando os próprios dados, não o operador restaurando um desastre.
+
+1. Entre como **Marina** (admin). Abra **menu do usuário → Configurações → Meus dados**.
+2. Clique **Solicitar exportação**. O botão fica desabilitado ("na fila"); em poucos segundos (com `composer dev` rodando, o worker já processa) a lista abaixo mostra **Pronta**, com o tamanho do arquivo e "disponível por mais 72h".
+3. Confira o **sino**: há uma notificação "Sua exportação de dados está pronta". Confira `storage/logs/laravel.log`: o e-mail com o mesmo aviso está lá (sem SMTP no dev, cai no log).
+4. Clique **Baixar** e abra o ZIP: `LEIA-ME.txt` explica a estrutura; `dados/` tem CSV e JSON de pessoas, processos, andamentos, agenda, financeiro e documentos; `documentos/` tem os **arquivos de verdade**, organizados por processo, incluindo todas as versões de um documento com mais de uma.
+5. Tente **pedir de novo** imediatamente: recusa (uma exportação por hora).
+6. **Papel:** entre como **advogado** ou **assistente**. O item "Meus dados" nem aparece em Configurações; a rota direta devolve **403**.
+7. **Isolamento (Nível 3, passo 1):** copie o link de download de uma exportação, entre na segunda conta (mesmo sendo admin lá) e cole — **404**. Abra o ZIP da segunda conta e confirme que não há nenhuma linha nem nenhum arquivo do primeiro escritório.
+8. **Expiração (dev):** em `php artisan tinker`, envelheça uma exportação (`App\Models\WorkspaceExport::first()->update(['expires_at' => now()->subHour()])`) e rode `php artisan exports:prune`. O arquivo some do disco (`storage/app/private/exports`), a linha some da tela, e o link de download passa a devolver 404.
+9. **Auditoria:** pelo Nível 3, passo 3, confira `workspace_export.created`.
