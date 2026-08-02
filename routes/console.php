@@ -12,3 +12,7 @@ Artisan::command('inspire', function () {
 Schedule::command('deadlines:send-digest')
     ->dailyAt('07:00')
     ->timezone('America/Sao_Paulo');
+
+// Limpa exportações de dados do workspace expiradas (72h de validade).
+Schedule::command('exports:prune')
+    ->hourly();

@@ -58,6 +58,20 @@ return [
             'throw' => false,
         ],
 
+        /*
+         * The workspace-export ZIPs a admin baixa em Configurações → Meus
+         * dados. Same reasoning as `documents`: own disk, outside the webroot,
+         * no `url`, reachable only through the authenticated download route —
+         * this one is arguably the single most sensitive file the app ever
+         * produces (the whole firm in one archive), so it gets the exact same
+         * treatment (ADR 005), plus a short expiry enforced by exports:prune.
+         */
+        'exports' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/exports'),
+            'throw' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

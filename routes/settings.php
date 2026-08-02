@@ -3,6 +3,7 @@
 use App\Http\Controllers\Settings\HolidayController;
 use App\Http\Controllers\Settings\PasswordController;
 use App\Http\Controllers\Settings\ProfileController;
+use App\Http\Controllers\Settings\WorkspaceExportController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -25,4 +26,13 @@ Route::middleware('auth')->group(function () {
     Route::get('settings/appearance', function () {
         return Inertia::render('settings/appearance');
     })->name('appearance');
+
+    // Exportação de dados do workspace (LGPD, portabilidade) — distinto do
+    // backup de infraestrutura do ADR 006: aqui é o escritório baixando os
+    // próprios dados, não o operador restaurando um desastre.
+    Route::get('settings/exportacoes', [WorkspaceExportController::class, 'index'])->name('exports.index');
+    Route::post('settings/exportacoes', [WorkspaceExportController::class, 'store'])
+        ->middleware('throttle:1,60')
+        ->name('exports.store');
+    Route::get('settings/exportacoes/{workspace_export}/download', [WorkspaceExportController::class, 'download'])->name('exports.download');
 });
