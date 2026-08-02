@@ -85,6 +85,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Financeiro — lançamentos (honorários, custas, despesas) e suas parcelas.
     Route::get('financeiro', [FinancialEntryController::class, 'index'])->name('financials.index');
+    Route::get('financeiro/exportar', [FinancialEntryController::class, 'export'])->name('financials.export');
     Route::post('financeiro', [FinancialEntryController::class, 'store'])->name('financials.store');
     Route::put('financeiro/{financial_entry}', [FinancialEntryController::class, 'update'])->name('financials.update');
     Route::delete('financeiro/{financial_entry}', [FinancialEntryController::class, 'destroy'])->name('financials.destroy');

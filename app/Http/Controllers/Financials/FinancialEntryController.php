@@ -14,14 +14,16 @@ use App\Http\Resources\FinancialEntryResource;
 use App\Models\FinancialEntry;
 use App\Models\LegalCase;
 use App\Models\Person;
+use App\Queries\FinancialEntryFilter;
 use App\Queries\MonthlyFinancialSummary;
 use App\Support\Deadlines\LegalTime;
+use App\Support\Financials\CsvExport;
 use Carbon\CarbonImmutable;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class FinancialEntryController extends Controller
 {
@@ -30,24 +32,12 @@ class FinancialEntryController extends Controller
         $this->authorize('viewAny', FinancialEntry::class);
 
         [$year, $month] = $this->resolveMonth($request);
+        $filters = $this->filtersFromRequest($request, $year, $month);
 
-        $type = $request->string('tipo')->value();
-        $situation = $request->string('situacao')->value();
-        $caseUuid = $request->string('processo')->value();
-        $personUuid = $request->string('cliente')->value();
-
-        $entries = FinancialEntry::query()
-            ->with(['installments', 'legalCase', 'person', 'createdBy'])
-            ->whereHas('installments', fn (Builder $q) => $q->whereYear('due_date', $year)->whereMonth('due_date', $month))
-            ->when($type !== '', fn (Builder $q) => $q->where('type', $type))
-            ->when($caseUuid !== '', fn (Builder $q) => $q->whereHas('legalCase', fn (Builder $q2) => $q2->where('uuid', $caseUuid)))
-            ->when($personUuid !== '', fn (Builder $q) => $q->whereHas('person', fn (Builder $q2) => $q2->where('uuid', $personUuid)))
-            ->when($situation !== '', fn (Builder $q) => match ($situation) {
-                'paid' => $q->whereHas('installments', fn (Builder $q2) => $q2->whereNotNull('paid_at')),
-                'open' => $q->whereHas('installments', fn (Builder $q2) => $q2->whereNull('paid_at')->where('due_date', '>=', now(LegalTime::TIMEZONE)->toDateString())),
-                'overdue' => $q->whereHas('installments', fn (Builder $q2) => $q2->whereNull('paid_at')->where('due_date', '<', now(LegalTime::TIMEZONE)->toDateString())),
-                default => $q,
-            })
+        $entries = FinancialEntryFilter::apply(
+            FinancialEntry::query()->with(['installments', 'legalCase', 'person', 'createdBy']),
+            $filters,
+        )
             ->latest()
             ->paginate(20)
             ->withQueryString();
@@ -57,7 +47,12 @@ class FinancialEntryController extends Controller
             'entries' => FinancialEntryResource::collection($entries),
             'year' => $year,
             'month' => $month,
-            'filters' => ['tipo' => $type, 'situacao' => $situation, 'processo' => $caseUuid, 'cliente' => $personUuid],
+            'filters' => [
+                'tipo' => $filters['type'],
+                'situacao' => $filters['situation'],
+                'processo' => $filters['case_uuid'],
+                'cliente' => $filters['person_uuid'],
+            ],
             'options' => $this->formOptions(),
             'can_manage' => in_array($request->user()->role, [UserRole::Admin, UserRole::Lawyer], true),
         ]);
@@ -87,6 +82,50 @@ class FinancialEntryController extends Controller
     }
 
     /**
+     * The same filters as the screen, streamed straight to the response —
+     * never written to disk, so there is no second file-download path to
+     * protect the way documents' rota autenticada already has to be.
+     */
+    public function export(Request $request): StreamedResponse
+    {
+        $this->authorize('export', FinancialEntry::class);
+
+        [$year, $month] = $this->resolveMonth($request);
+        $filters = $this->filtersFromRequest($request, $year, $month);
+
+        $entries = FinancialEntryFilter::apply(
+            FinancialEntry::query()->with(['installments', 'legalCase', 'person']),
+            $filters,
+        )->latest()->get();
+
+        $filename = sprintf('financeiro-%04d-%02d.csv', $year, $month);
+
+        return response()->streamDownload(function () use ($entries) {
+            echo CsvExport::bom();
+            echo CsvExport::line(['Processo', 'Cliente', 'Tipo', 'Parcela', 'Vencimento', 'Valor', 'Pago em', 'Situação']);
+
+            foreach ($entries as $entry) {
+                $process = $entry->legalCase?->cnjFormatted() ?? $entry->legalCase?->title ?? '';
+                $client = $entry->person?->shortName() ?? '';
+                $total = $entry->installments->count();
+
+                foreach ($entry->installments as $installment) {
+                    echo CsvExport::line([
+                        $process,
+                        $client,
+                        $entry->type->label(),
+                        "{$installment->number}/{$total}",
+                        $installment->due_date->format('d/m/Y'),
+                        number_format($installment->amount_cents / 100, 2, ',', '.'),
+                        $installment->paid_at?->format('d/m/Y') ?? '',
+                        $installment->status()->label(),
+                    ]);
+                }
+            }
+        }, $filename, ['Content-Type' => 'text/csv; charset=UTF-8']);
+    }
+
+    /**
      * @return array{0: int, 1: int}
      */
     private function resolveMonth(Request $request): array
@@ -100,6 +139,21 @@ class FinancialEntryController extends Controller
         }
 
         return [$year, $month];
+    }
+
+    /**
+     * @return array{type: string, situation: string, case_uuid: string, person_uuid: string, year: int, month: int}
+     */
+    private function filtersFromRequest(Request $request, int $year, int $month): array
+    {
+        return [
+            'type' => $request->string('tipo')->value(),
+            'situation' => $request->string('situacao')->value(),
+            'case_uuid' => $request->string('processo')->value(),
+            'person_uuid' => $request->string('cliente')->value(),
+            'year' => $year,
+            'month' => $month,
+        ];
     }
 
     /**

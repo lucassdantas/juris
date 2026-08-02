@@ -1,5 +1,5 @@
 import { Head, router } from '@inertiajs/react';
-import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Download, Plus } from 'lucide-react';
 import { useState } from 'react';
 
 import { deleteEntry, EntryCard } from '@/components/financials/entry-card';
@@ -97,10 +97,20 @@ export default function FinancialsIndex({ summary, entries, year, month, filters
                     </div>
 
                     {can_manage && (
-                        <Button onClick={() => setCreating(true)}>
-                            <Plus className="size-4" />
-                            Novo lançamento
-                        </Button>
+                        <div className="flex gap-2">
+                            <Button variant="secondary" asChild>
+                                {/* A plain anchor, not an Inertia visit: the
+                                    response is a file, not a page. */}
+                                <a href={route('financials.export', { ano: year, mes: month, ...filters })}>
+                                    <Download className="size-4" />
+                                    Exportar CSV
+                                </a>
+                            </Button>
+                            <Button onClick={() => setCreating(true)}>
+                                <Plus className="size-4" />
+                                Novo lançamento
+                            </Button>
+                        </div>
                     )}
                 </header>
 
