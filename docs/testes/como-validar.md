@@ -4,18 +4,19 @@ Guia prático para você conferir, com as próprias mãos, se uma fase entregou 
 
 ## Nível 1 — Verificação automática (30 segundos)
 
-Rode os quatro comandos abaixo. **Se algum falhar, a fase não está pronta** — pode me cobrar.
+Rode os cinco comandos abaixo. **Se algum falhar, a fase não está pronta** — pode me cobrar.
 
 ```bash
 vendor/bin/pint --test   # formatação do PHP: deve dizer "PASS"
 npm run types            # TypeScript: não pode imprimir NENHUM erro
+npm run test:js          # componentes de front com lógica (Vitest): "Tests N passed"
 npm run build            # build de produção: deve terminar com "built in ..."
 php artisan test         # testes: deve terminar com "Tests: N passed" e nada em vermelho
 ```
 
 No Windows, prefixe o PATH conforme [ambiente/desenvolvimento.md](../ambiente/desenvolvimento.md).
 
-**Contagem atual esperada: 322 testes passando** (Fases 0 a 4).
+**Contagem atual esperada: 429 testes PHP passando** (Fases 0 a 5) **+ 50 testes de front (Vitest)**.
 
 O número de testes só cresce entre fases. Se ele diminuir, algo foi apagado — pergunte.
 
@@ -139,7 +140,7 @@ O advogado deixa de calcular a data na mão. Use as datas abaixo: elas foram con
 
 ## Fase 4 — Documentos
 
-1. No menu lateral aparece **Documentos**. Abra: a lista está vazia, com as abas **Recentes** e **Modelos**.
+1. No menu lateral aparece **Documentos**. Abra: a aba **Recentes** já mostra o contrato, a procuração e a petição do cenário (o contrato da Delta com **2 versões**); a aba **Modelos** mostra os dois modelos padrão do escritório.
 2. Clique **Enviar documento**, escolha um PDF, vincule a um processo e salve. Ele aparece na lista com o nome do arquivo, o tamanho e o processo.
 3. Clique o ícone de **download**. O arquivo baixa **com o nome original** que você escolheu — mesmo que na tela ele tenha outro título.
 4. **Prova do armazenamento:** abra `storage/app/private/documents` no explorador de arquivos. O arquivo está numa pasta de UUIDs, com **nome aleatório** — o nome que você enviou não aparece em lugar nenhum do disco. Essa pasta está fora do webroot: não existe URL pública para ele.
@@ -153,3 +154,19 @@ O advogado deixa de calcular a data na mão. Use as datas abaixo: elas foram con
 12. **Exclusão é arquivamento:** como advogado, remova um documento. Ele sai da lista, mas em `php artisan tinker` → `App\Models\Document::withTrashed()->count()` ele ainda está lá, e o arquivo continua no disco.
 13. **Isolamento (Nível 3, passo 1):** copie o link de download de um documento (`/documentos/uuid/download`). Faça logout, entre na segunda conta e cole. Você tem que ver **404** — nunca o arquivo. Confirme também que o documento do outro escritório não aparece na listagem nem no filtro por processo.
 14. **Auditoria:** pelo Nível 3, passo 3, confira `document.created`, `document_version.created` e `document.deleted`.
+
+## Fase 5 — Financeiro
+
+1. No menu lateral aparece **Financeiro**, entre Agenda e Pessoas. Abra: o dashboard do mês mostra quatro cartões — **Recebido**, **A receber**, **Em atraso** e **Despesas do mês** — todos com valor do cenário, nenhum zerado.
+2. A lista abaixo mostra os lançamentos do cenário: honorário contratual da Delta (3×, primeira parcela **Paga**), honorário de êxito da Delta (**Em aberto**), mensalidade da Iguaçu, custas da Delta e o aluguel do escritório como **Despesa**.
+3. Troque o filtro **Situação** para "Atrasado": aparece o honorário do M. Ribeiro — a mesma parcela que o cartão "Em atraso" está somando.
+4. Clique **Novo lançamento**. Escolha **Honorário contratual**, digite **R$ 1.000,00** no valor (teste digitar os números e ver o campo montar "R$ 10,00" → "R$ 1.000,00" sozinho), **3** parcelas, uma data de vencimento e salve.
+5. Abra o lançamento criado: as três parcelas são **333,34 / 333,33 / 333,33** — a soma bate exatamente com R$ 1.000,00, nunca perde nem inventa centavo.
+6. Tente lançar valor **R$ 0,00** ou **0 parcelas**: o sistema recusa, nada é gravado.
+7. Numa parcela em aberto, clique **Dar baixa**. O status vira **Pago**, e ela some de "A receber" e entra em "Recebido". Clique **Desfazer baixa**: volta ao estado anterior.
+8. Navegue para o **mês anterior** (‹): Recebido e A receber mudam para os números daquele mês; **Em atraso continua exatamente o mesmo** — ele não respeita o mês navegado, de propósito.
+9. Clique **Exportar CSV** e abra o arquivo no Excel: acentos corretos, cada lançamento numa linha própria (não tudo numa coluna só), valores com vírgula decimal.
+10. Abra o **Hub** do caso Delta → aba **Financeiro**: os lançamentos daquele processo aparecem ali, com **Total contratado**, **Recebido** e **Em aberto** no topo. Lance algo por essa aba — o processo já vem preenchido e travado.
+11. **Papel:** entre como **assistente**. Ele lança uma despesa normalmente, mas os botões **Dar baixa**, **Desfazer baixa**, **Remover lançamento** e **Exportar CSV** não aparecem; tentando pela URL direta, recebe **403**.
+12. **Isolamento (Nível 3, passo 1):** copie o link de um lançamento (o `uuid` aparece nas ações de baixa), entre na segunda conta e tente. Confirme também que o dashboard, a lista e o CSV da segunda conta nunca somam um centavo do primeiro escritório.
+13. **Auditoria:** pelo Nível 3, passo 3, confira `financial_entry.created` e `financial_installment.updated` (a baixa).

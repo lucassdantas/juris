@@ -5,10 +5,13 @@ namespace Database\Seeders;
 use App\Actions\Deadlines\SendDailyDeadlineDigests;
 use App\Actions\Documents\CreateDocument;
 use App\Actions\Documents\StoreDocumentVersion;
+use App\Actions\Financials\CreateFinancialEntry;
+use App\Actions\Financials\RegisterPayment;
 use App\Enums\CalendarEventType;
 use App\Enums\CaseArea;
 use App\Enums\CasePartyRole;
 use App\Enums\CasePhase;
+use App\Enums\FinancialEntryType;
 use App\Enums\HolidayScope;
 use App\Enums\PersonType;
 use App\Enums\UserRole;
@@ -65,6 +68,7 @@ class DemoSeeder extends Seeder
         $this->createEvents($workspace, $team, $cases);
         $this->createHolidays($workspace, $marina);
         $this->createDocuments($cases, $marina);
+        $this->createFinancialEntries($cases, $people, $marina);
 
         // Seed the sino + digest so the bell already has content on first login.
         app(SendDailyDeadlineDigests::class)->execute();
@@ -402,6 +406,125 @@ class DemoSeeder extends Seeder
         } finally {
             Auth::logout();
         }
+    }
+
+    /**
+     * One of each FinancialEntryType, through the real Actions (same
+     * transaction, same Money::allocate split as the form), so the dashboard
+     * of the demo workspace shows real money in all three states — recebido
+     * (Delta's first parcela), a receber (the open ones) and, most
+     * importantly, em atraso (Ribeiro, red on the dashboard, echoing the
+     * overdue prazo the same client already shows on the semáforo).
+     *
+     * Dates are anchored to the START of the current calendar month (not to
+     * "today") and only ever offset forward by a few days — so the demo
+     * dashboard shows every card with real money on the FIRST viewing no
+     * matter which day of the month `migrate:fresh --seed` happens to run,
+     * including the 28th of February.
+     *
+     * @param  array<string, LegalCase>  $cases
+     * @param  array<string, Person>  $people
+     */
+    private function createFinancialEntries(array $cases, array $people, User $actingUser): void
+    {
+        Auth::login($actingUser);
+
+        try {
+            $createEntry = app(CreateFinancialEntry::class);
+            $registerPayment = app(RegisterPayment::class);
+
+            // Delta: honorário contratual em 3x. A 1ª parcela venceu e foi
+            // paga no primeiro dia do mês corrente — sempre no passado (ou
+            // hoje), nunca no futuro, então "Recebido" nunca fica zerado.
+            $contractualFee = $createEntry->execute([
+                'type' => FinancialEntryType::ContractualFee->value,
+                'description' => 'Honorários contratuais — revisão de contrato de obra',
+                'total_cents' => 900_000,
+                'installments_count' => 3,
+                'first_due_date' => $this->startOfThisMonth(),
+                'legal_case_id' => $cases['Delta']->id,
+                'person_id' => $people['Delta']->id,
+            ], $actingUser);
+
+            $firstInstallment = $contractualFee->installments->firstWhere('number', 1);
+            $registerPayment->execute($firstInstallment, ['paid_at' => $this->startOfThisMonth()], $actingUser);
+
+            // Delta: honorário de êxito, à vista, em aberto.
+            $createEntry->execute([
+                'type' => FinancialEntryType::ContingencyFee->value,
+                'description' => 'Honorário de êxito — a definir ao final do processo',
+                'total_cents' => 1_500_000,
+                'installments_count' => 1,
+                'first_due_date' => $this->inThisMonth(25),
+                'legal_case_id' => $cases['Delta']->id,
+                'person_id' => $people['Delta']->id,
+            ], $actingUser);
+
+            // Iguaçu: mensalidade de consultoria, à vista, em aberto.
+            $createEntry->execute([
+                'type' => FinancialEntryType::MonthlyFee->value,
+                'description' => 'Mensalidade — consultoria contratual',
+                'total_cents' => 250_000,
+                'installments_count' => 1,
+                'first_due_date' => $this->inThisMonth(10),
+                'legal_case_id' => $cases['Iguaçu']->id,
+                'person_id' => $people['Iguaçu']->id,
+            ], $actingUser);
+
+            // M. Ribeiro: parcela vencida ONTEM e nunca paga — precisa ser
+            // estritamente anterior a hoje (não "startOfThisMonth", que
+            // empataria com hoje exatamente no dia 1 e ficaria "aberto" em
+            // vez de "atrasado") para o vermelho do dashboard e do card "Em
+            // atraso", que ignora o mês navegado de propósito (ver
+            // MonthlyFinancialSummary).
+            $createEntry->execute([
+                'type' => FinancialEntryType::ContractualFee->value,
+                'description' => 'Honorários contratuais — rescisão trabalhista',
+                'total_cents' => 180_000,
+                'installments_count' => 1,
+                'first_due_date' => CarbonImmutable::now('America/Sao_Paulo')->subDay()->toDateString(),
+                'legal_case_id' => $cases['Ribeiro']->id,
+                'person_id' => $people['M. Ribeiro']->id,
+            ], $actingUser);
+
+            // Delta: custas processuais repassadas ao cliente, em aberto.
+            $createEntry->execute([
+                'type' => FinancialEntryType::CourtCost->value,
+                'description' => 'Custas de distribuição e diligências',
+                'total_cents' => 45_000,
+                'installments_count' => 1,
+                'first_due_date' => $this->inThisMonth(18),
+                'legal_case_id' => $cases['Delta']->id,
+                'person_id' => $people['Delta']->id,
+            ], $actingUser);
+
+            // Despesa do escritório, sem processo nem cliente — sai só no
+            // cartão "Despesas do mês", nunca em recebido ou a receber.
+            $createEntry->execute([
+                'type' => FinancialEntryType::Expense->value,
+                'description' => 'Aluguel do escritório',
+                'total_cents' => 320_000,
+                'installments_count' => 1,
+                'first_due_date' => $this->inThisMonth(5),
+            ], $actingUser);
+        } finally {
+            Auth::logout();
+        }
+    }
+
+    /** The 1st of the current São Paulo calendar month — always today or in the past. */
+    private function startOfThisMonth(): string
+    {
+        return CarbonImmutable::now('America/Sao_Paulo')->startOfMonth()->toDateString();
+    }
+
+    /**
+     * A date within the current calendar month, N days after its 1st — safe
+     * for any N up to 27, so it lands inside every month, February included.
+     */
+    private function inThisMonth(int $daysFromStart): string
+    {
+        return CarbonImmutable::now('America/Sao_Paulo')->startOfMonth()->addDays($daysFromStart)->toDateString();
     }
 
     /**
