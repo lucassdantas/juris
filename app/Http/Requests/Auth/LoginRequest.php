@@ -50,6 +50,14 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        if (Auth::user()->isDeactivated()) {
+            Auth::logout();
+
+            throw ValidationException::withMessages([
+                'email' => 'Sua conta foi desativada. Fale com um administrador do escritório.',
+            ]);
+        }
+
         RateLimiter::clear($this->throttleKey());
     }
 

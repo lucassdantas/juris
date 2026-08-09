@@ -23,7 +23,17 @@ class TeamMemberResource extends JsonResource
             'uuid' => $this->uuid,
             'name' => $this->name,
             'oab_number' => $this->oab_number,
+            'email' => $this->email,
+            'phone' => $this->phone,
             'title' => $this->title,
+            // Estado de acesso (sem acesso/pendente/ativo/desativado) e o
+            // papel, quando há um usuário ligado — a tela de Equipe da
+            // Fase 6 é o único consumidor destes três campos.
+            'status' => $this->status()->value,
+            'status_label' => $this->status()->label(),
+            'role' => $this->user?->role->value,
+            'role_label' => $this->user?->role->label(),
+            'invited_at' => $this->user?->invited_at?->toIso8601String(),
         ];
     }
 }

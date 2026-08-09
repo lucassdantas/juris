@@ -132,7 +132,7 @@ class LegalCaseController extends Controller
             'phases' => collect(CasePhase::cases())->map(fn (CasePhase $p) => ['value' => $p->value, 'label' => $p->label()]),
             'areas' => collect(CaseArea::cases())->map(fn (CaseArea $a) => ['value' => $a->value, 'label' => $a->label()]),
             'clients' => PersonResource::collection(Person::query()->orderBy('name')->get()),
-            'team_members' => TeamMemberResource::collection(TeamMember::query()->orderBy('name')->get()),
+            'team_members' => TeamMemberResource::collection(TeamMember::query()->with('user')->orderBy('name')->get()),
             'party_roles' => collect(CasePartyRole::cases())->map(fn (CasePartyRole $r) => ['value' => $r->value, 'label' => $r->label()]),
         ];
     }

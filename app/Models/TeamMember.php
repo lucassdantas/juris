@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use App\Enums\TeamMemberStatus;
 use App\Models\Concerns\BelongsToWorkspace;
 use App\Models\Concerns\HasPublicUuid;
+use App\Support\Team\TeamMemberStatusCalculator;
 use Database\Factories\TeamMemberFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -41,5 +43,19 @@ class TeamMember extends Model
     public function casesResponsible(): HasMany
     {
         return $this->hasMany(LegalCase::class, 'responsible_id');
+    }
+
+    /**
+     * Sem acesso/pendente/ativo/desativado, derivado no instante em que é
+     * chamado — nunca uma coluna própria (TeamMemberStatusCalculator carrega
+     * o raciocínio completo).
+     */
+    public function status(): TeamMemberStatus
+    {
+        return TeamMemberStatusCalculator::statusFor(
+            $this->user_id !== null,
+            $this->user?->email_verified_at,
+            $this->user?->deactivated_at,
+        );
     }
 }

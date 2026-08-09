@@ -16,6 +16,8 @@ use App\Http\Controllers\LegalCases\LegalCaseController;
 use App\Http\Controllers\Notifications\NotificationController;
 use App\Http\Controllers\People\CompanyLookupController;
 use App\Http\Controllers\People\PersonController;
+use App\Http\Controllers\Team\TeamMemberAccessController;
+use App\Http\Controllers\Team\TeamMemberController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -94,6 +96,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->name('financials.installments.pay');
     Route::post('financeiro/parcelas/{financial_installment}/estornar', [FinancialInstallmentController::class, 'undoPayment'])
         ->name('financials.installments.undo');
+
+    // Equipe — cadastro do time, convite por e-mail, papel e ciclo de acesso.
+    Route::get('equipe', [TeamMemberController::class, 'index'])->name('team.index');
+    Route::post('equipe', [TeamMemberController::class, 'store'])->name('team.store');
+    Route::put('equipe/{team_member}', [TeamMemberController::class, 'update'])->name('team.update');
+    Route::delete('equipe/{team_member}', [TeamMemberController::class, 'destroy'])->name('team.destroy');
+
+    Route::post('equipe/convidar', [TeamMemberAccessController::class, 'invite'])->name('team.invite');
+    Route::post('equipe/{team_member}/reenviar-convite', [TeamMemberAccessController::class, 'resendInvite'])->name('team.resend-invite');
+    Route::put('equipe/{team_member}/papel', [TeamMemberAccessController::class, 'changeRole'])->name('team.change-role');
+    Route::post('equipe/{team_member}/desativar', [TeamMemberAccessController::class, 'deactivate'])->name('team.deactivate');
+    Route::post('equipe/{team_member}/reativar', [TeamMemberAccessController::class, 'reactivate'])->name('team.reactivate');
 });
 
 require __DIR__.'/settings.php';

@@ -49,6 +49,10 @@ class NewPasswordController extends Controller
                 $user->forceFill([
                     'password' => Hash::make($request->password),
                     'remember_token' => Str::random(60),
+                    // Clicar no link prova a posse do e-mail — para um
+                    // convite (Fase 6) isso é a própria aceitação, sem
+                    // precisar de uma verificação separada depois.
+                    'email_verified_at' => $user->email_verified_at ?? now(),
                 ])->save();
 
                 event(new PasswordReset($user));
