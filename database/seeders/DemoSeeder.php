@@ -7,6 +7,8 @@ use App\Actions\Documents\CreateDocument;
 use App\Actions\Documents\StoreDocumentVersion;
 use App\Actions\Financials\CreateFinancialEntry;
 use App\Actions\Financials\RegisterPayment;
+use App\Actions\Team\CreateTeamMember;
+use App\Actions\Team\InviteTeamMember;
 use App\Enums\CalendarEventType;
 use App\Enums\CaseArea;
 use App\Enums\CasePartyRole;
@@ -63,6 +65,7 @@ class DemoSeeder extends Seeder
 
         $team = $this->createTeam($workspace);
         $marina = User::query()->where('workspace_id', $workspace->id)->where('name', 'Marina Costa')->sole();
+        $this->createExtraTeamStates($marina);
         $people = $this->createPeople($workspace);
         $cases = $this->createCases($workspace, $team, $people);
         $this->createEvents($workspace, $team, $cases);
@@ -122,6 +125,34 @@ class DemoSeeder extends Seeder
         }
 
         return $team;
+    }
+
+    /**
+     * Os três de createTeam() já cobrem "ativo". Aqui entram os outros dois
+     * estados que a tela de Equipe (Fase 6) mostra: um correspondente
+     * "responsável sem acesso" (grátis, sem login) e um convite ainda
+     * pendente — através das Actions reais, mesmo caminho que o formulário
+     * usa, para o cenário exercitar o código de verdade.
+     */
+    private function createExtraTeamStates(User $marina): void
+    {
+        Auth::login($marina);
+
+        try {
+            app(CreateTeamMember::class)->execute([
+                'name' => 'Ricardo Fontes',
+                'oab_number' => 'OAB/SP 88.410',
+                'title' => 'Correspondente em São Paulo',
+            ]);
+
+            app(InviteTeamMember::class)->execute(null, [
+                'name' => 'Juliana Prado',
+                'email' => 'juliana@costalemos.adv.br',
+                'role' => UserRole::Assistant->value,
+            ], $marina);
+        } finally {
+            Auth::logout();
+        }
     }
 
     /**

@@ -24,7 +24,9 @@ Convenção de dinheiro: `*_cents bigint` — sempre centavos. Datas de prazo: `
 | role | enum: admin, lawyer, assistant | papel dentro do workspace |
 | oab_number | string null | "OAB/RJ 145.230" |
 | is_staff | bool default false | acesso ao /admin do SaaS (você) |
-| email_verified_at, remember_token, last_login_at | | |
+| email_verified_at, remember_token, last_login_at | | `email_verified_at` também marca um convite (Fase 6) como aceito |
+| invited_at, invited_by | timestamptz null, FK users null | quem convidou e quando (Fase 6) |
+| deactivated_at | timestamptz null | acesso revogado sem apagar o usuário (Fase 6) |
 
 **team_members** — advogados/responsáveis cadastrados, com ou sem login (design 4b)
 | coluna | tipo | notas |
@@ -37,7 +39,7 @@ Convenção de dinheiro: `*_cents bigint` — sempre centavos. Datas de prazo: `
 
 > Processos apontam para `team_members`, não para `users`. Promover a usuário = criar `user` e preencher `user_id`. É o modelo assento vs. responsável do design.
 
-**invitations** — convites de equipe: workspace_id, email, role, token (hash), expires_at, accepted_at.
+> **Sem tabela `invitations`** (rascunho inicial deste doc previa uma). O convite da Fase 6 reaproveita `password_reset_tokens` — cria o `User` na hora e usa o mesmo broker de "esqueci minha senha" do Laravel. Ver [ADR 009](../decisoes/009-convite-reaproveita-redefinicao-de-senha.md).
 
 **holidays** — dias não úteis **próprios do escritório** (fase 3, fechamento)
 | coluna | tipo | notas |

@@ -16,7 +16,7 @@ php artisan test         # testes: deve terminar com "Tests: N passed" e nada em
 
 No Windows, prefixe o PATH conforme [ambiente/desenvolvimento.md](../ambiente/desenvolvimento.md).
 
-**Contagem atual esperada: 444 testes PHP passando** (Fases 0 a 5 + exportação de dados do usuário) **+ 50 testes de front (Vitest)**.
+**Contagem atual esperada: 476 testes PHP passando** (Fases 0 a 6 + exportação de dados do usuário) **+ 58 testes de front (Vitest)**.
 
 O número de testes só cresce entre fases. Se ele diminuir, algo foi apagado — pergunte.
 
@@ -170,6 +170,19 @@ O advogado deixa de calcular a data na mão. Use as datas abaixo: elas foram con
 11. **Papel:** entre como **assistente**. Ele lança uma despesa normalmente, mas os botões **Dar baixa**, **Desfazer baixa**, **Remover lançamento** e **Exportar CSV** não aparecem; tentando pela URL direta, recebe **403**.
 12. **Isolamento (Nível 3, passo 1):** copie o link de um lançamento (o `uuid` aparece nas ações de baixa), entre na segunda conta e tente. Confirme também que o dashboard, a lista e o CSV da segunda conta nunca somam um centavo do primeiro escritório.
 13. **Auditoria:** pelo Nível 3, passo 3, confira `financial_entry.created` e `financial_installment.updated` (a baixa).
+
+## Fase 6 — Equipe, papéis e assentos
+
+1. Login como **Marina** (admin). No menu lateral, seção **Escritório**, aparece **Equipe**. Abra: cinco membros — Marina, Paulo e Carla (**Ativo**), Ricardo Fontes (**Sem acesso**) e Juliana Prado (**Convite pendente**).
+2. Clique **Novo membro**. Preencha nome, OAB e cargo, **sem** marcar "Dar acesso ao sistema", e salve: aparece na lista como **Sem acesso**, sem e-mail obrigatório.
+3. Nesse mesmo membro, abra o menu de ações → **Convidar**: informe um e-mail e o papel **Advogado**, envie. O estado muda para **Convite pendente**. Confira `storage/logs/laravel.log`: o e-mail de convite chegou, com o link para definir a senha.
+4. Abra o link do log numa aba anônima, defina a senha e entre: o login funciona, e voltando como Marina o membro aparece como **Ativo**.
+5. No menu de ações de um membro **Ativo**, troque o papel (ex.: Advogado → Assistente): a mudança reflete na hora — teste tentando dar baixa financeira com esse usuário e confira que a permissão já mudou.
+6. Tente **desativar** a própria Marina sendo ela o único admin: o sistema recusa com mensagem clara, nada muda.
+7. Convide um segundo usuário como **Admin**, aceite o convite dele, e então desative a Marina: funciona. Se a Marina estivesse logada numa segunda aba, a próxima ação dela cai para o login.
+8. **Papel:** entre como **advogado** ou **assistente**. Ambos veem a lista de Equipe, mas os botões de convidar, editar, remover, trocar papel e desativar não aparecem; tentando pela URL direta, recebem **403**.
+9. **Isolamento (Nível 3, passo 1):** copie o link de edição de um membro (o `uuid` aparece nas ações), entre na segunda conta e cole — **404**.
+10. **Auditoria:** pelo Nível 3, passo 3, confira `team_member.created`/`user.updated` (troca de papel, desativação).
 
 ## Exportação de dados (LGPD, portabilidade)
 
