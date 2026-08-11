@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AgendaController;
+use App\Http\Controllers\Billing\AsaasWebhookController;
+use App\Http\Controllers\Billing\BillingController;
 use App\Http\Controllers\CalendarEvents\CalendarEventController;
 use App\Http\Controllers\CaseMovements\CaseMovementController;
 use App\Http\Controllers\CaseParties\CasePartyController;
@@ -108,7 +110,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::put('equipe/{team_member}/papel', [TeamMemberAccessController::class, 'changeRole'])->name('team.change-role');
     Route::post('equipe/{team_member}/desativar', [TeamMemberAccessController::class, 'deactivate'])->name('team.deactivate');
     Route::post('equipe/{team_member}/reativar', [TeamMemberAccessController::class, 'reactivate'])->name('team.reactivate');
+
+    // Plano e cobrança — assinatura por assento via Asaas (Fase 7).
+    Route::get('cobranca', [BillingController::class, 'show'])->name('billing.show');
+    Route::post('cobranca/assinar', [BillingController::class, 'subscribe'])->name('billing.subscribe');
+    Route::put('cobranca/plano', [BillingController::class, 'changePlan'])->name('billing.change-plan');
+    Route::post('cobranca/cancelar', [BillingController::class, 'cancel'])->name('billing.cancel');
 });
+
+// Webhook do Asaas — fora de auth/verified (quem chama é o gateway, não um
+// usuário logado) e isento de CSRF (ver bootstrap/app.php). Autenticado por
+// header (asaas-access-token), não por sessão.
+Route::post('webhooks/asaas', [AsaasWebhookController::class, 'handle'])->name('webhooks.asaas');
 
 require __DIR__.'/settings.php';
 require __DIR__.'/auth.php';

@@ -4,7 +4,7 @@ import { NavUser } from '@/components/nav-user';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/react';
-import { Banknote, Briefcase, CalendarDays, CircleDot, FileText, UsersRound, Users } from 'lucide-react';
+import { Banknote, Briefcase, CalendarDays, CircleDot, CreditCard, FileText, UsersRound, Users } from 'lucide-react';
 import AppLogo from './app-logo';
 
 // Navegação do redesign. Itens entram conforme cada fase é entregue.
@@ -41,12 +41,17 @@ const mainNavItems: NavItem[] = [
     },
 ];
 
-// Seção "Escritório": Equipe (Fase 6) · Plano e cobrança (Fase 7, ainda não entregue).
+// Seção "Escritório": Equipe (Fase 6) · Plano e cobrança (Fase 7).
 const officeNavItems: NavItem[] = [
     {
         title: 'Equipe',
         url: '/equipe',
         icon: UsersRound,
+    },
+    {
+        title: 'Plano e cobrança',
+        url: '/cobranca',
+        icon: CreditCard,
     },
 ];
 

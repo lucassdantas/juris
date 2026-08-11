@@ -23,6 +23,13 @@ return Application::configure(basePath: dirname(__DIR__))
             EnsureUserIsActive::class,
             EnsureWorkspaceBillingIsCurrent::class,
         ]);
+
+        // Quem chama o webhook é o Asaas, não um browser com sessão — não
+        // há token CSRF possível. Autenticado por header, ver
+        // AsaasWebhookController.
+        $middleware->validateCsrfTokens(except: [
+            'webhooks/asaas',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
