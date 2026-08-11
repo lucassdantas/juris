@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use App\Services\Asaas\AsaasGateway;
+use App\Services\Asaas\FakePaymentGateway;
+use App\Services\Asaas\PaymentGateway;
 use App\Services\CompanyData\BrasilApiCompanyDataProvider;
 use App\Services\CompanyData\CompanyDataProvider;
 use Illuminate\Database\Eloquent\Model;
@@ -18,6 +21,14 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(CompanyDataProvider::class, BrasilApiCompanyDataProvider::class);
+
+        // Sem ASAAS_API_KEY, o fake assume — mesmo papel do
+        // FakeCompanyDataProvider para quem não tem credencial local, e o
+        // que os testes sempre usam (nunca chamam a rede de verdade).
+        $this->app->singleton(PaymentGateway::class, fn () => blank(config('billing.asaas.api_key'))
+            ? new FakePaymentGateway
+            : new AsaasGateway
+        );
     }
 
     public function boot(): void
