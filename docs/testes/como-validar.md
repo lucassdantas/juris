@@ -16,7 +16,7 @@ php artisan test         # testes: deve terminar com "Tests: N passed" e nada em
 
 No Windows, prefixe o PATH conforme [ambiente/desenvolvimento.md](../ambiente/desenvolvimento.md).
 
-**Contagem atual esperada: 476 testes PHP passando** (Fases 0 a 6 + exportação de dados do usuário) **+ 58 testes de front (Vitest)**.
+**Contagem atual esperada: 551 testes PHP passando** (Fases 0 a 7 + exportação de dados do usuário) **+ 62 testes de front (Vitest)**.
 
 O número de testes só cresce entre fases. Se ele diminuir, algo foi apagado — pergunte.
 
@@ -197,3 +197,19 @@ Distinto do backup de infraestrutura (ADR 006) — aqui é você baixando os pr�
 7. **Isolamento (Nível 3, passo 1):** copie o link de download de uma exportação, entre na segunda conta (mesmo sendo admin lá) e cole — **404**. Abra o ZIP da segunda conta e confirme que não há nenhuma linha nem nenhum arquivo do primeiro escritório.
 8. **Expiração (dev):** em `php artisan tinker`, envelheça uma exportação (`App\Models\WorkspaceExport::first()->update(['expires_at' => now()->subHour()])`) e rode `php artisan exports:prune`. O arquivo some do disco (`storage/app/private/exports`), a linha some da tela, e o link de download passa a devolver 404.
 9. **Auditoria:** pelo Nível 3, passo 3, confira `workspace_export.created`.
+
+## Fase 7 — Billing do SaaS (assinaturas)
+
+Com `BILLING_ENABLED=false` (o padrão), nada nesta fase é visível na prática — os passos 1–3 provam isso antes de ligar a flag. Os passos 4 em diante ligam a flag e precisam de credenciais de **sandbox** do Asaas (crie uma conta gratuita em asaas.com, ambiente sandbox, e pegue a API key em Integrações → API).
+
+1. Com a flag desligada (padrão do `.env.example`), cadastre-se num workspace novo e confirme que nada muda: sem aviso de trial, sem trava, tudo funciona como antes desta fase.
+2. Abra **Plano e cobrança** (menu lateral, seção Escritório) — a tela mostra o plano, os assentos em uso e os planos disponíveis, mesmo com a flag desligada.
+3. Rode `php artisan workspace:grant-founding-partner {uuid-do-seu-workspace}` (pegue o uuid em `App\Models\Workspace::first()->uuid` no tinker). O status na tela vira **"Piloto (gratuito)"**.
+4. **Sandbox de verdade:** preencha no `.env` `ASAAS_API_KEY` (sandbox), `ASAAS_BASE_URL=https://sandbox.asaas.com/api/v3`, `ASAAS_WEBHOOK_TOKEN` (invente um valor forte), e `BILLING_ENABLED=true`. Rode `php artisan config:clear`.
+5. Cadastre um workspace novo (não founding partner) e, em **Plano e cobrança**, clique **Assinar** no plano Escritório. Você é redirecionado para o checkout hospedado do Asaas de verdade (sandbox) — escolha Pix, boleto ou cartão de teste (o Asaas documenta os dados de cartão de teste do sandbox).
+6. No painel do Asaas (sandbox), configure o webhook apontando para `https://SEU-TUNEL/webhooks/asaas` (use `php artisan serve` + um túnel tipo `ngrok`/`cloudflared` em dev) com o mesmo valor de `ASAAS_WEBHOOK_TOKEN` no header `asaas-access-token`. Confirme o pagamento de teste no sandbox: o webhook chega, e a tela **Plano e cobrança** passa a mostrar **"Em dia"** e o pagamento no histórico.
+7. **Idempotência:** no painel do Asaas, peça para reenviar o mesmo webhook (ou reenvie manualmente via `curl` com o mesmo payload). Confirme em `App\Models\BillingWebhookEvent::count()` (tinker) que não duplicou, e que `SubscriptionPayment` continua com uma linha só para aquele pagamento.
+8. **Trava de escrita:** num workspace sem founding partner e sem assinatura, com a flag ligada, deixe o trial vencer (`App\Models\Workspace::first()->update(['trial_ends_at' => now()->subDay()])` no tinker). Tente cadastrar uma pessoa: o sistema recusa e sugere ir a **Plano e cobrança**; a listagem continua visível (leitura nunca trava).
+9. **Limite de assentos:** num workspace Individual, tente convidar um segundo usuário — recusa citando o limite. Mude o plano para Escritório em **Plano e cobrança** e tente de novo — funciona.
+10. **Isolamento (Nível 3, passo 1):** confirme que o histórico de pagamentos e o status de um workspace nunca aparecem para outro — nem mesmo via webhook (o `gateway_subscription_id` de um workspace nunca resolve para outro).
+11. Depois de validar, desligue `BILLING_ENABLED` de volta se não for continuar testando — evita travar seu ambiente de dev por acidente.

@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Actions\Billing\StartSubscriptionCheckout;
 use App\Actions\Deadlines\SendDailyDeadlineDigests;
 use App\Actions\Documents\CreateDocument;
 use App\Actions\Documents\StoreDocumentVersion;
@@ -24,6 +25,7 @@ use App\Models\CaseParty;
 use App\Models\Holiday;
 use App\Models\LegalCase;
 use App\Models\Person;
+use App\Models\SubscriptionPayment;
 use App\Models\TeamMember;
 use App\Models\User;
 use App\Models\Workspace;
@@ -66,6 +68,7 @@ class DemoSeeder extends Seeder
         $team = $this->createTeam($workspace);
         $marina = User::query()->where('workspace_id', $workspace->id)->where('name', 'Marina Costa')->sole();
         $this->createExtraTeamStates($marina);
+        $this->createSubscription($workspace, $marina);
         $people = $this->createPeople($workspace);
         $cases = $this->createCases($workspace, $team, $people);
         $this->createEvents($workspace, $team, $cases);
@@ -153,6 +156,31 @@ class DemoSeeder extends Seeder
         } finally {
             Auth::logout();
         }
+    }
+
+    /**
+     * Assinatura Escritório em dia, pelo caminho real (StartSubscriptionCheckout,
+     * FakePaymentGateway já que não há ASAAS_API_KEY em dev). O escritório é
+     * founding partner, então nada trava mesmo sem isto — é só pra tela
+     * "Plano e cobrança" não nascer vazia na demonstração.
+     */
+    private function createSubscription(Workspace $workspace, User $marina): void
+    {
+        Auth::login($marina);
+
+        try {
+            app(StartSubscriptionCheckout::class)->execute($workspace, WorkspacePlan::Office, $marina);
+        } finally {
+            Auth::logout();
+        }
+
+        $subscription = $workspace->subscription()->sole();
+
+        SubscriptionPayment::factory()
+            ->recycle($workspace)
+            ->for($subscription, 'subscription')
+            ->confirmed()
+            ->create(['due_date' => $this->startOfThisMonth()]);
     }
 
     /**

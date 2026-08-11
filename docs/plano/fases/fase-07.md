@@ -30,7 +30,20 @@ Mesmo raciocínio do semáforo de prazo (ADR 001), `PaymentStatusCalculator` e `
 
 ## Entregue
 
-*(preenchido ao final da fase — ver commits `feat(fase-7): ...`)*
+- **Domínio:** enums `SubscriptionPaymentStatus` e `WorkspaceBillingStatus` (com `label()`/`locksWrite()`); `WorkspaceBillingStatusCalculator` (puro); `SeatCounter`; `SeatLimitGuard`; `SubscriptionPricing`. `WorkspacePlan` ganha `maxSeats()`.
+- **Dados:** migrations `subscriptions`, `subscription_payments`, `billing_webhook_events`; models `Subscription`, `SubscriptionPayment`, `BillingWebhookEvent`; `Workspace` ganha `subscription()` e `billingStatus()`.
+- **Port & adapter:** `App\Services\Asaas\PaymentGateway` (interface), `AsaasGateway` (real, checkout hospedado `billingType: UNDEFINED` — ADR 010), `FakePaymentGateway` (double); bind condicional em `AppServiceProvider`.
+- **Aplicação:** Actions `SyncSubscriptionSeats`, `StartSubscriptionCheckout`, `ChangeSubscriptionPlan`, `CancelSubscription` (`app/Actions/Billing/`); job `SyncSubscriptionSeatsWithGateway` (queued, `afterCommit`); `SubscriptionPolicy`; middleware `EnsureWorkspaceBillingIsCurrent`; comando `workspace:grant-founding-partner`. `InviteTeamMember`/`ReactivateTeamMember`/`DeactivateTeamMember` (Fase 6) passam a sincronizar assentos.
+- **HTTP:** `BillingController` (show, subscribe, changePlan, cancel), `AsaasWebhookController` (rota pública, autenticada por header, isenta de CSRF); `SubscribeRequest`/`ChangePlanRequest`; `SubscriptionPaymentResource`.
+- **Front:** página `billing/index`, `BillingStatusBadge`, tipos `types/billing.ts`, item "Plano e cobrança" na navegação.
+- **Cenário:** `DemoSeeder` assina o workspace de demonstração (plano Escritório, 4 assentos, um pagamento confirmado) pelo caminho real (`StartSubscriptionCheckout`).
+- **Testes:** 75 testes novos (551 PHP no total, 62 Vitest) — calculador de status, `SeatCounter`, `FakePaymentGateway`, limite de assentos (unit + via rota HTTP), a trava de escrita em todas as combinações, sincronização de assentos, checkout (criar/reaproveitar/limite/autorização/trocar/cancelar), webhook (token, idempotência, assinatura desconhecida, atraso trava, isolamento), a página, o comando artisan.
+
+## Achados durante a implementação
+
+- **Checkout hospedado precisa de dois tipos de resposta:** `Inertia::location()` responde 409 (com `X-Inertia-Location`) só quando o request tem o header `X-Inertia` — um clique real do frontend. Sem esse header (POST comum), é um 302 de verdade. O controller devolve `Symfony\Component\HttpFoundation\Response` para cobrir os dois casos; os testes exercitam ambos.
+- **Bug de teste, não de produção:** dentro de um mesmo método de teste, `actingAs()` reaproveita o mesmo objeto `User` do PHP entre chamadas HTTP simuladas — ao contrário de requests reais, que nunca compartilham processo. Uma relação Eloquent (`$workspace->subscription`) carregada como `null` antes de um registro existir fica em cache stale nas chamadas seguintes do mesmo teste, mascarando (ou simulando) bugs que não existem em produção. Os testes que encadeiam duas requisições HTTP reautenticam com `$admin->fresh()` entre elas.
+- **Correção de CI descoberta no caminho:** `resources/js/pages` está versionado em minúsculo desde a Fase 0, mas o pacote `inertiajs/inertia-laravel` usa por padrão `resources/js/Pages` (maiúsculo) — nunca deu erro no Windows (case-insensitive), só no CI (Linux). Corrigido em `fix/inertia-page-paths-case`, branch separada a partir da main, fora do escopo desta fase. Da mesma forma, uma data fixa em `FinancialExportTest` (Fase 5) que passou a cair no passado com o avanço do calendário real foi corrigida em `fix/financial-export-test-date`.
 
 ## Pronto quando
 

@@ -4,20 +4,20 @@ Ponto de entrada da documentação. Cada assunto tem sua pasta; este arquivo diz
 
 ## 📍 Estado atual do projeto
 
-*Atualizado em 09/08/2026.*
+*Atualizado em 11/08/2026.*
 
 | | |
 |---|---|
-| **Fases concluídas** | Fase 0 (Fundação), Fase 1 (Pessoas), Fase 2 (Processos), Fase 3 (Agenda, Prazos e Meu Dia — **incluindo o motor de contagem em dias úteis**), Fase 4 (Documentos), Fase 5 (Financeiro) e Fase 6 (Equipe, papéis e assentos) |
-| **Próxima fase** | **Fase 7 — Billing do SaaS (assinaturas)** (ver [plano/plano-geral.md](plano/plano-geral.md)) |
-| **Testes** | 476 PHP passando (Value Objects, semáforo, contagem de prazo, financeiro, exportação de dados e equipe, unitários + integração) + 58 de front (Vitest) |
+| **Fases concluídas** | Fase 0 (Fundação), Fase 1 (Pessoas), Fase 2 (Processos), Fase 3 (Agenda, Prazos e Meu Dia — **incluindo o motor de contagem em dias úteis**), Fase 4 (Documentos), Fase 5 (Financeiro), Fase 6 (Equipe, papéis e assentos) e Fase 7 (Billing do SaaS) |
+| **Próxima fase** | **Fase 8 — Painel administrativo + Tickets** (ver [plano/plano-geral.md](plano/plano-geral.md)) |
+| **Testes** | 551 PHP passando (Value Objects, semáforo, contagem de prazo, financeiro, exportação de dados, equipe e billing, unitários + integração) + 62 de front (Vitest) |
 | **Qualidade** | Pint, TypeScript e build limpos; CI configurado no GitHub Actions |
 
-O que já funciona: registro de conta criando escritório, login, multi-tenancy com isolamento provado por teste, auditoria append-only, logs estruturados, o módulo de Pessoas, o de Processos (cadastro com validação de CNJ, partes, andamentos, Hub), o de **Agenda/Prazos** (semáforo real na lista, home Meu Dia, agenda semanal, sino, e-mail diário em duas seções e a **contagem em dias úteis** do CPC 219 — feriados nacionais calculados, feriados do escritório configuráveis, recesso forense, prazo em dobro e o termo inicial do DJe), o de **Documentos** (upload com verificação de conteúdo real, armazenamento privado fora do webroot, download por rota autenticada, versões e modelos), o de **Financeiro** (honorários, custas e despesas parcelados sem perder centavo, status derivado, dashboard do mês, aba no Hub do processo, exportação CSV), a **exportação de dados do usuário** (LGPD, portabilidade — Configurações → Meus dados, ZIP completo com CSV/JSON/documentos por fila, restrito a admin) e o de **Equipe** (cadastro de responsáveis sem acesso, convite por e-mail reaproveitando a redefinição de senha, promoção a usuário, troca de papel, desativação/reativação de acesso sem apagar histórico, trava de nunca ficar sem admin).
+O que já funciona: registro de conta criando escritório, login, multi-tenancy com isolamento provado por teste, auditoria append-only, logs estruturados, o módulo de Pessoas, o de Processos (cadastro com validação de CNJ, partes, andamentos, Hub), o de **Agenda/Prazos** (semáforo real na lista, home Meu Dia, agenda semanal, sino, e-mail diário em duas seções e a **contagem em dias úteis** do CPC 219 — feriados nacionais calculados, feriados do escritório configuráveis, recesso forense, prazo em dobro e o termo inicial do DJe), o de **Documentos** (upload com verificação de conteúdo real, armazenamento privado fora do webroot, download por rota autenticada, versões e modelos), o de **Financeiro** (honorários, custas e despesas parcelados sem perder centavo, status derivado, dashboard do mês, aba no Hub do processo, exportação CSV), a **exportação de dados do usuário** (LGPD, portabilidade — Configurações → Meus dados, ZIP completo com CSV/JSON/documentos por fila, restrito a admin), o de **Equipe** (cadastro de responsáveis sem acesso, convite por e-mail reaproveitando a redefinição de senha, promoção a usuário, troca de papel, desativação/reativação de acesso sem apagar histórico, trava de nunca ficar sem admin) e o de **Billing** (assinatura por assento via Asaas — Pix, boleto, cartão pelo checkout hospedado —, trial de 14 dias, webhooks idempotentes, tela "Plano e cobrança", piloto gratuito por `is_founding_partner`, tudo atrás da flag `BILLING_ENABLED`).
 
-O que **não** existe ainda: cobrança, painel admin e tickets. A navegação lateral mostra "Meu Dia", "Processos", "Agenda", "Financeiro", "Pessoas", "Documentos" e, na seção "Escritório", "Equipe" — os demais itens entram conforme as fases.
+O que **não** existe ainda: painel admin e tickets. A navegação lateral mostra "Meu Dia", "Processos", "Agenda", "Financeiro", "Pessoas", "Documentos" e, na seção "Escritório", "Equipe" e "Plano e cobrança" — os demais itens entram conforme as fases.
 
-**Para retomar o trabalho:** leia este índice, depois [plano/plano-geral.md](plano/plano-geral.md) na seção da Fase 7, e o `git log` para ver o que cada commit entregou.
+**Para retomar o trabalho:** leia este índice, depois [plano/plano-geral.md](plano/plano-geral.md) na seção da Fase 8, e o `git log` para ver o que cada commit entregou.
 
 ## Comece por aqui
 
@@ -37,6 +37,7 @@ O que **não** existe ainda: cobrança, painel admin e tickets. A navegação la
 - [plano/fases/fase-04.md](plano/fases/fase-04.md) — plano detalhado da Fase 4 (Documentos).
 - [plano/fases/fase-05.md](plano/fases/fase-05.md) — plano detalhado da Fase 5 (Financeiro).
 - [plano/fases/fase-06.md](plano/fases/fase-06.md) — plano detalhado da Fase 6 (Equipe, papéis e assentos).
+- [plano/fases/fase-07.md](plano/fases/fase-07.md) — plano detalhado da Fase 7 (Billing do SaaS).
 
 ### 🏛 Arquitetura
 - [arquitetura/visao-geral.md](arquitetura/visao-geral.md) — camadas (Controller → Action → Domínio → Infra), SOLID aplicado, ports & adapters, organização do frontend, performance.
@@ -71,6 +72,7 @@ Documentação de cada parte do sistema já construída — o que existe, como f
 - [modulos/financeiro.md](modulos/financeiro.md) — VO Money, parcelamento sem perder centavo, status derivado, dashboard do mês, exportação CSV. *(Fase 5)*
 - [modulos/exportacao-de-dados.md](modulos/exportacao-de-dados.md) — portabilidade LGPD: ZIP completo por fila, restrito a admin, 72h de validade. *(Fechamento pós-Fase 5)*
 - [modulos/equipe.md](modulos/equipe.md) — responsável sem acesso vs. usuário com assento, convite por e-mail, papéis, trava do último admin. *(Fase 6)*
+- [modulos/billing.md](modulos/billing.md) — assinatura por assento via Asaas, checkout hospedado, webhook idempotente, trial, tela Plano e cobrança. *(Fase 7)*
 
 ### 📐 Decisões (ADRs)
 - [decisoes/001-semaforo-de-prazo-e-timezone.md](decisoes/001-semaforo-de-prazo-e-timezone.md) — semáforo derivado em runtime, fuso São Paulo explícito, `timestamp` vs `timestamptz`. *(Fase 3)*
@@ -82,6 +84,7 @@ Documentação de cada parte do sistema já construída — o que existe, como f
 - [decisoes/007-modelo-de-dados-financeiro.md](decisoes/007-modelo-de-dados-financeiro.md) — duas tabelas (entry + installment), status derivado, "em atraso" ignora o mês navegado. *(Fase 5)*
 - [decisoes/008-exportacao-de-dados-do-usuario.md](decisoes/008-exportacao-de-dados-do-usuario.md) — fila em vez de síncrono, link autenticado em vez de URL assinada, 72h de validade, distinção do backup de infra. *(Fechamento pós-Fase 5)*
 - [decisoes/009-convite-reaproveita-redefinicao-de-senha.md](decisoes/009-convite-reaproveita-redefinicao-de-senha.md) — convite por cima do broker de "esqueci minha senha" em vez de uma tabela própria, texto do e-mail escolhido por estado. *(Fase 6)*
+- [decisoes/010-checkout-hospedado-asaas.md](decisoes/010-checkout-hospedado-asaas.md) — checkout hospedado (billingType UNDEFINED) em vez de capturar cartão direto, zero escopo de PCI. *(Fase 7)*
 
 ---
 
