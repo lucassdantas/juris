@@ -26,6 +26,10 @@ class RegisterUser
             $workspace = Workspace::query()->create([
                 'name' => ($data['workspace_name'] ?? null) ?: 'Escritório de '.$data['name'],
                 'plan' => WorkspacePlan::Individual,
+                // Fato gravado sempre, mesmo com BILLING_ENABLED desligado —
+                // só passa a valer quando a flag liga a fiscalização (ver
+                // WorkspaceBillingStatusCalculator e config/billing.php).
+                'trial_ends_at' => now()->addDays(config('billing.trial_days')),
             ]);
 
             $user = User::query()->create([

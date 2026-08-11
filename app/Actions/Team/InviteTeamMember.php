@@ -2,13 +2,16 @@
 
 namespace App\Actions\Team;
 
+use App\Actions\Billing\SyncSubscriptionSeats;
 use App\Enums\UserRole;
 use App\Models\TeamMember;
 use App\Models\User;
+use App\Support\Team\SeatLimitGuard;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Convida alguém para o escritório: cria o User na hora (senha aleatória
@@ -23,12 +26,20 @@ use Illuminate\Support\Str;
  */
 class InviteTeamMember
 {
+    public function __construct(private SyncSubscriptionSeats $syncSubscriptionSeats) {}
+
     /**
      * @param  array<string, mixed>  $data  already validated — 'email', 'role',
      *                                      e quando não há $teamMember: 'name', 'oab_number'?, 'phone'?, 'title'?
      */
     public function execute(?TeamMember $teamMember, array $data, User $inviter): TeamMember
     {
+        if (SeatLimitGuard::wouldExceedPlanLimit($inviter->workspace, $inviter->workspace->plan)) {
+            throw ValidationException::withMessages([
+                'email' => 'O plano Individual permite só 1 assento. Para convidar mais gente, mude para o plano Escritório em Plano e cobrança.',
+            ]);
+        }
+
         return DB::transaction(function () use ($teamMember, $data, $inviter) {
             $user = User::query()->create([
                 'workspace_id' => $inviter->workspace_id,
@@ -56,6 +67,8 @@ class InviteTeamMember
             }
 
             Password::sendResetLink(['email' => $user->email]);
+
+            $this->syncSubscriptionSeats->execute($inviter->workspace);
 
             return $teamMember->refresh()->load('user');
         });

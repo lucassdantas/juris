@@ -2,6 +2,7 @@
 
 namespace App\Actions\Team;
 
+use App\Actions\Billing\SyncSubscriptionSeats;
 use App\Models\TeamMember;
 use App\Support\Team\LastAdminGuard;
 use Illuminate\Support\Facades\DB;
@@ -20,6 +21,8 @@ use Illuminate\Validation\ValidationException;
  */
 class DeactivateTeamMember
 {
+    public function __construct(private SyncSubscriptionSeats $syncSubscriptionSeats) {}
+
     public function execute(TeamMember $teamMember): TeamMember
     {
         $user = $teamMember->user;
@@ -33,6 +36,8 @@ class DeactivateTeamMember
         $user->update(['deactivated_at' => now()]);
 
         DB::table('sessions')->where('user_id', $user->id)->delete();
+
+        $this->syncSubscriptionSeats->execute($teamMember->workspace);
 
         return $teamMember->refresh()->load('user');
     }
