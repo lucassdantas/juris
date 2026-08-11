@@ -6,8 +6,16 @@ use App\Models\FinancialEntry;
 use App\Models\FinancialInstallment;
 use App\Models\LegalCase;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 
 test('exports the entries and installments shown for the navigated month as CSV', function () {
+    // Ancorado antes do vencimento da parcela de agosto — sem isto, o teste
+    // fica refém do relógio real: a parcela de 10/08 vira "Atrasado" sozinha
+    // assim que o calendário de verdade passa dessa data (ver
+    // PaymentStatusCalculator), mesmo padrão de travelTo já usado em
+    // MonthlyFinancialSummaryTest e PaymentTest.
+    $this->travelTo(CarbonImmutable::parse('2026-07-25', 'America/Sao_Paulo'));
+
     $user = User::factory()->create(['role' => UserRole::Lawyer]);
     $case = LegalCase::factory()->recycle($user->workspace)->create(['title' => 'Caso Delta', 'cnj_number' => null]);
 
